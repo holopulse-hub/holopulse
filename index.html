@@ -78,7 +78,7 @@
 <body>
 
 <header>
-  <div class="brand">✦ <span>HoloPulse</span> 推活整合觀測站 <span class="badge" style="color:var(--accent)">v3 免金鑰版</span></div>
+  <div class="brand">✦ <span>HoloPulse</span> 推活整合觀測站 <span class="badge" style="color:var(--accent)">v3.2 雙引擎防限流版</span></div>
   <div class="controls">
     <button class="primary" onclick="syncAll()" title="一鍵同步 YouTube 影片、精華剪輯、官方周邊與活動新聞">🔄 一鍵全面同步</button>
     <button onclick="openAddModal()">➕ 新增／更新資料</button>
@@ -314,9 +314,9 @@ const DEFAULT_DATA = {
       id: "st_1",
       talentId: "sopia",
       title: "【#ホロドリ】メインクエスト1章ラストスパートっ！！",
-      status: "live",
+      status: "archived",
       time: "2026-12-29 11:00",
-      duration: "直播中",
+      duration: "存檔",
       url: "https://www.youtube.com/watch?v=2GhBLC2qpBk"
     },
     {
@@ -468,6 +468,13 @@ function loadInitialData() {
         parsed.clippers.push(defCp);
       }
     });
+    // 自動將舊版範例 st_1 從直播中轉為存檔
+    (parsed.streams || []).forEach(s => {
+      if (s.id === "st_1" && s.status === "live") {
+        s.status = "archived";
+        s.duration = "存檔";
+      }
+    });
     return parsed;
   }
   const v2 = localStorage.getItem(OLD_STORAGE_KEY);
@@ -598,7 +605,10 @@ function renderTabContent() {
             <div class="card">
               <div class="card-header">
                 <span class="tag" style="border-left:3px solid ${t.color}">${t.name.split(" ")[0]}</span>
-                <span class="badge ${s.status === 'live' ? 'live-tag' : ''}">${s.status === 'live' ? '● 直播中' : s.status === 'upcoming' ? '🕒 24H 排定' : '📼 存檔'}</span>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span class="badge ${s.status === 'live' ? 'live-tag' : ''}" style="cursor:pointer;" title="點擊切換狀態（直播中 / 24H排定 / 存檔）" onclick="cycleStreamStatus('${s.id}')">${s.status === 'live' ? '● 直播中' : s.status === 'upcoming' ? '🕒 24H 排定' : '📼 存檔'} ↻</span>
+                  <span style="cursor:pointer; color:var(--muted); font-size:0.8rem;" title="移除此紀錄" onclick="deleteStream('${s.id}')">✕</span>
+                </div>
               </div>
               <div class="card-title">${s.title}</div>
               <div class="meta">
@@ -720,50 +730,128 @@ function renderTabContent() {
   }
 }
 
+function cycleStreamStatus(id) {
+  const s = appData.streams.find(x => x.id === id);
+  if (!s) return;
+  const order = ["live", "upcoming", "archived"];
+  const next = order[(order.indexOf(s.status) + 1) % order.length];
+  s.status = next;
+  if (next === "live") s.duration = "直播中";
+  else if (next === "upcoming") s.duration = "已排定 (24H內)";
+  else if (s.duration === "直播中" || s.duration === "已排定 (24H內)") s.duration = "存檔";
+  persist();
+  renderAll();
+}
+
+function deleteStream(id) {
+  appData.streams = appData.streams.filter(x => x.id !== id);
+  persist();
+  renderAll();
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// 雙引擎 RSS/Atom 解析器：優先 rss2json，失敗自動切換 allorigins 原始 XML 解析
+async function fetchFeedSmart(rawUrl) {
+  // Engine 1: rss2json
+  try {
+    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rawUrl)}`);
+    if (res.ok) {
+      const json = await res.json();
+      if (json.status === "ok" && Array.isArray(json.items)) {
+        return { ok: true, engine: "rss2json", items: json.items };
+      }
+    }
+  } catch (e) {
+    console.warn("Engine 1 (rss2json) failed:", e);
+  }
+
+  // Engine 2: allorigins raw XML + DOMParser
+  try {
+    const res2 = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(rawUrl)}`);
+    if (res2.ok) {
+      const xmlText = await res2.text();
+      const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+      const items = [];
+      // Atom format (YouTube & Shopify .atom)
+      const entries = doc.querySelectorAll("entry");
+      if (entries.length > 0) {
+        entries.forEach(el => {
+          const title = el.querySelector("title")?.textContent || "";
+          const linkEl = el.querySelector("link[rel='alternate']") || el.querySelector("link");
+          const link = linkEl?.getAttribute("href") || linkEl?.textContent || "";
+          const pubDate = el.querySelector("published")?.textContent || el.querySelector("updated")?.textContent || "";
+          const desc = el.querySelector("summary")?.textContent || el.querySelector("content")?.textContent || "";
+          if (title && link) items.push({ title, link, pubDate: pubDate.replace("T", " "), description: desc });
+        });
+        return { ok: true, engine: "allorigins-atom", items };
+      }
+      // RSS 2.0 format (Google News)
+      const rssItems = doc.querySelectorAll("item");
+      if (rssItems.length > 0) {
+        rssItems.forEach(el => {
+          const title = el.querySelector("title")?.textContent || "";
+          const link = el.querySelector("link")?.textContent || "";
+          const pubDate = el.querySelector("pubDate")?.textContent || "";
+          const desc = el.querySelector("description")?.textContent || "";
+          if (title && link) items.push({ title, link, pubDate, description: desc });
+        });
+        return { ok: true, engine: "allorigins-rss", items };
+      }
+    }
+  } catch (e2) {
+    console.warn("Engine 2 (allorigins) failed:", e2);
+  }
+
+  return { ok: false, items: [] };
+}
+
 async function fetchLiveRSS(silent = false) {
   const statusEl = document.getElementById("syncText");
   const talentsWithChannel = appData.talents.filter(t => t.channelId && t.channelId.startsWith("UC"));
   if (!talentsWithChannel.length) {
     if (!silent) statusEl.textContent = "⚠️ 尚未設定 YouTube Channel ID，請先新增頻道 ID。";
-    return 0;
+    return { added: 0, ok: 0, fail: 0 };
   }
-  if (!silent) statusEl.textContent = "⏳ 正在同步成員最新 YouTube 影片與直播存檔...";
-  let addedCount = 0;
+  let addedCount = 0, okCount = 0, failCount = 0;
 
-  for (const t of talentsWithChannel) {
-    try {
-      const rssUrl = encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?channel_id=${t.channelId}`);
-      const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
-      const json = await res.json();
-      if (json.status === "ok" && Array.isArray(json.items)) {
-        json.items.slice(0, 5).forEach(item => {
-          const exists = appData.streams.some(s => s.url === item.link || s.title === item.title);
-          if (!exists) {
-            appData.streams.unshift({
-              id: "rss_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
-              talentId: t.id,
-              title: item.title,
-              status: "archived",
-              time: (item.pubDate || "").slice(0, 16),
-              duration: "RSS 自動同步",
-              url: item.link
-            });
-            addedCount++;
-          }
-        });
-      }
-    } catch (err) {
-      console.warn("RSS sync failed for", t.name, err);
+  for (let i = 0; i < talentsWithChannel.length; i++) {
+    const t = talentsWithChannel[i];
+    statusEl.textContent = `⏳ 正在同步成員 YouTube 影片 (${i+1}/${talentsWithChannel.length})：${t.name.split(" ")[0]}...`;
+    const feed = await fetchFeedSmart(`https://www.youtube.com/feeds/videos.xml?channel_id=${t.channelId}`);
+    if (feed.ok) {
+      okCount++;
+      feed.items.slice(0, 5).forEach(item => {
+        const exists = appData.streams.some(s => s.url === item.link || s.title === item.title);
+        if (!exists) {
+          appData.streams.unshift({
+            id: "rss_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+            talentId: t.id,
+            title: item.title,
+            status: "archived",
+            time: (item.pubDate || "").slice(0, 16),
+            duration: "RSS 自動同步",
+            url: item.link
+          });
+          addedCount++;
+        }
+      });
+    } else {
+      failCount++;
     }
+    if (i < talentsWithChannel.length - 1) await sleep(350);
   }
+
   if (!silent) {
     persist();
     renderAll();
-    statusEl.textContent = addedCount > 0
-      ? `✅ 影片同步完成！已自動新增 ${addedCount} 筆最新 YouTube 影片。`
-      : `✅ 已檢查官方頻道，目前 YouTube 影片已是最新狀態！`;
+    if (failCount > 0 && okCount === 0) {
+      statusEl.textContent = `❌ 影片同步失敗（${failCount} 個頻道連線被拒），可能是網路防火牆阻擋或代理站暫時忙碌。`;
+    } else {
+      statusEl.textContent = `✅ 影片同步完成！新增 ${addedCount} 筆最新影片（成功 ${okCount}/${talentsWithChannel.length} 頻道${failCount ? `，失敗 ${failCount}` : ""}）。`;
+    }
   }
-  return addedCount;
+  return { added: addedCount, ok: okCount, fail: failCount };
 }
 
 async function fetchClipsRSS(silent = false) {
@@ -771,151 +859,151 @@ async function fetchClipsRSS(silent = false) {
   const clippers = (appData.clippers || []).filter(c => c.channelId && c.channelId.startsWith("UC"));
   if (!clippers.length) {
     if (!silent) statusEl.textContent = "⚠️ 尚未設定追蹤的烤肉頻道，請至「精華剪輯」分頁點擊「➕ 新增烤肉頻道」。";
-    return 0;
+    return { added: 0, ok: 0, fail: 0 };
   }
-  if (!silent) statusEl.textContent = "⏳ 正在從追蹤的烤肉／精華頻道抓取最新剪輯並自動分類...";
-  let addedCount = 0;
+  let addedCount = 0, okCount = 0, failCount = 0;
 
-  for (const cp of clippers) {
-    try {
-      const rssUrl = encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?channel_id=${cp.channelId}`);
-      const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
-      const json = await res.json();
-      if (json.status === "ok" && Array.isArray(json.items)) {
-        json.items.slice(0, 10).forEach(item => {
-          const title = item.title || "";
-          const exists = appData.clips.some(c => c.url === item.link || c.title === title);
-          if (exists) return;
+  for (let i = 0; i < clippers.length; i++) {
+    const cp = clippers[i];
+    statusEl.textContent = `⏳ 正在同步烤肉精華 (${i+1}/${clippers.length})：${cp.name.slice(0,14)}...`;
+    const feed = await fetchFeedSmart(`https://www.youtube.com/feeds/videos.xml?channel_id=${cp.channelId}`);
+    if (feed.ok) {
+      okCount++;
+      feed.items.slice(0, 8).forEach(item => {
+        const title = item.title || "";
+        const exists = appData.clips.some(c => c.url === item.link || c.title === title);
+        if (exists) return;
 
-          let matchedTalentId = "all";
-          for (const t of appData.talents) {
-            const kws = t.keywords || [t.name.split(" ")[0]];
-            if (kws.some(kw => kw && title.toLowerCase().includes(kw.toLowerCase()))) {
-              matchedTalentId = t.id;
-              break;
-            }
+        let matchedTalentId = "all";
+        for (const t of appData.talents) {
+          const kws = t.keywords || [t.name.split(" ")[0]];
+          if (kws.some(kw => kw && title.toLowerCase().includes(kw.toLowerCase()))) {
+            matchedTalentId = t.id;
+            break;
           }
+        }
+        if (cp.id === "cp_holo_official" && matchedTalentId === "all") return;
 
-          if (cp.id === "cp_holo_official" && matchedTalentId === "all") return;
-
-          appData.clips.unshift({
-            id: "cl_rss_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
-            talentId: matchedTalentId,
-            sourceStreamId: "",
-            lang: cp.lang || "繁中精華",
-            title: title,
-            clipper: cp.name,
-            duration: (item.pubDate || "").slice(5, 10) + " 同步",
-            isShort: (item.link || "").includes("/shorts/"),
-            url: item.link
-          });
-          addedCount++;
+        appData.clips.unshift({
+          id: "cl_rss_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+          talentId: matchedTalentId,
+          sourceStreamId: "",
+          lang: cp.lang || "繁中精華",
+          title: title,
+          clipper: cp.name,
+          duration: (item.pubDate || "").slice(5, 10) + " 同步",
+          isShort: (item.link || "").includes("/shorts/"),
+          url: item.link
         });
-      }
-    } catch (err) {
-      console.warn("Clipper RSS sync failed for", cp.name, err);
+        addedCount++;
+      });
+    } else {
+      failCount++;
     }
+    if (i < clippers.length - 1) await sleep(350);
   }
 
   if (!silent) {
     persist();
     renderAll();
-    statusEl.textContent = addedCount > 0
-      ? `✅ 精華同步完成！已自動抓取並分類 ${addedCount} 筆最新精華剪輯。`
-      : `✅ 已檢查追蹤的烤肉頻道，目前沒有新增符合關鍵字的精華影片。`;
+    if (failCount > 0 && okCount === 0) {
+      statusEl.textContent = `❌ 精華同步失敗（${failCount} 個頻道連線被拒），請確認網路環境是否阻擋外部代理。`;
+    } else {
+      statusEl.textContent = `✅ 精華同步完成！新增 ${addedCount} 筆精華（成功 ${okCount}/${clippers.length} 頻道${failCount ? `，失敗 ${failCount}` : ""}）。`;
+    }
   }
-  return addedCount;
+  return { added: addedCount, ok: okCount, fail: failCount };
 }
 
 async function fetchEventsAndGoodsRSS(silent = false) {
   const statusEl = document.getElementById("syncText");
-  if (!silent) statusEl.textContent = "⏳ 正在同步 hololive 官方商店新品 (.atom) 與 Google News 活動快訊...";
-  let addedGoods = 0;
-  let addedNews = 0;
+  let addedGoods = 0, addedNews = 0, okCount = 0, failCount = 0;
 
-  for (const t of appData.talents) {
+  for (let i = 0; i < appData.talents.length; i++) {
+    const t = appData.talents[i];
     if (t.shopSlug) {
-      try {
-        const atomUrl = encodeURIComponent(`https://shop.hololivepro.com/collections/${t.shopSlug}.atom`);
-        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${atomUrl}`);
-        const json = await res.json();
-        if (json.status === "ok" && Array.isArray(json.items)) {
-          json.items.slice(0, 4).forEach(item => {
-            const exists = appData.eventsAndGoods.some(e => e.url === item.link || e.title === item.title);
-            if (!exists) {
-              const cleanDesc = stripHtml(item.description).slice(0, 90);
-              appData.eventsAndGoods.unshift({
-                id: "shop_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
-                talentId: t.id,
-                category: "🛍️ 官方商店新品",
-                date: (item.pubDate || "").slice(0, 10) + " 上架／更新",
-                title: item.title,
-                desc: cleanDesc ? cleanDesc + "..." : "hololive 官方商店最新上架商品。",
-                goodsSummary: `官方商店同步品項：${item.title}`,
-                url: item.link
-              });
-              addedGoods++;
-            }
-          });
-        }
-      } catch (err) {
-        console.warn("Shop atom sync failed for", t.name, err);
+      statusEl.textContent = `⏳ 正在同步官方商店新品 (${i+1}/${appData.talents.length})：${t.name.split(" ")[0]}...`;
+      const feed = await fetchFeedSmart(`https://shop.hololivepro.com/collections/${t.shopSlug}.atom`);
+      if (feed.ok) {
+        okCount++;
+        feed.items.slice(0, 4).forEach(item => {
+          const exists = appData.eventsAndGoods.some(e => e.url === item.link || e.title === item.title);
+          if (!exists) {
+            const cleanDesc = stripHtml(item.description).slice(0, 90);
+            appData.eventsAndGoods.unshift({
+              id: "shop_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+              talentId: t.id,
+              category: "🛍️ 官方商店新品",
+              date: (item.pubDate || "").slice(0, 10) + " 上架／更新",
+              title: item.title,
+              desc: cleanDesc ? cleanDesc + "..." : "hololive 官方商店最新上架商品。",
+              goodsSummary: `官方商店同步品項：${item.title}`,
+              url: item.link
+            });
+            addedGoods++;
+          }
+        });
+      } else {
+        failCount++;
       }
+      await sleep(350);
     }
 
     if (t.newsQuery) {
-      try {
-        const gnewsUrl = encodeURIComponent(`https://news.google.com/rss/search?q=${encodeURIComponent(t.newsQuery)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant`);
-        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${gnewsUrl}`);
-        const json = await res.json();
-        if (json.status === "ok" && Array.isArray(json.items)) {
-          json.items.slice(0, 3).forEach(item => {
-            const exists = appData.eventsAndGoods.some(e => e.url === item.link || e.title === item.title);
-            if (!exists) {
-              appData.eventsAndGoods.unshift({
-                id: "news_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
-                talentId: t.id,
-                category: "📰 最新活動快訊",
-                date: (item.pubDate || "").slice(0, 10),
-                title: item.title,
-                desc: "透過 Google News 自動彙整之最新聯名、展覽或媒體報導。",
-                goodsSummary: "",
-                url: item.link
-              });
-              addedNews++;
-            }
-          });
-        }
-      } catch (err) {
-        console.warn("Google News RSS sync failed for", t.name, err);
+      statusEl.textContent = `⏳ 正在同步活動新聞 (${i+1}/${appData.talents.length})：${t.name.split(" ")[0]}...`;
+      const feed = await fetchFeedSmart(`https://news.google.com/rss/search?q=${encodeURIComponent(t.newsQuery)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant`);
+      if (feed.ok) {
+        okCount++;
+        feed.items.slice(0, 3).forEach(item => {
+          const exists = appData.eventsAndGoods.some(e => e.url === item.link || e.title === item.title);
+          if (!exists) {
+            appData.eventsAndGoods.unshift({
+              id: "news_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+              talentId: t.id,
+              category: "📰 最新活動快訊",
+              date: (item.pubDate || "").slice(0, 10),
+              title: item.title,
+              desc: "透過 Google News 自動彙整之最新聯名、展覽或媒體報導。",
+              goodsSummary: "",
+              url: item.link
+            });
+            addedNews++;
+          }
+        });
+      } else {
+        failCount++;
       }
+      await sleep(350);
     }
   }
 
   if (!silent) {
     persist();
     renderAll();
-    statusEl.textContent = (addedGoods + addedNews) > 0
-      ? `✅ 周邊與活動同步完成！新增 ${addedGoods} 筆官方新品、${addedNews} 筆最新活動快訊。`
-      : `✅ 已檢查官方商店與新聞源，目前活動與周邊情報已是最新狀態！`;
+    if (failCount > 0 && okCount === 0) {
+      statusEl.textContent = `❌ 周邊與活動同步失敗（${failCount} 個來源連線失敗）。`;
+    } else {
+      statusEl.textContent = `✅ 周邊與活動同步完成！新增 ${addedGoods} 筆官方新品、${addedNews} 筆活動快訊（成功 ${okCount} 來源${failCount ? `，失敗 ${failCount}` : ""}）。`;
+    }
   }
-  return { addedGoods, addedNews };
+  return { addedGoods, addedNews, ok: okCount, fail: failCount };
 }
 
 async function syncAll() {
   const statusEl = document.getElementById("syncText");
-  statusEl.textContent = "⏳ 正在執行一鍵全面同步（YouTube 影片 + 精華剪輯 + 官方周邊 + 活動新聞）...";
-  const [stCount, clCount, egRes] = await Promise.all([
-    fetchLiveRSS(true),
-    fetchClipsRSS(true),
-    fetchEventsAndGoodsRSS(true)
-  ]);
+  statusEl.textContent = "⏳ 開始執行防限流分批全面同步...";
+  const stRes = await fetchLiveRSS(true);
+  const clRes = await fetchClipsRSS(true);
+  const egRes = await fetchEventsAndGoodsRSS(true);
   persist();
   renderAll();
-  const total = stCount + clCount + egRes.addedGoods + egRes.addedNews;
-  statusEl.textContent = total > 0
-    ? `✅ 全面同步完成！共新增：影片 ${stCount} 筆、精華 ${clCount} 筆、官方周邊 ${egRes.addedGoods} 筆、活動新聞 ${egRes.addedNews} 筆。`
-    : `✅ 全面同步檢查完成，所有分頁資料皆已是最新狀態！`;
+  const totalFail = stRes.fail + clRes.fail + egRes.fail;
+  const totalOk = stRes.ok + clRes.ok + egRes.ok;
+  if (totalOk === 0 && totalFail > 0) {
+    statusEl.textContent = `❌ 全面同步失敗（共 ${totalFail} 個來源無法連線），可能是目前網路環境阻擋了外部代理站。`;
+  } else {
+    statusEl.textContent = `✅ 全面同步完成！新增：影片 ${stRes.added}、精華 ${clRes.added}、官方周邊 ${egRes.addedGoods}、活動新聞 ${egRes.addedNews} 筆（成功 ${totalOk} 來源${totalFail ? `，失敗 ${totalFail}` : ""}）。`;
+  }
 }
 
 function openAddModal(defaultType) {
