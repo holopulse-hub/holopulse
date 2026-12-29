@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HoloPulse 推活整合觀測站 v3 — 直播、精華與活動周邊全自動同步</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #181c26;
+    --border: #2a3142;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --subaru: #facc15;
+    --raden: #34d399;
+    --sopia: #a78bfa;
+    --danger: #f43f5e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 60px; }
+  header { background: rgba(24, 28, 38, 0.96); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
+  .brand span { color: var(--accent); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, select, input, textarea { background: #1e2433; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; font-size: 0.875rem; outline: none; }
+  button { cursor: pointer; font-weight: 600; transition: 0.15s; }
+  button:hover { background: #2a3347; border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #0f1117; border: none; }
+  button.primary:hover { opacity: 0.9; }
+  button.sync-btn { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; }
+  button.sync-btn:hover { background: rgba(56, 189, 248, 0.25); }
+  .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+  
+  .talent-bar { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 16px; }
+  .talent-pill { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--card); border: 2px solid var(--border); cursor: pointer; white-space: nowrap; font-weight: 700; transition: 0.2s; }
+  .talent-pill.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+  .profile-banner { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; margin-bottom: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .profile-info h2 { font-size: 1.35rem; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .badge { font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; background: rgba(255,255,255,0.1); font-weight: 600; }
+  .live-tag { background: var(--danger); color: #fff; animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+  .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 20px; overflow-x: auto; }
+  .tab { padding: 10px 18px; border: none; background: transparent; color: var(--muted); border-bottom: 3px solid transparent; border-radius: 0; font-size: 0.95rem; }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; transition: 0.15s; }
+  .card:hover { border-color: #3d4863; }
+  .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-title { font-weight: 700; font-size: 1rem; color: #fff; }
+  .meta { font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .tag { font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; background: #262e40; color: #cbd5e1; }
+  .goods-box { background: rgba(255,255,255,0.04); border-left: 3px solid var(--accent); padding: 8px 10px; border-radius: 6px; font-size: 0.84rem; color: #e2e8f0; }
+  .card-actions { margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+  .section-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .clipper-bar { background: rgba(24, 28, 38, 0.7); border: 1px dashed var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.84rem; color: var(--muted); }
+  .clipper-chip { display: inline-flex; align-items: center; gap: 6px; background: #262e40; color: #e2e8f0; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; }
+  .clipper-chip b { cursor: pointer; color: #f87171; }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; justify-content: center; align-items: center; z-index: 200; padding: 16px; }
+  .modal { background: var(--card); border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 520px; padding: 22px; max-height: 90vh; overflow-y: auto; }
+  .modal h3 { margin-bottom: 14px; }
+  .form-group { margin-bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .form-group label { font-size: 0.85rem; color: var(--muted); }
+  .status-msg { background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.4); color: #6ee7b7; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 0.85rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .leaderboard-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; }
+  .bar-bg { flex: 1; height: 8px; background: #262e40; border-radius: 99px; margin: 0 14px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  a.link-btn { text-decoration: none; color: var(--accent); font-size: 0.85rem; font-weight: 600; }
+  a.link-btn:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">✦ <span>HoloPulse</span> 推活整合觀測站 <span class="badge" style="color:var(--accent)">v3 免金鑰版</span></div>
+  <div class="controls">
+    <button class="primary" onclick="syncAll()" title="一鍵同步 YouTube 影片、精華剪輯、官方周邊與活動新聞">🔄 一鍵全面同步</button>
+    <button onclick="openAddModal()">➕ 新增／更新資料</button>
+    <button onclick="exportJSON()">💾 匯出備份</button>
+    <button onclick="document.getElementById('importFile').click()">📂 匯入還原</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+  </div>
+</header>
+
+<div class="container">
+  <div id="syncStatus" class="status-msg">
+    <span id="syncText">✅ 免 API Key 全自動同步已就緒！支援 YouTube 影片、追蹤烤肉頻道精華、官方商店新品 (.atom) 與 Google News 活動快訊。</span>
+    <span id="lastUpdated" style="font-size:0.78rem; opacity:0.85;"></span>
+  </div>
+
+  <!-- 成員切換列 -->
+  <div class="talent-bar" id="talentBar"></div>
+
+  <!-- 成員資訊橫幅 -->
+  <div class="profile-banner" id="profileBanner"></div>
+
+  <!-- 四大功能分頁 -->
+  <div class="tabs" id="mainTabs">
+    <button class="tab active" data-tab="streams" onclick="switchTab('streams')">📡 直播觀測與 24H 班表</button>
+    <button class="tab" data-tab="clips" onclick="switchTab('clips')">🎬 精華剪輯與同元配信</button>
+    <button class="tab" data-tab="events_goods" onclick="switchTab('events_goods')">🎪 活動情報與周邊總覽</button>
+    <button class="tab" data-tab="rank" onclick="switchTab('rank')">🏆 直播時數排行榜</button>
+  </div>
+
+  <!-- 動態內容區 -->
+  <div id="tabContent"></div>
+</div>
+
+<!-- 新增／編輯彈窗 -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h3 id="modalTitle">新增每日推活情報</h3>
+    <div class="form-group">
+      <label>資料類型</label>
+      <select id="entryType" onchange="renderModalFields()">
+        <option value="stream">📡 直播／排定節目</option>
+        <option value="clip">🎬 精華剪輯（支援同元配信關聯）</option>
+        <option value="clipper">✂️ 新增追蹤的烤肉／精華頻道（自動抓精華）</option>
+        <option value="event_good">🎪 活動情報 & 周邊商品（合併登錄）</option>
+        <option value="talent">🌟 新增 YouTuber／VTuber 頻道（支援自動抓取 RSS）</option>
+      </select>
+    </div>
+    <div id="dynamicFields"></div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+      <button onclick="closeModal()">取消</button>
+      <button class="primary" onclick="saveNewEntry()">儲存並更新</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "holopulse_offline_hub_v3";
+const OLD_STORAGE_KEY = "holopulse_offline_hub_v2";
+
+const DEFAULT_DATA = {
+  lastUpdated: "2026-12-29 12:15",
+  talents: [
+    {
+      id: "subaru",
+      name: "大空昴 (Oozora Subaru)",
+      group: "hololive 二期生",
+      color: "#facc15",
+      subs: "182 萬人訂閱",
+      channelId: "UCvzGlP9oQwU--Y0r9id_jnA",
+      keywords: ["昴", "大空", "スバル", "Subaru", "鴨子", "486"],
+      shopSlug: "oozorasubaru",
+      newsQuery: "大空スバル hololive",
+      bio: "元氣滿滿的運動社團經理，招牌企劃《大空警察》與週末晨間雜談《おはすば》。",
+      hoursThisMonth: 68.5
+    },
+    {
+      id: "raden",
+      name: "儒烏風亭螺鈿 (Juufuutei Raden)",
+      group: "hololive DEV_IS / ReGLOSS",
+      color: "#34d399",
+      subs: "115 萬人訂閱",
+      channelId: "UCdXAk5MpyLD8594lm_OvtGQ",
+      keywords: ["螺鈿", "儒烏風亭", "らでん", "Raden"],
+      shopSlug: "juufuuteiraden",
+      newsQuery: "儒烏風亭らでん hololive",
+      bio: "熱愛落語、美術館巡禮與傳統文化的藝文系 VTuber，近期舉辦《誰最懂螺鈿？》與東京國立博物館合作展。",
+      hoursThisMonth: 74.0
+    },
+    {
+      id: "sopia",
+      name: "宙科そぴあ (Sorashina Sopia)",
+      group: "hololive / アソビ★まわり隊！",
+      color: "#a78bfa",
+      subs: "35.9 萬人訂閱",
+      channelId: "UCROQtXcp2loQEmvpe5rhJzQ",
+      keywords: ["宙科", "そぴあ", "Sopia", "ソピア"],
+      shopSlug: "sorashinasopia",
+      newsQuery: "宙科そぴあ hololive",
+      bio: "物理博士、自稱天才的太空人！熱衷科學雜談與《hololive Dreams》主線攻略。",
+      hoursThisMonth: 81.5
+    }
+  ],
+  clippers: [
+      {
+          "id": "cp_holo_official",
+          "name": "hololive 官方頻道（精選短片與精華）",
+          "channelId": "UCJFZiqLMntJufDCHc6bQixg",
+          "lang": "日文精華"
+      },
+      {
+          "id": "cp_1",
+          "name": "哭哭公園烤香菇攤【儒烏風亭らでん中文精華】",
+          "channelId": "UC2WKYakMQUIotucpyohyJOA",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_2",
+          "name": "姬同鴨講 hololive切り抜き",
+          "channelId": "UCUjiewGYVBQe74rQSTKkiFQ",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_3",
+          "name": "大空Production",
+          "channelId": "UChuO0zgBu-bxz4lZ_mB44vw",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_4",
+          "name": "單推人【野兔】【飯糰】【雪民】【座員】【眷屬】【船員】【スバ友】",
+          "channelId": "UCER0cLGeVtJm-cETuOKoVvA",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_5",
+          "name": "莉莉華社長的私人助理【一条莉々華 中文剪輯】",
+          "channelId": "UCNsRcZJCpwCRlDYzLwju0ZQ",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_6",
+          "name": "Hololive Vtuber 中譯與精華",
+          "channelId": "UC2O_MEf6NEVX-0RZfVpji2g",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_7",
+          "name": "飛鼠工坊 Owlcean's Ratbirb【Hololive中文烤肉】",
+          "channelId": "UCQQZwDRzuDZwe9q0Tldtx6Q",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_8",
+          "name": "Hololive箱推虎",
+          "channelId": "UCFREDjq-CjYRqQPCl7qDDzQ",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_9",
+          "name": "Hololive台灣應援烤肉屋",
+          "channelId": "UCl1dhq2E5h2yLVRz73z540g",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_10",
+          "name": "屍體在翻譯 Hololive Vtuber",
+          "channelId": "UC5EnPNvbYTKwJC2NxL4OwRg",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_11",
+          "name": "花心大叔的Holo廚房",
+          "channelId": "UCB9PcTmdiuiZn6rPPhPKsFw",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_12",
+          "name": "hololive小酒館",
+          "channelId": "UCvZ_d7PI8d6I_4z-Xlm5ZHQ",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_13",
+          "name": "杏物語【Hololive Monogatari】",
+          "channelId": "UCRM8o1sIyqRh8qRP0Zrop7g",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_14",
+          "name": "小恐龍烤肉屋【Vtuber中文精華】",
+          "channelId": "UC65yxNIJ9-1i_C45JAGrjsw",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_15",
+          "name": "YESYMD【Vtuber剪輯頻道與烤肉精華】",
+          "channelId": "UCZpLJvOj9uIcJxDEv1iYkXA",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_16",
+          "name": "UF烤肉莊【ゆーエフ切り抜き莊】",
+          "channelId": "UC43Si2gldb0ZUW5xcv4ao3w",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_17",
+          "name": "DD烤烤薑餅人【烤肉man】",
+          "channelId": "UCDSQC_AwS35z81Qyh3qcOCw",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_18",
+          "name": "東巴小熊與阿熊雙人烤肉組",
+          "channelId": "UCMkXH8WS0jBxZtaZaBtQgqw",
+          "lang": "繁中精華"
+      },
+      {
+          "id": "cp_19",
+          "name": "MakiQ【切り抜き屋】",
+          "channelId": "UC6UWd4QedNXaDGi3Hk_OTsA",
+          "lang": "日文精華"
+      },
+      {
+          "id": "cp_20",
+          "name": "屋上の切り抜き屋",
+          "channelId": "UCPfB7gx9yKfzfVirTX77LFA",
+          "lang": "日文精華"
+      }
+  ],
+  streams: [
+    {
+      id: "st_1",
+      talentId: "sopia",
+      title: "【#ホロドリ】メインクエスト1章ラストスパートっ！！",
+      status: "live",
+      time: "2026-12-29 11:00",
+      duration: "直播中",
+      url: "https://www.youtube.com/watch?v=2GhBLC2qpBk"
+    },
+    {
+      id: "st_2",
+      talentId: "sopia",
+      title: "年末運氣大考驗｜Sopia 參戰博衣こより的ポカジャン盃",
+      status: "upcoming",
+      time: "2026-12-29 19:00",
+      duration: "已排定 (24H內)",
+      url: "https://www.youtube.com/@SorashinaSopia"
+    },
+    {
+      id: "st_3",
+      talentId: "subaru",
+      title: "【大空警察 2026】年末特別搜查庭！全員到齊審判大會",
+      status: "archived",
+      time: "2026-12-28 20:00",
+      duration: "02:45:10",
+      url: "https://www.youtube.com/@OozoraSubaru"
+    },
+    {
+      id: "st_4",
+      talentId: "raden",
+      title: "【誰最懂螺鈿？】誰才是真正的螺鈿通決賽！網路青梅竹馬參戰",
+      status: "archived",
+      time: "2026-12-28 19:00",
+      duration: "01:52:30",
+      url: "https://www.youtube.com/@JuufuuteiRaden"
+    }
+  ],
+  clips: [
+    {
+      id: "cl_1",
+      talentId: "sopia",
+      sourceStreamId: "st_3",
+      lang: "繁中精華",
+      title: "【大空警察2026】Sopia 作為關鍵證人登場！一本正經講物理結果全場爆笑",
+      clipper: "太空船翻譯組",
+      duration: "04:18",
+      isShort: false,
+      url: "https://www.youtube.com/results?search_query=大空警察+宙科そぴあ"
+    },
+    {
+      id: "cl_2",
+      talentId: "subaru",
+      sourceStreamId: "st_3",
+      lang: "繁中精華",
+      title: "大空昴被證人反將一軍！現場慘叫「為什麼會變成這樣啊！」",
+      clipper: "鴨子烤肉攤",
+      duration: "03:45",
+      isShort: false,
+      url: "https://www.youtube.com/results?search_query=大空スバル+大空警察"
+    },
+    {
+      id: "cl_3",
+      talentId: "raden",
+      sourceStreamId: "st_4",
+      lang: "繁中精華",
+      title: "【誰最懂螺鈿】考題竟然出現布丁狗的專長？Sopia 賽後崩潰發誓要惡補",
+      clipper: "螺鈿美術館分館",
+      duration: "05:12",
+      isShort: false,
+      url: "https://www.youtube.com/results?search_query=儒烏風亭螺鈿+誰最懂螺鈿"
+    },
+    {
+      id: "cl_4",
+      talentId: "raden",
+      sourceStreamId: "st_4",
+      lang: "日文精華",
+      title: "【切り抜き】らでん王決定戦！まさかのポムポムプリン問題に一同驚愕",
+      clipper: "ホロ切り抜き速報",
+      duration: "00:58",
+      isShort: true,
+      url: "https://www.youtube.com/results?search_query=らでん+切り抜き"
+    }
+  ],
+  eventsAndGoods: [
+    {
+      id: "eg_1",
+      talentId: "sopia",
+      category: "跨年特番 & 節目",
+      date: "2026-12-31 16:51 ~ 2027-01-01 02:10",
+      title: "跨年特番《ゆくホロくるホロ》｜Sopia 的新人研修",
+      desc: "hololive 官方台 14:30 開播，Sopia 與アソビ★まわり隊！於 16:51 登場向前輩學習直播技巧。",
+      goodsSummary: "關聯周邊：《7つの甘罪》萬聖節限定語音（販售至 2027/01/04 17:00）",
+      url: "https://sopialab.com/"
+    },
+    {
+      id: "eg_2",
+      talentId: "sopia",
+      category: "新曲 & 周邊發售",
+      date: "2026-12-26 起官方商店販售中",
+      title: "アソビ★まわり隊！〈怪物〉翻唱 & GURU★GROOVE 03 周邊",
+      desc: "四人合唱 YOASOBI〈怪物〉公開，同步推出夜光主題周邊系列。",
+      goodsSummary: "周邊清單：壓克力立牌 (¥1,870)、徽章組 (¥1,320)、夜光橡膠鑰匙圈 (¥1,540)、夜光貼紙 (¥770)",
+      url: "https://shop.hololivepro.com/collections/sorashinasopia"
+    },
+    {
+      id: "eg_3",
+      talentId: "sopia",
+      category: "線下展覽 & 限定周邊",
+      date: "2027-01-08 ~ 01-31（1/18 休館）",
+      title: "hololive Grand Reception 大阪巡迴展 & 模擬簽名會",
+      desc: "Sopia 晚禮服造型登場！兩期語音導覽皆可選第 6 組，模擬簽名體驗券含稅 ¥2,000（附 A5 紀念相片）。",
+      goodsSummary: "展場限定周邊：背景極光壓克力立牌 (¥2,200)、簽名留言壓克力板 (¥4,000)、B2半裁掛軸 (¥2,750)、隨機徽章/迷你色紙 (¥550)",
+      url: "https://sopialab.com/"
+    },
+    {
+      id: "eg_4",
+      talentId: "raden",
+      category: "博物館合作展 & 周邊",
+      date: "2027-01-13 ~ 03-22",
+      title: "儒烏風亭螺鈿 meets 東京國立博物館（上野公園）",
+      desc: "提供儒烏風亭螺鈿專屬館內導覽語音與專用謎解き解謎手冊。",
+      goodsSummary: "合作周邊：等身／迷你壓克力立牌、B2掛軸（ClaN MARKET 預約出貨），博物館現場另售隨機扇子吊飾與徽章（共7款）",
+      url: "https://raden2027.clan-entertainment.com/"
+    },
+    {
+      id: "eg_5",
+      talentId: "subaru",
+      category: "紀念周邊出貨 & 盒玩",
+      date: "2027-01 中旬出貨 / 2027-03 發售",
+      title: "大空スバル 誕生日記念 2026 & PalVerse hololive vol.2",
+      desc: "女僕運動服主題生日紀念周邊預計 2027 年 1 月中旬陸續出貨；2027 年 3 月推出 PalVerse Q版模型。",
+      goodsSummary: "生日周邊：完整套組 (¥13,200)、亮粉壓克力立牌 (¥2,200)、咖哩盤 (¥4,730)、鴨子咖哩匙 (¥1,870)、T恤 (¥4,400)",
+      url: "https://shop.hololivepro.com/collections/oozorasubaru"
+    },
+    {
+      id: "eg_6",
+      talentId: "all",
+      category: "大型線下盛會 & 全員周邊",
+      date: "2027-03-12 ~ 03-14",
+      title: "hololive SUPER EXPO 2027 & 8th fes. Brand-New Fanfare",
+      desc: "千葉幕張展覽館舉辦，大空昴、儒烏風亭螺鈿、宙科そぴあ皆已列入參展名單！3次抽選截止至 2027/01/14，一般售票 02/06 開跑。",
+      goodsSummary: "活動周邊：EXPO 2027 “hololive CLIPPING” 主題限定周邊與應援法被、手燈（官方商店同步預購）",
+      url: "https://hololivesuperexpo.hololivepro.com/2027/"
+    }
+  ]
+};
+
+function loadInitialData() {
+  const v3 = localStorage.getItem(STORAGE_KEY);
+  if (v3) {
+    const parsed = JSON.parse(v3);
+    if (!parsed.clippers) parsed.clippers = [];
+    // 自動補齊新版預設的烤肉頻道（不重複加入）
+    DEFAULT_DATA.clippers.forEach(defCp => {
+      if (!parsed.clippers.some(c => c.channelId === defCp.channelId)) {
+        parsed.clippers.push(defCp);
+      }
+    });
+    return parsed;
+  }
+  const v2 = localStorage.getItem(OLD_STORAGE_KEY);
+  if (v2) {
+    const parsed = JSON.parse(v2);
+    if (!parsed.clippers) parsed.clippers = DEFAULT_DATA.clippers;
+    parsed.talents = (parsed.talents || []).map(t => {
+      const def = DEFAULT_DATA.talents.find(d => d.id === t.id);
+      return {
+        ...t,
+        keywords: t.keywords || (def ? def.keywords : [t.name.split(" ")[0]]),
+        shopSlug: t.shopSlug || (def ? def.shopSlug : ""),
+        newsQuery: t.newsQuery || (def ? def.newsQuery : `${t.name.split(" ")[0]} hololive`)
+      };
+    });
+    return parsed;
+  }
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+
+let appData = loadInitialData();
+let selectedTalent = "all";
+let currentTab = "streams";
+let clipLangFilter = "all";
+let sourceStreamFilter = "all";
+let eventCatFilter = "all";
+
+function persist() {
+  appData.lastUpdated = new Date().toLocaleString("zh-TW", { hour12: false });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  document.getElementById("lastUpdated").textContent = "最後更新：" + appData.lastUpdated;
+}
+
+function getTalent(id) {
+  if (id === "all") return { name: "hololive 全體", color: "#38bdf8", group: "hololive", subs: "-", bio: "" };
+  return appData.talents.find(t => t.id === id) || { name: "hololive 成員", color: "#38bdf8", group: "hololive", subs: "-", bio: "" };
+}
+
+function stripHtml(html) {
+  const tmp = document.createElement("div");
+  tmp.innerHTML = html || "";
+  return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
+}
+
+function renderTalentBar() {
+  const bar = document.getElementById("talentBar");
+  let html = `<div class="talent-pill ${selectedTalent === 'all' ? 'active' : ''}" onclick="selectTalent('all')">
+    <span class="dot" style="background:var(--accent)"></span> 🌟 全部推角 (${appData.talents.length})
+  </div>`;
+  appData.talents.forEach(t => {
+    html += `<div class="talent-pill ${selectedTalent === t.id ? 'active' : ''}" onclick="selectTalent('${t.id}')">
+      <span class="dot" style="background:${t.color}"></span> ${t.name.split(" ")[0]}
+    </div>`;
+  });
+  bar.innerHTML = html;
+}
+
+function renderProfileBanner() {
+  const banner = document.getElementById("profileBanner");
+  const liveStream = appData.streams.find(s => s.status === "live" && (selectedTalent === "all" || s.talentId === selectedTalent));
+  if (selectedTalent === "all") {
+    banner.innerHTML = `
+      <div class="profile-info">
+        <h2>📡 hololive 跨成員整合觀測台 <span class="badge">大空昴 · 螺鈿 · 宙科そぴあ</span></h2>
+        <p style="color:var(--muted); font-size:0.9rem; margin-top:4px;">免 API Key 整合直播 RSS、烤肉頻道精華自動分類、官方商店周邊新品與活動快訊。</p>
+      </div>
+      ${liveStream ? `<div><span class="badge live-tag">● 直播中</span> <a class="link-btn" href="${liveStream.url}" target="_blank">${liveStream.title} ↗</a></div>` : ""}
+    `;
+  } else {
+    const t = getTalent(selectedTalent);
+    banner.innerHTML = `
+      <div class="profile-info">
+        <h2 style="color:${t.color}">${t.name} <span class="badge">${t.group}</span> <span class="badge">${t.subs}</span></h2>
+        <p style="color:var(--muted); font-size:0.9rem; margin-top:4px;">${t.bio}</p>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        ${t.channelId ? `<a class="link-btn" href="https://www.youtube.com/channel/${t.channelId}" target="_blank">YouTube 頻道 ↗</a>` : ""}
+        ${t.shopSlug ? `<a class="link-btn" href="https://shop.hololivepro.com/collections/${t.shopSlug}" target="_blank">官方周邊商店 ↗</a>` : ""}
+      </div>
+    `;
+  }
+}
+
+function selectTalent(id) {
+  selectedTalent = id;
+  sourceStreamFilter = "all";
+  renderAll();
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll(".tab").forEach(el => el.classList.toggle("active", el.dataset.tab === tab));
+  renderTabContent();
+}
+
+function filterByTalent(list, includeAllTag = false) {
+  if (selectedTalent === "all") return list;
+  return list.filter(item => item.talentId === selectedTalent || (includeAllTag && item.talentId === "all"));
+}
+
+function lookupClipsFromStream(streamId) {
+  sourceStreamFilter = streamId;
+  switchTab("clips");
+}
+
+function removeClipper(id) {
+  appData.clippers = (appData.clippers || []).filter(c => c.id !== id);
+  persist();
+  renderTabContent();
+}
+
+function renderTabContent() {
+  const container = document.getElementById("tabContent");
+  if (currentTab === "streams") {
+    const list = filterByTalent(appData.streams);
+    container.innerHTML = `
+      <div class="section-bar">
+        <h3>📡 直播觀測與 24 小時已排定行程（共 ${list.length} 筆）</h3>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button class="sync-btn" onclick="fetchLiveRSS()">🔄 僅同步 YouTube 影片</button>
+        </div>
+      </div>
+      <div class="grid">
+        ${list.map(s => {
+          const t = getTalent(s.talentId);
+          const clipCount = appData.clips.filter(c => c.sourceStreamId === s.id).length;
+          return `
+            <div class="card">
+              <div class="card-header">
+                <span class="tag" style="border-left:3px solid ${t.color}">${t.name.split(" ")[0]}</span>
+                <span class="badge ${s.status === 'live' ? 'live-tag' : ''}">${s.status === 'live' ? '● 直播中' : s.status === 'upcoming' ? '🕒 24H 排定' : '📼 存檔'}</span>
+              </div>
+              <div class="card-title">${s.title}</div>
+              <div class="meta">
+                <span>🗓️ ${s.time}</span>
+                <span>⏱️ ${s.duration}</span>
+              </div>
+              <div class="card-actions">
+                <button onclick="lookupClipsFromStream('${s.id}')">🔍 同元配信剪輯 (${clipCount})</button>
+                <a class="link-btn" href="${s.url}" target="_blank">開啟影片 ↗</a>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  } else if (currentTab === "clips") {
+    let list = filterByTalent(appData.clips, true);
+    if (clipLangFilter !== "all") list = list.filter(c => c.lang === clipLangFilter);
+    if (sourceStreamFilter !== "all") list = list.filter(c => c.sourceStreamId === sourceStreamFilter);
+    const activeStreamObj = appData.streams.find(s => s.id === sourceStreamFilter);
+    const clippers = appData.clippers || [];
+
+    container.innerHTML = `
+      <div class="section-bar">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="${clipLangFilter === 'all' ? 'primary' : ''}" onclick="clipLangFilter='all'; renderTabContent()">全部精華</button>
+          <button class="${clipLangFilter === '繁中精華' ? 'primary' : ''}" onclick="clipLangFilter='繁中精華'; renderTabContent()">🇹🇼 繁中烤肉</button>
+          <button class="${clipLangFilter === '日文精華' ? 'primary' : ''}" onclick="clipLangFilter='日文精華'; renderTabContent()">🇯🇵 日文切り抜き</button>
+          ${activeStreamObj ? `<span class="tag" style="background:rgba(56,189,248,0.2); color:#38bdf8;">🎯 同元配信篩選：${activeStreamObj.title.slice(0,18)}... <b style="cursor:pointer;margin-left:6px;" onclick="sourceStreamFilter='all';renderTabContent()">✕</b></span>` : ""}
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="sync-btn" onclick="fetchClipsRSS()">🔄 同步最新精華剪輯</button>
+          <button onclick="openAddModal('clipper')">➕ 新增烤肉頻道</button>
+        </div>
+      </div>
+
+      <div class="clipper-bar">
+        <span>✂️ 已追蹤的精華／烤肉頻道 (${clippers.length})：</span>
+        ${clippers.length ? clippers.map(cp => `
+          <span class="clipper-chip">${cp.name} (${cp.lang}) <b title="移除" onclick="removeClipper('${cp.id}')">✕</b></span>
+        `).join("") : `<span>尚未新增烤肉頻道，點擊右側「➕ 新增烤肉頻道」填入 YouTube Channel ID 即可自動抓取。</span>`}
+      </div>
+
+      <div class="grid">
+        ${list.length ? list.map(c => {
+          const t = getTalent(c.talentId);
+          const src = appData.streams.find(s => s.id === c.sourceStreamId);
+          return `
+            <div class="card">
+              <div class="card-header">
+                <span class="tag" style="border-left:3px solid ${t.color}">${t.name.split(" ")[0]} · ${c.lang}</span>
+                <span class="badge">${c.isShort ? '📱 Shorts 直式' : '🎬 橫式精華'} · ${c.duration}</span>
+              </div>
+              <div class="card-title">${c.title}</div>
+              <div class="meta">
+                <span>✂️ 剪輯：${c.clipper}</span>
+                ${src ? `<span>🔗 出處：${src.title.slice(0, 20)}...</span>` : ""}
+              </div>
+              <div class="card-actions">
+                ${src ? `<button onclick="lookupClipsFromStream('${src.id}')">同場其他剪輯</button>` : "<span></span>"}
+                <a class="link-btn" href="${c.url}" target="_blank">觀看精華 ↗</a>
+              </div>
+            </div>
+          `;
+        }).join("") : `<p style="color:var(--muted);">目前篩選條件下尚無剪輯資料，可點擊上方「🔄 同步最新精華剪輯」或手動新增。</p>`}
+      </div>
+    `;
+  } else if (currentTab === "events_goods") {
+    let list = filterByTalent(appData.eventsAndGoods, true);
+    if (eventCatFilter === "hasGoods") list = list.filter(e => e.goodsSummary && e.goodsSummary.trim() !== "");
+
+    container.innerHTML = `
+      <div class="section-bar">
+        <h3>🎪 活動情報、線下展覽與關聯周邊總覽（共 ${list.length} 筆）</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="sync-btn" onclick="fetchEventsAndGoodsRSS()">🔄 同步周邊與活動快訊</button>
+          <button class="${eventCatFilter === 'all' ? 'primary' : ''}" onclick="eventCatFilter='all'; renderTabContent()">全部</button>
+          <button class="${eventCatFilter === 'hasGoods' ? 'primary' : ''}" onclick="eventCatFilter='hasGoods'; renderTabContent()">🛍️ 含周邊情報</button>
+        </div>
+      </div>
+      <div class="grid">
+        ${list.map(e => {
+          const t = getTalent(e.talentId);
+          return `
+            <div class="card">
+              <div class="card-header">
+                <span class="tag" style="border-left:3px solid ${t.color}">${t.name.split(" ")[0]}</span>
+                <span class="badge">${e.category}</span>
+              </div>
+              <div class="card-title">${e.title}</div>
+              <div class="meta">🗓️ ${e.date}</div>
+              <p style="font-size:0.88rem; color:#cbd5e1;">${e.desc}</p>
+              ${e.goodsSummary ? `<div class="goods-box">🛍️ <b>${e.goodsSummary}</b></div>` : ""}
+              <div class="card-actions">
+                <span></span>
+                ${e.url ? `<a class="link-btn" href="${e.url}" target="_blank">官方情報／商店頁 ↗</a>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  } else if (currentTab === "rank") {
+    const sortedTalents = [...appData.talents].sort((a,b) => (b.hoursThisMonth||0) - (a.hoursThisMonth||0));
+    const maxHours = Math.max(...sortedTalents.map(t => t.hoursThisMonth || 1), 100);
+
+    container.innerHTML = `
+      <div class="section-bar"><h3>🏆 本月爆肝直播時數排行榜</h3></div>
+      <div>
+        ${sortedTalents.map((t, idx) => `
+          <div class="leaderboard-row">
+            <div style="min-width:190px; font-weight:700;">#${idx+1} ${t.name.split(" ")[0]}</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${((t.hoursThisMonth||0)/maxHours)*100}%; background:${t.color};"></div></div>
+            <div style="font-weight:700; color:${t.color};">${t.hoursThisMonth || 0} 小時</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+}
+
+async function fetchLiveRSS(silent = false) {
+  const statusEl = document.getElementById("syncText");
+  const talentsWithChannel = appData.talents.filter(t => t.channelId && t.channelId.startsWith("UC"));
+  if (!talentsWithChannel.length) {
+    if (!silent) statusEl.textContent = "⚠️ 尚未設定 YouTube Channel ID，請先新增頻道 ID。";
+    return 0;
+  }
+  if (!silent) statusEl.textContent = "⏳ 正在同步成員最新 YouTube 影片與直播存檔...";
+  let addedCount = 0;
+
+  for (const t of talentsWithChannel) {
+    try {
+      const rssUrl = encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?channel_id=${t.channelId}`);
+      const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
+      const json = await res.json();
+      if (json.status === "ok" && Array.isArray(json.items)) {
+        json.items.slice(0, 5).forEach(item => {
+          const exists = appData.streams.some(s => s.url === item.link || s.title === item.title);
+          if (!exists) {
+            appData.streams.unshift({
+              id: "rss_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+              talentId: t.id,
+              title: item.title,
+              status: "archived",
+              time: (item.pubDate || "").slice(0, 16),
+              duration: "RSS 自動同步",
+              url: item.link
+            });
+            addedCount++;
+          }
+        });
+      }
+    } catch (err) {
+      console.warn("RSS sync failed for", t.name, err);
+    }
+  }
+  if (!silent) {
+    persist();
+    renderAll();
+    statusEl.textContent = addedCount > 0
+      ? `✅ 影片同步完成！已自動新增 ${addedCount} 筆最新 YouTube 影片。`
+      : `✅ 已檢查官方頻道，目前 YouTube 影片已是最新狀態！`;
+  }
+  return addedCount;
+}
+
+async function fetchClipsRSS(silent = false) {
+  const statusEl = document.getElementById("syncText");
+  const clippers = (appData.clippers || []).filter(c => c.channelId && c.channelId.startsWith("UC"));
+  if (!clippers.length) {
+    if (!silent) statusEl.textContent = "⚠️ 尚未設定追蹤的烤肉頻道，請至「精華剪輯」分頁點擊「➕ 新增烤肉頻道」。";
+    return 0;
+  }
+  if (!silent) statusEl.textContent = "⏳ 正在從追蹤的烤肉／精華頻道抓取最新剪輯並自動分類...";
+  let addedCount = 0;
+
+  for (const cp of clippers) {
+    try {
+      const rssUrl = encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?channel_id=${cp.channelId}`);
+      const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
+      const json = await res.json();
+      if (json.status === "ok" && Array.isArray(json.items)) {
+        json.items.slice(0, 10).forEach(item => {
+          const title = item.title || "";
+          const exists = appData.clips.some(c => c.url === item.link || c.title === title);
+          if (exists) return;
+
+          let matchedTalentId = "all";
+          for (const t of appData.talents) {
+            const kws = t.keywords || [t.name.split(" ")[0]];
+            if (kws.some(kw => kw && title.toLowerCase().includes(kw.toLowerCase()))) {
+              matchedTalentId = t.id;
+              break;
+            }
+          }
+
+          if (cp.id === "cp_holo_official" && matchedTalentId === "all") return;
+
+          appData.clips.unshift({
+            id: "cl_rss_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+            talentId: matchedTalentId,
+            sourceStreamId: "",
+            lang: cp.lang || "繁中精華",
+            title: title,
+            clipper: cp.name,
+            duration: (item.pubDate || "").slice(5, 10) + " 同步",
+            isShort: (item.link || "").includes("/shorts/"),
+            url: item.link
+          });
+          addedCount++;
+        });
+      }
+    } catch (err) {
+      console.warn("Clipper RSS sync failed for", cp.name, err);
+    }
+  }
+
+  if (!silent) {
+    persist();
+    renderAll();
+    statusEl.textContent = addedCount > 0
+      ? `✅ 精華同步完成！已自動抓取並分類 ${addedCount} 筆最新精華剪輯。`
+      : `✅ 已檢查追蹤的烤肉頻道，目前沒有新增符合關鍵字的精華影片。`;
+  }
+  return addedCount;
+}
+
+async function fetchEventsAndGoodsRSS(silent = false) {
+  const statusEl = document.getElementById("syncText");
+  if (!silent) statusEl.textContent = "⏳ 正在同步 hololive 官方商店新品 (.atom) 與 Google News 活動快訊...";
+  let addedGoods = 0;
+  let addedNews = 0;
+
+  for (const t of appData.talents) {
+    if (t.shopSlug) {
+      try {
+        const atomUrl = encodeURIComponent(`https://shop.hololivepro.com/collections/${t.shopSlug}.atom`);
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${atomUrl}`);
+        const json = await res.json();
+        if (json.status === "ok" && Array.isArray(json.items)) {
+          json.items.slice(0, 4).forEach(item => {
+            const exists = appData.eventsAndGoods.some(e => e.url === item.link || e.title === item.title);
+            if (!exists) {
+              const cleanDesc = stripHtml(item.description).slice(0, 90);
+              appData.eventsAndGoods.unshift({
+                id: "shop_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+                talentId: t.id,
+                category: "🛍️ 官方商店新品",
+                date: (item.pubDate || "").slice(0, 10) + " 上架／更新",
+                title: item.title,
+                desc: cleanDesc ? cleanDesc + "..." : "hololive 官方商店最新上架商品。",
+                goodsSummary: `官方商店同步品項：${item.title}`,
+                url: item.link
+              });
+              addedGoods++;
+            }
+          });
+        }
+      } catch (err) {
+        console.warn("Shop atom sync failed for", t.name, err);
+      }
+    }
+
+    if (t.newsQuery) {
+      try {
+        const gnewsUrl = encodeURIComponent(`https://news.google.com/rss/search?q=${encodeURIComponent(t.newsQuery)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant`);
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${gnewsUrl}`);
+        const json = await res.json();
+        if (json.status === "ok" && Array.isArray(json.items)) {
+          json.items.slice(0, 3).forEach(item => {
+            const exists = appData.eventsAndGoods.some(e => e.url === item.link || e.title === item.title);
+            if (!exists) {
+              appData.eventsAndGoods.unshift({
+                id: "news_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+                talentId: t.id,
+                category: "📰 最新活動快訊",
+                date: (item.pubDate || "").slice(0, 10),
+                title: item.title,
+                desc: "透過 Google News 自動彙整之最新聯名、展覽或媒體報導。",
+                goodsSummary: "",
+                url: item.link
+              });
+              addedNews++;
+            }
+          });
+        }
+      } catch (err) {
+        console.warn("Google News RSS sync failed for", t.name, err);
+      }
+    }
+  }
+
+  if (!silent) {
+    persist();
+    renderAll();
+    statusEl.textContent = (addedGoods + addedNews) > 0
+      ? `✅ 周邊與活動同步完成！新增 ${addedGoods} 筆官方新品、${addedNews} 筆最新活動快訊。`
+      : `✅ 已檢查官方商店與新聞源，目前活動與周邊情報已是最新狀態！`;
+  }
+  return { addedGoods, addedNews };
+}
+
+async function syncAll() {
+  const statusEl = document.getElementById("syncText");
+  statusEl.textContent = "⏳ 正在執行一鍵全面同步（YouTube 影片 + 精華剪輯 + 官方周邊 + 活動新聞）...";
+  const [stCount, clCount, egRes] = await Promise.all([
+    fetchLiveRSS(true),
+    fetchClipsRSS(true),
+    fetchEventsAndGoodsRSS(true)
+  ]);
+  persist();
+  renderAll();
+  const total = stCount + clCount + egRes.addedGoods + egRes.addedNews;
+  statusEl.textContent = total > 0
+    ? `✅ 全面同步完成！共新增：影片 ${stCount} 筆、精華 ${clCount} 筆、官方周邊 ${egRes.addedGoods} 筆、活動新聞 ${egRes.addedNews} 筆。`
+    : `✅ 全面同步檢查完成，所有分頁資料皆已是最新狀態！`;
+}
+
+function openAddModal(defaultType) {
+  if (defaultType) document.getElementById("entryType").value = defaultType;
+  document.getElementById("modalBackdrop").style.display = "flex";
+  renderModalFields();
+}
+function closeModal() {
+  document.getElementById("modalBackdrop").style.display = "none";
+}
+
+function renderModalFields() {
+  const type = document.getElementById("entryType").value;
+  const box = document.getElementById("dynamicFields");
+  const talentOptions = `<option value="all">🌟 全體 / 多人連動</option>` + appData.talents.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
+  const streamOptions = `<option value="">（不關聯特定直播）</option>` + appData.streams.map(s => `<option value="${s.id}">${s.title.slice(0,28)}...</option>`).join("");
+
+  if (type === "stream") {
+    box.innerHTML = `
+      <div class="form-group"><label>所屬成員</label><select id="f_talent">${talentOptions}</select></div>
+      <div class="form-group"><label>直播／影片標題</label><input id="f_title" placeholder="輸入標題"></div>
+      <div class="form-group"><label>狀態</label><select id="f_status"><option value="live">● 直播中</option><option value="upcoming">🕒 24H 內已排定</option><option value="archived">📼 存檔</option></select></div>
+      <div class="form-group"><label>時間</label><input id="f_time" value="${new Date().toISOString().slice(0,16).replace('T',' ')}"></div>
+      <div class="form-group"><label>YouTube 連結</label><input id="f_url" placeholder="https://www.youtube.com/..."></div>
+    `;
+  } else if (type === "clip") {
+    box.innerHTML = `
+      <div class="form-group"><label>所屬成員</label><select id="f_talent">${talentOptions}</select></div>
+      <div class="form-group"><label>關聯同元配信（可選）</label><select id="f_source">${streamOptions}</select></div>
+      <div class="form-group"><label>語言分類</label><select id="f_lang"><option value="繁中精華">繁中精華</option><option value="日文精華">日文精華</option></select></div>
+      <div class="form-group"><label>精華標題</label><input id="f_title" placeholder="輸入精華標題"></div>
+      <div class="form-group"><label>烤肉MAN / 剪輯頻道</label><input id="f_clipper" placeholder="頻道名稱"></div>
+      <div class="form-group"><label>影片連結</label><input id="f_url" placeholder="https://www.youtube.com/..."></div>
+    `;
+  } else if (type === "clipper") {
+    box.innerHTML = `
+      <div class="form-group"><label>烤肉MAN / 剪輯頻道名稱</label><input id="f_cp_name" placeholder="例如：鴨子烤肉攤"></div>
+      <div class="form-group"><label>YouTube Channel ID（以 UC 開頭，必填）</label><input id="f_cp_cid" placeholder="例如：UCxxxxxxxxxxxxxxxxxxxxxx"></div>
+      <div class="form-group"><label>主要語言分類</label><select id="f_cp_lang"><option value="繁中精華">🇹🇼 繁中精華</option><option value="日文精華">🇯🇵 日文精華</option></select></div>
+      <p style="font-size:0.78rem; color:var(--muted);">💡 新增後點擊「同步最新精華剪輯」，系統會自動抓取該頻道最新影片並依成員關鍵字分類。</p>
+    `;
+  } else if (type === "event_good") {
+    box.innerHTML = `
+      <div class="form-group"><label>所屬成員</label><select id="f_talent">${talentOptions}</select></div>
+      <div class="form-group"><label>標籤分類</label><input id="f_cat" value="活動 & 周邊發售"></div>
+      <div class="form-group"><label>日期／期間</label><input id="f_date" value="2027-01-01"></div>
+      <div class="form-group"><label>活動或系列標題</label><input id="f_title" placeholder="例如：誕生日紀念 2027 / 聯名快閃店"></div>
+      <div class="form-group"><label>活動內容說明</label><textarea id="f_desc" rows="2" placeholder="輸入時間、地點或活動重點"></textarea></div>
+      <div class="form-group"><label>關聯周邊清單與價格（選填）</label><textarea id="f_goods" rows="2" placeholder="例如：壓克力立牌 (¥1,870)、徽章組 (¥1,320)"></textarea></div>
+      <div class="form-group"><label>官方連結（選填）</label><input id="f_url" placeholder="https://shop.hololivepro.com/"></div>
+    `;
+  } else if (type === "talent") {
+    box.innerHTML = `
+      <div class="form-group"><label>YouTuber / VTuber 名稱</label><input id="f_name" placeholder="例如：博衣こより (Hakui Koyori)"></div>
+      <div class="form-group"><label>所屬團體</label><input id="f_group" value="hololive"></div>
+      <div class="form-group"><label>YouTube Channel ID（以 UC 開頭）</label><input id="f_cid" placeholder="例如：UC6eWCld0KwmyHFbAqK3V-Rw"></div>
+      <div class="form-group"><label>精華自動分類關鍵字（以逗號分隔）</label><input id="f_kws" placeholder="例如：博衣, こより, Koyori"></div>
+      <div class="form-group"><label>官方商店 Slug（選填，用於自動抓周邊）</label><input id="f_slug" placeholder="例如：hakuikoyori"></div>
+      <div class="form-group"><label>代表色</label><input type="color" id="f_color" value="#f472b6"></div>
+      <div class="form-group"><label>簡介</label><input id="f_bio" placeholder="一句話介紹"></div>
+    `;
+  }
+}
+
+function saveNewEntry() {
+  const type = document.getElementById("entryType").value;
+  const id = type + "_" + Date.now();
+  if (type === "stream") {
+    appData.streams.unshift({
+      id,
+      talentId: document.getElementById("f_talent").value,
+      title: document.getElementById("f_title").value || "未命名直播",
+      status: document.getElementById("f_status").value,
+      time: document.getElementById("f_time").value,
+      duration: "手動新增",
+      url: document.getElementById("f_url").value || "https://www.youtube.com"
+    });
+  } else if (type === "clip") {
+    appData.clips.unshift({
+      id,
+      talentId: document.getElementById("f_talent").value,
+      sourceStreamId: document.getElementById("f_source").value,
+      lang: document.getElementById("f_lang").value,
+      title: document.getElementById("f_title").value || "未命名精華",
+      clipper: document.getElementById("f_clipper").value || "熱心烤肉MAN",
+      duration: "精華",
+      isShort: false,
+      url: document.getElementById("f_url").value || "https://www.youtube.com"
+    });
+  } else if (type === "clipper") {
+    const cid = document.getElementById("f_cp_cid").value.trim();
+    if (!cid.startsWith("UC")) {
+      alert("⚠️ 請輸入正確的 YouTube Channel ID（必須以 UC 開頭）！");
+      return;
+    }
+    if (!appData.clippers) appData.clippers = [];
+    appData.clippers.push({
+      id,
+      name: document.getElementById("f_cp_name").value.trim() || "自訂烤肉頻道",
+      channelId: cid,
+      lang: document.getElementById("f_cp_lang").value
+    });
+  } else if (type === "event_good") {
+    appData.eventsAndGoods.unshift({
+      id,
+      talentId: document.getElementById("f_talent").value,
+      category: document.getElementById("f_cat").value,
+      date: document.getElementById("f_date").value,
+      title: document.getElementById("f_title").value || "新活動與周邊情報",
+      desc: document.getElementById("f_desc").value,
+      goodsSummary: document.getElementById("f_goods").value,
+      url: document.getElementById("f_url").value || "https://shop.hololivepro.com/"
+    });
+  } else if (type === "talent") {
+    const name = document.getElementById("f_name").value || "新成員";
+    const kwsRaw = document.getElementById("f_kws").value;
+    const keywords = kwsRaw ? kwsRaw.split(",").map(s => s.trim()).filter(Boolean) : [name.split(" ")[0]];
+    appData.talents.push({
+      id: "t_" + Date.now(),
+      name,
+      group: document.getElementById("f_group").value,
+      color: document.getElementById("f_color").value,
+      subs: "已自訂追蹤",
+      channelId: document.getElementById("f_cid").value.trim(),
+      keywords,
+      shopSlug: document.getElementById("f_slug").value.trim(),
+      newsQuery: `${name.split(" ")[0]} hololive`,
+      bio: document.getElementById("f_bio").value,
+      hoursThisMonth: 40
+    });
+  }
+  persist();
+  closeModal();
+  renderAll();
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `holopulse_v3_backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed && parsed.talents) {
+        if (!parsed.clippers) parsed.clippers = DEFAULT_DATA.clippers;
+        appData = parsed;
+        persist();
+        renderAll();
+        alert("✅ 資料還原成功！");
+      }
+    } catch (err) {
+      alert("❌ 檔案格式錯誤，請選擇正確的備份 JSON 檔。");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function renderAll() {
+  renderTalentBar();
+  renderProfileBanner();
+  renderTabContent();
+}
+
+document.getElementById("lastUpdated").textContent = "最後更新：" + appData.lastUpdated;
+renderAll();
+</script>
+</body>
+</html>
