@@ -52,32 +52,7 @@ TALENTS = [
     }
 ]
 
-PINNED_EVENTS = [
-    {
-        "id": "eg_4",
-        "talentId": "raden",
-        "type": "event",
-        "category": "博物館合作展 & 周邊",
-        "date": "2027-01-13 ~ 2027-03-22",
-        "endDate": "2027-03-22",
-        "title": "儒烏風亭螺鈿 meets 東京國立博物館（上野公園）",
-        "desc": "提供儒烏風亭螺鈿專屬館內導覽語音與專用謎解き解謎手冊。",
-        "goodsSummary": "合作周邊：等身／迷你壓克力立牌、B2掛軸（ClaN MARKET 預約出貨），博物館現場另售隨機扇子吊飾與徽章（共7款）",
-        "url": "https://raden2027.clan-entertainment.com/"
-    },
-    {
-        "id": "eg_6",
-        "talentId": "all",
-        "type": "event",
-        "category": "大型線下盛會 & 全員周邊",
-        "date": "2027-03-12 ~ 2027-03-14",
-        "endDate": "2027-03-14",
-        "title": "hololive SUPER EXPO 2027 & 8th fes. Brand-New Fanfare",
-        "desc": "千葉幕張展覽館舉辦，大空昴、儒烏風亭螺鈿、宙科そぴあ皆已列入參展名單！",
-        "goodsSummary": "活動周邊：EXPO 2027 “hololive CLIPPING” 主題限定周邊與應援法被、手燈（官方商店同步預購）",
-        "url": "https://hololivesuperexpo.hololivepro.com/2027/"
-    }
-]
+PINNED_EVENTS = []
 
 def fetch_json(url, headers=None):
     hdrs = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
@@ -120,6 +95,17 @@ def fmt_rfc2822_hk(date_str):
         return date_str[:16]
 
 
+
+def normalize_title(title):
+    t = re.sub(r"\s[-–—|｜]\s[^-–—|｜]+$", "", (title or "").strip())
+    t = re.sub(r"[\s\W_]+", "", t).lower()
+    return t[:22]
+
+def is_all_member_major_event(text):
+    t = (text or "").lower()
+    major_kws = ["grand reception", "super expo", "hololive expo", "fes", "全員", "全体", "63名", "63位", "9周年", "9週年", "regloss", "dev_is"]
+    return any(k in t for k in major_kws)
+
 def detect_talent_from_text(text):
     t = text or ""
     if any(k in t for k in ["大空スバル", "大空昴", "スバル"]):
@@ -155,6 +141,7 @@ def main():
     seen_clips = set()
     events_goods = list(PINNED_EVENTS)
     seen_eg = {e["url"] for e in events_goods}
+    seen_titles = set()
 
     ok_count = 0
     fail_count = 0
@@ -265,8 +252,10 @@ def main():
                     img_m = re.search(r'<img[^>]+src="([^"]+)"', raw_summary)
                     img_url = img_m.group(1) if img_m else ""
                     summary = strip_tags(raw_summary)[:90]
-                    if url and url not in seen_eg:
+                    norm_t = normalize_title(title)
+                    if url and url not in seen_eg and norm_t not in seen_titles:
                         seen_eg.add(url)
+                        seen_titles.add(norm_t)
                         events_goods.append({
                             "id": f"shop_{abs(hash(url)) % 10**8}",
                             "talentId": t["id"],
@@ -294,8 +283,10 @@ def main():
                     pub = fmt_rfc2822_hk(item.findtext("pubDate", "") or "")
                     if pub and len(pub) >= 10 and pub[:10] < (datetime.now(TW_TZ) - timedelta(days=45)).strftime("%Y-%m-%d"):
                         continue
-                    if url and url not in seen_eg:
+                    norm_t = normalize_title(title)
+                    if url and url not in seen_eg and norm_t not in seen_titles:
                         seen_eg.add(url)
+                        seen_titles.add(norm_t)
                         events_goods.append({
                             "id": f"news_{abs(hash(url)) % 10**8}",
                             "talentId": t["id"],
@@ -335,8 +326,10 @@ def main():
                 pub = fmt_rfc2822_hk(item.findtext("pubDate", "") or "")
                 if pub and len(pub) >= 10 and pub[:10] < (datetime.now(TW_TZ) - timedelta(days=45)).strftime("%Y-%m-%d"):
                     continue
-                if url and url not in seen_eg:
+                norm_t = normalize_title(title)
+                if url and url not in seen_eg and norm_t not in seen_titles:
                     seen_eg.add(url)
+                    seen_titles.add(norm_t)
                     events_goods.append({
                         "id": f"jpnews_{abs(hash(url)) % 10**8}",
                         "talentId": t["id"],
@@ -353,10 +346,10 @@ def main():
             print(f"[WARN] Google News JP failed for {t['id']}: {e}")
             fail_count += 1
 
-    # 6. PR TIMES 官方新聞稿 (全量抓取近 45 天內所有正式合作、大型活動與線下商店新聞稿，上限 25 筆)
+    # 6. PR TIMES 官方新聞稿 (全量抓取近 90 天內所有正式合作、大型活動與線下商店新聞稿，上限 25 筆)
     try:
         pr_items = []
-        cutoff_str = (datetime.now(TW_TZ) - timedelta(days=45)).strftime("%Y-%m-%d")
+        cutoff_str = (datetime.now(TW_TZ) - timedelta(days=90)).strftime("%Y-%m-%d")
         collab_kws = ["コラボ", "イベント", "ストア", "ショップ", "展示", "ライブ", "発売", "販売", "グッズ", "ポップアップ", "フェア", "キャンペーン", "限定", "開催", "カフェ", "ポップアップ"]
         try:
             pr_xml = fetch_url("https://prtimes.jp/companyrdf.php?company_id=30268", timeout=15)
@@ -385,8 +378,13 @@ def main():
                     pr_items.append((title, url, pub))
 
         for title, url, pub in pr_items:
-            if url not in seen_eg:
+            tid = detect_talent_from_text(title)
+            if tid == "all" and not is_all_member_major_event(title):
+                continue
+            norm_t = normalize_title(title)
+            if url not in seen_eg and norm_t not in seen_titles:
                 seen_eg.add(url)
+                seen_titles.add(norm_t)
                 events_goods.append({
                     "id": f"pr_{abs(hash(url)) % 10**8}",
                     "talentId": detect_talent_from_text(title),
@@ -394,7 +392,7 @@ def main():
                     "category": "🏢 PR TIMES 官方合作",
                     "date": pub,
                     "title": title,
-                    "desc": "COVER 株式會社（hololive）近 45 天內發布之正式合作、線下商店或大型活動新聞稿。",
+                    "desc": "COVER 株式會社（hololive）近 90 天內發布之正式合作、線下商店或大型活動新聞稿。",
                     "goodsSummary": "",
                     "url": url
                 })
@@ -454,8 +452,13 @@ def main():
                     off_items.append((title, url, pub, desc, ""))
 
         for title, url, pub, desc, img_url in off_items:
-            if url not in seen_eg:
+            tid = detect_talent_from_text(title + " " + desc)
+            if tid == "all" and not is_all_member_major_event(title + " " + desc):
+                continue
+            norm_t = normalize_title(title)
+            if url not in seen_eg and norm_t not in seen_titles:
                 seen_eg.add(url)
+                seen_titles.add(norm_t)
                 events_goods.append({
                     "id": f"official_{abs(hash(url)) % 10**8}",
                     "talentId": detect_talent_from_text(title),
