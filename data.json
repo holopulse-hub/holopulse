@@ -1,8 +1,8 @@
 {
-  "lastUpdated": "2026-12-30 17:31:03 (Holodex 雲端自動更新 HKT)",
+  "lastUpdated": "2026-12-30 17:45:16 (Holodex 雲端自動更新 HKT)",
   "syncStats": {
-    "ok": 18,
-    "fail": 2
+    "ok": 20,
+    "fail": 0
   },
   "talents": [
     {
@@ -316,6 +316,18 @@
     }
   ],
   "clips": [
+    {
+      "id": "cl_tOt52QgP4aM",
+      "talentId": "subaru",
+      "sourceStreamId": "",
+      "lang": "日文精華",
+      "title": "【手描き】ホロライブの面白名場面集2026【かたくりこ/ホロライブ切り抜き/切り抜き漫画】",
+      "clipper": "かたくりこ",
+      "duration": "27:46",
+      "time": "2026-12-30 17:30",
+      "isShort": false,
+      "url": "https://www.youtube.com/watch?v=tOt52QgP4aM"
+    },
     {
       "id": "cl_iPcwSpOlUlU",
       "talentId": "subaru",
@@ -1685,18 +1697,6 @@
       "url": "https://www.youtube.com/watch?v=oXyacg-MLOM"
     },
     {
-      "id": "cl_B4QLUNJgF0k",
-      "talentId": "raden",
-      "sourceStreamId": "",
-      "lang": "日文精華",
-      "title": "Kanade Is on Another Level at Butt Sumo! | ReGLOSS [Hololive Clip]",
-      "clipper": "Bankicha【Holo Clips】",
-      "duration": "10:31",
-      "time": "2026-12-26 08:54",
-      "isShort": false,
-      "url": "https://www.youtube.com/watch?v=B4QLUNJgF0k"
-    },
-    {
       "id": "cl_Qr_Tc1r_BVo",
       "talentId": "subaru",
       "sourceStreamId": "yt_lcLfZ5JaCK8",
@@ -2105,9 +2105,10 @@
       "url": "https://www.youtube.com/watch?v=JtCSqiBzqWI"
     }
   ],
+  "music": [],
   "eventsAndGoods": [
     {
-      "id": "shop_25734475",
+      "id": "shop_37206473",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2115,11 +2116,12 @@
       "title": "タレントロゴアクリルチャーム",
       "desc": "ホロライブプロダクション所属タレントの「タレントロゴ」をアクリルチャームにした商品シリーズです。※本商品はお品切れとなった場合、追加販売を行う可能性がございます。※本商品は、告知な...",
       "goodsSummary": "官方商店現正販售中：タレントロゴアクリルチャーム",
+      "priceJpy": 880,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_talentlogo_charm_banner_JP_261217_ol_2.png?v=1797838087",
       "url": "https://shop.hololivepro.com/products/talentlogo_acryliccharm"
     },
     {
-      "id": "shop_44370437",
+      "id": "shop_43751779",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2127,11 +2129,12 @@
       "title": "ランダム箔押し缶バッジ 正月衣装ver.",
       "desc": "ホロライブタレント総勢55名の「ランダム箔押し缶バッジ 正月衣装ver.」です。■関連情報「ランダム箔押し缶バッジ 正月衣装ver.」商品一覧※本商品はお品切れとなった場合、追加販...",
       "goodsSummary": "官方商店現正販售中：ランダム箔押し缶バッジ 正月衣装ver.",
+      "priceJpy": 660,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_shogatu_badge_banner_JP_1216_1080x1080_JP_2.png?v=1766025772",
       "url": "https://shop.hololivepro.com/products/hololive_randomfoilstampedbuttonbadge_newyearoutfitver"
     },
     {
-      "id": "shop_54607277",
+      "id": "shop_93525187",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2139,11 +2142,12 @@
       "title": "hololive Seasonal Days オータムストリート",
       "desc": "様々なテーマで季節を切り取るシリーズ企画『hololive Seasonal Days』から、秋のストリートファッション×音楽をテーマにしたグッズが登場！参加タレント：大空スバル、...",
       "goodsSummary": "官方商店現正販售中：hololive Seasonal Days オータムストリート",
+      "priceJpy": 400,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_autumnstreet_banner_JP_261005_2.png?v=1792404654",
       "url": "https://shop.hololivepro.com/products/hololiveseasonaldays_autumnstreet"
     },
     {
-      "id": "shop_27331530",
+      "id": "shop_4515368",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2151,11 +2155,12 @@
       "title": "hololive friends poutique Fun!ハット 大空スバル",
       "desc": "ホロライブプロダクション初の公式グッズブランド『hololive friends』から、ぬいぐるみ小物に特化した『poutique』シリーズが登場！petit+boutique=p...",
       "goodsSummary": "官方商店現正販售中：hololive friends poutique Fun!ハット 大空スバル",
+      "priceJpy": 1200,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/hololivefriends_poutique_vol4_JP_Subaru.png?v=1788312553",
       "url": "https://shop.hololivepro.com/products/oozorasubaru_hololivefriendspoutique_funhat"
     },
     {
-      "id": "shop_1293776",
+      "id": "shop_21293753",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2163,11 +2168,12 @@
       "title": "Regular Outfit ホロライブ アクリルスタンド",
       "desc": "タレントの通常衣装をテーマにした『Regular Outfitシリーズ』のアクリルスタンドです。︎◼関連情報『Regular Outfit シリーズ』商品一覧※本商品はお品切れとな...",
       "goodsSummary": "官方商店現正販售中：Regular Outfit ホロライブ アクリルスタンド",
+      "priceJpy": 1760,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_RO_as_banner_JP_260723_ol_1_jp.png?v=1784796778",
       "url": "https://shop.hololivepro.com/products/hololive_regularoutfit_acrylicstand"
     },
     {
-      "id": "shop_72037829",
+      "id": "shop_15840208",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2175,11 +2181,12 @@
       "title": "Regular Outfit ホロライブ 缶バッジ",
       "desc": "タレントの通常衣装をテーマにした『Regular Outfitシリーズ』の缶バッジです。︎◼関連情報『Regular Outfit シリーズ』商品一覧※本商品はお品切れとなった場合...",
       "goodsSummary": "官方商店現正販售中：Regular Outfit ホロライブ 缶バッジ",
+      "priceJpy": 550,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_RO_badge_banner_JP_260723_ol_jp.png?v=1784788597",
       "url": "https://shop.hololivepro.com/products/hololive_regularoutfit_buttonbadge"
     },
     {
-      "id": "shop_9712666",
+      "id": "shop_52834000",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2187,11 +2194,12 @@
       "title": "Hoshimatic Project 2026",
       "desc": "星街すいせい率いるダンスユニット企画「Hoshimatic Project」の商品です。︎◼関連情報Hoshimatic Project「BEEP BEEP」Hoshimatic ...",
       "goodsSummary": "官方商店現正販售中：Hoshimatic Project 2026",
+      "priceJpy": 1980,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_HoshimaticProject2026_banner_JP_260410_ol_2.png?v=1776136591",
       "url": "https://shop.hololivepro.com/products/hoshimaticproject_2026"
     },
     {
-      "id": "shop_23428098",
+      "id": "shop_77708925",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2199,11 +2207,12 @@
       "title": "Hoshimatic Project『BEEP BEEP』",
       "desc": "星街すいせいプロデュースによるユニット \"Hoshimatic Project\" のシングルCDです。星街すいせい、ときのそら、アキ・ローゼンタール、夏色まつり、大空スバル、常闇ト...",
       "goodsSummary": "官方商店現正販售中：Hoshimatic Project『BEEP BEEP』",
+      "priceJpy": 1980,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/BEEP_EC_top_260407.png?v=1776069588",
       "url": "https://shop.hololivepro.com/products/hoshimaticproject_beepbeep"
     },
     {
-      "id": "shop_52711764",
+      "id": "shop_56411018",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2211,11 +2220,12 @@
       "title": "【再販】大空スバル ボイスアーカイブ",
       "desc": "ホロライブ「大空スバル」が過去に出演したボイス商品の再販売です。︎◼関連情報「ボイスアーカイブ」商品一覧はこちら※本商品は過去販売された商品と同一のものとなります。お買い求めの際に...",
       "goodsSummary": "官方商店現正販售中：【再販】大空スバル ボイスアーカイブ",
+      "priceJpy": 500,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/booth_116e6551-96a3-4642-86f1-4854fd8ade5f.png?v=1759125468",
       "url": "https://shop.hololivepro.com/products/oozorasubaru_voicearchive"
     },
     {
-      "id": "shop_31543364",
+      "id": "shop_67032932",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2223,11 +2233,12 @@
       "title": "ホロライブプロダクション ファンネームチャーム",
       "desc": "ホロライブプロダクション所属タレントのファンネームをアクリルチャームにした商品シリーズです。※本商品はお品切れとなった場合、追加販売を行う可能性がございます。※本商品は、告知なく販...",
       "goodsSummary": "官方商店現正販售中：ホロライブプロダクション ファンネームチャーム",
+      "priceJpy": 1210,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_fannamecharm_top_JP_20250916.jpg?v=1758009721",
       "url": "https://shop.hololivepro.com/products/hololiveproduction_fannamecharm"
     },
     {
-      "id": "shop_93309369",
+      "id": "shop_15366652",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2235,11 +2246,12 @@
       "title": "スタンダード2Dビジュアルシリーズ",
       "desc": "『スタンダード2Dビジュアル』のグッズ販売ページです。※本商品はお品切れとなった場合、追加販売を行う可能性がございます。※本商品は、告知なく販売を終了する可能性がございます。※本商...",
       "goodsSummary": "官方商店現正販售中：スタンダード2Dビジュアルシリーズ",
+      "priceJpy": 550,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_2D_banner_JP_250827_2.png?v=1756717418",
       "url": "https://shop.hololivepro.com/products/hololive_standard2dvisualseries"
     },
     {
-      "id": "shop_37357522",
+      "id": "shop_1936425",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2247,11 +2259,12 @@
       "title": "ホロナツパラダイス グッズ vol.2 アクリルスタンド",
       "desc": "『ホロナツパラダイス』のアクリルスタンドです。︎◼関連情報「ホロナツパラダイス」特設サイトはこちら「ホロナツパラダイス」商品一覧はこちら※本商品はお品切れとなった場合、追加販売を行...",
       "goodsSummary": "官方商店現正販售中：ホロナツパラダイス グッズ vol.2 アクリルスタンド",
+      "priceJpy": 1760,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_holonatsuparadise_02_bunner_JP_250723_2.png?v=1753326777",
       "url": "https://shop.hololivepro.com/products/hololive_holonatsuparadisemerch_vol2_acrylicstand"
     },
     {
-      "id": "shop_5454333",
+      "id": "shop_15715879",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2259,11 +2272,12 @@
       "title": "ホロナツパラダイス グッズ vol.2 缶バッジ&チェキ風カードセット",
       "desc": "『ホロナツパラダイス』の缶バッジ&amp;チェキ風カードセットです。︎◼関連情報「ホロナツパラダイス」特設サイトはこちら「ホロナツパラダイス」商品一覧はこちら※本商品はお品切れとな...",
       "goodsSummary": "官方商店現正販售中：ホロナツパラダイス グッズ vol.2 缶バッジ&チェキ風カードセット",
+      "priceJpy": 990,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_holonatsuparadise_02_bunner_JP_250723_5.png?v=1753325242",
       "url": "https://shop.hololivepro.com/products/hololive_holonatsuparadisemerch_vol2_buttonbadgeandchekistylecardset"
     },
     {
-      "id": "shop_52680985",
+      "id": "shop_49423364",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2271,11 +2285,12 @@
       "title": "ホロナツパラダイス グッズ vol.2",
       "desc": "『ホロナツパラダイス』のグッズです。︎◼関連情報「ホロナツパラダイス」特設サイトはこちら「ホロナツパラダイス」商品一覧はこちら※本商品はお品切れとなった場合、追加販売を行う可能性が...",
       "goodsSummary": "官方商店現正販售中：ホロナツパラダイス グッズ vol.2",
+      "priceJpy": 440,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_holonatsuparadise_02_bunner_JP_250723_3.png?v=1753323191",
       "url": "https://shop.hololivepro.com/products/hololive_holonatsuparadisemerch_vol2"
     },
     {
-      "id": "shop_67467428",
+      "id": "shop_85331813",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2283,11 +2298,12 @@
       "title": "ホロナツパラダイス グッズ vol.1",
       "desc": "『ホロナツパラダイス』のグッズです。  ︎◼関連情報 『ホロナツパラダイス』特設サイトはこちら  ※本商品はお品切れとなった場合、追加販売を行う可能性がございます。 ※本商品は、告...",
       "goodsSummary": "官方商店現正販售中：ホロナツパラダイス グッズ vol.1",
+      "priceJpy": 660,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_holonatsuparadise_01_bunner_JP_250623_2.png?v=1751528688",
       "url": "https://shop.hololivepro.com/products/hololive_holonatsuparadisemerch_vol1"
     },
     {
-      "id": "shop_98297973",
+      "id": "shop_56311713",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2295,11 +2311,12 @@
       "title": "ホロ活 推しアピール名刺",
       "desc": "ホロライブプロダクションの推し活＝「ホロ活」からホロ活をサポートする推しアピール名刺が登場！お気に入りのタレントをアピールしよう！︎◼関連情報「ホロ活グッズ」はこちら※本商品はお品...",
       "goodsSummary": "官方商店現正販售中：ホロ活 推しアピール名刺",
+      "priceJpy": 1650,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_holokatsu_BC_1.png?v=1743579325",
       "url": "https://shop.hololivepro.com/products/holokatsu_flauntyouroshibusinesscard"
     },
     {
-      "id": "news_11450490",
+      "id": "news_75778037",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2310,7 +2327,7 @@
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wOGk4WTNGbU0zM3ZHVnVKRmt3aFNHQ1pvbzh4aXo0Wm95MkNoa0o5QTJsSHJoMC13U0ZvcElwcG91X3JKLTlCM0tFZ0hRWXExZVFncVlaaTI?oc=5"
     },
     {
-      "id": "news_24661821",
+      "id": "news_93873722",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2321,7 +2338,7 @@
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5SLTVtUTR2WGVEZ0JnaXppMGVFZV9lZ0gtSXlNdFpTcmZrRzFlUzZ1a01QaUc4elBtcTNCS2ttdWFkNGVVTmFvSDg0MU1BbTE5dndxRHBsVEgwX3RSQjZyQmhJbzdvdTZJcC1NeDJ6SUxla0ZGdW5rMQ?oc=5"
     },
     {
-      "id": "news_43372248",
+      "id": "news_44397465",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2332,7 +2349,7 @@
       "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9YdUJaN0s4TlZ3RnhOWjNoUWJNSjl2WjRQWjFtbldtQ1hqX3VlZG5hZXljUWJhOFNQeEpqSVZXc0FCcXN6dkNxMHNFYl8?oc=5"
     },
     {
-      "id": "news_15152147",
+      "id": "news_53674534",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2343,7 +2360,7 @@
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbW5aS2d4WkR0cllRR0VPWDBRSy1CUzVtbVdEMGk1cXBabUZvaVU4aWloVk5vaFh3cUo1ZUx0SFVOaklHaE5OZU85eFlqTUFQYjUwTUNabzJWYk1kMDd3SFBqVTZScWRjR3dOMlBjbzUtWGt1akJQYjdXcld2dmphSXN2NHdqanIwdkRkS1J3WXBZajJMd3VESnJhOA?oc=5"
     },
     {
-      "id": "news_30786331",
+      "id": "news_50219650",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2354,7 +2371,7 @@
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOenRxN2ItN1g0UjltV0M5QjA1QlFuMjdscEIxMS16OENIQUVjQzhmRExlX2tVQUZsZWRoRWlBZGhWMlY3eEJpaWhXZzRqeXM1UllwdG9EcFpKWThJZElwcUZNcm5vQThnN0l3blo1UWFZRkl1VXVHT01lZEVNSDhxeGptR3NmS3IzT081Sk90OWRlaFZnWDVWNjFXSkhHMTM0NFZOUE9EclpUQWFZUlRzSm9Nb1lFSm5EOXdTRVhCdk1fQQ?oc=5"
     },
     {
-      "id": "shop_75097359",
+      "id": "shop_3822725",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2362,11 +2379,12 @@
       "title": "ランダム箔押し缶バッジ 正月衣装ver.（ReGLOSS＋FLOW GLOW）",
       "desc": "ランダム箔押し缶バッジ 正月衣装ver.に「ReGLOSS」「FLOW GLOW」が登場！︎◼関連情報「ランダム箔押し缶バッジ 正月衣装ver.」商品一覧※本商品はお品切れとなった...",
       "goodsSummary": "官方商店現正販售中：ランダム箔押し缶バッジ 正月衣装ver.（ReGLOSS＋FLOW GLOW）",
+      "priceJpy": 660,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/20261127_holo_shogatu_badge_banner_2BRLFG_1080x1080_JP_01.png?v=1796868848",
       "url": "https://shop.hololivepro.com/products/reglossflowglow_randomfoilstampedbuttonbadge_newyearoutfit"
     },
     {
-      "id": "shop_88213934",
+      "id": "shop_94845430",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2374,11 +2392,12 @@
       "title": "ホロライブ 聴き漫才ボイス2026",
       "desc": "二度ある幕は三度ある！ホロライブプロダクション所属のタレント14名がコンビを組んで聴き漫才に挑戦！それぞれのネタを披露するショートボイスです。キービジュアルイラスト：茶々蔵ネタ提供...",
       "goodsSummary": "官方商店現正販售中：ホロライブ 聴き漫才ボイス2026",
+      "priceJpy": 1650,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/20261218_ManzaiVoiceCollection2026_2_jp.png?v=1796953119",
       "url": "https://shop.hololivepro.com/products/hololive_manzaivoicecollection_2026"
     },
     {
-      "id": "shop_31838551",
+      "id": "shop_1816034",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2386,11 +2405,12 @@
       "title": "Situation hololive -Your Birthday-",
       "desc": "ボイスと絡めたシチュエーションを楽しめる『Situation hololive』商品です！ホロライブメンバーから皆様に向けたお祝いをコンセプトにしたラインナップをお楽しみください。...",
       "goodsSummary": "官方商店現正販售中：Situation hololive -Your Birthday-",
+      "priceJpy": 550,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_Situation_hololive_-Your_20Birthday-_banner_JP_1208_ol_2.png?v=1796788361",
       "url": "https://shop.hololivepro.com/products/situationhololive_yourbirthday"
     },
     {
-      "id": "shop_63747010",
+      "id": "shop_24176478",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2398,11 +2418,12 @@
       "title": "りりらでん 活動3周年記念グッズ",
       "desc": "ReGLOSS「一条莉々華」と「儒烏風亭らでん」二人のユニット「りりらでん」の活動3周年記念商品です。...",
       "goodsSummary": "官方商店現正販售中：りりらでん 活動3周年記念グッズ",
+      "priceJpy": 0,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_ririraden_3thgoods_banner_JP_261208_2.png?v=1796815616",
       "url": "https://shop.hololivepro.com/products/ririkaraden_anniversary_3rd"
     },
     {
-      "id": "shop_55620450",
+      "id": "shop_22674970",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2410,11 +2431,12 @@
       "title": "岡山城再建60周年×儒烏風亭らでん コラボグッズ",
       "desc": "ReGLOSS「儒烏風亭らでん」の岡山城とのコラボ商品です。︎◼関連情報岡山城再建60周年×儒烏風亭らでん コラボ企画※本商品は、告知なく販売を終了する可能性がございます。...",
       "goodsSummary": "官方商店現正販售中：岡山城再建60周年×儒烏風亭らでん コラボグッズ",
+      "priceJpy": 2200,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_banner_Okayama_20Castle_2060th_20Anv_20_C3_97_20Juufuutei_20Raden_20Collab_20Merch_JP_261120_2.png?v=1795580259",
       "url": "https://shop.hololivepro.com/products/juufuuteiraden_okayamacastle_collabmerch"
     },
     {
-      "id": "shop_48496368",
+      "id": "shop_77065461",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2422,11 +2444,12 @@
       "title": "ホロライブ 日常ささやき「お手紙」ボイス",
       "desc": "「お手紙」をテーマにした日常ささやきボイスです。本作品はバイノーラルマイクを使用したASMRボイス作品です。あなたへ贈られるお手紙の、文字が綴られる音までお楽しみください。キービジ...",
       "goodsSummary": "官方商店現正販售中：ホロライブ 日常ささやき「お手紙」ボイス",
+      "priceJpy": 1000,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/20261113_letter_JP_02.png?v=1793609942",
       "url": "https://shop.hololivepro.com/products/hololive_asmr_myfeelingsinkedonpaper"
     },
     {
-      "id": "shop_80401534",
+      "id": "shop_84900707",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2434,11 +2457,12 @@
       "title": "ホロライブ 日常ささやき「お手紙」ボイス 12月カレンダーブロマイド",
       "desc": "ホロライブ 日常ささやき「お手紙」ボイスの12月カレンダーブロマイドを販売！本商品を購入後、日本全国のファミリーマート、ローソン、ミニストップ店舗内マルチコピー機で印刷できます。本...",
       "goodsSummary": "官方商店現正販售中：ホロライブ 日常ささやき「お手紙」ボイス 12月カレンダーブロマイド",
+      "priceJpy": 300,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/20261113_letter_calendar_photo_card_JP_02.png?v=1793854009",
       "url": "https://shop.hololivepro.com/products/hololive_myfeelingsinkedonpaper_decembercalendar"
     },
     {
-      "id": "shop_40900234",
+      "id": "shop_74908731",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2446,11 +2470,12 @@
       "title": "ReGLOSS AR LIVE \"X-ReCHORD\"",
       "desc": "2026年11月29日(日)開催、ReGLOSS AR LIVE “X-ReCHORD”ライブグッズです。〈お届けについて〉本ライブ商品は11月9日(月)23:59までにご注文いた...",
       "goodsSummary": "官方商店現正販售中：ReGLOSS AR LIVE \"X-ReCHORD\"",
+      "priceJpy": 660,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_ReGLOSS_AR_banner_JP_260929_ol_2.png?v=1791524436",
       "url": "https://shop.hololivepro.com/products/regloss_arlive_xrechord"
     },
     {
-      "id": "shop_19650202",
+      "id": "shop_91180451",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2458,11 +2483,12 @@
       "title": "ホロライブ ハロウィンボイス2026 〜7つの甘罪〜",
       "desc": "「ハロウィン×7つの大罪」をテーマにしたシチュエーションボイスです。今年のハロウィンは、少しだけよくばりに……。 あなたはいくつの“甘罪”に抗えますか？キービジュアルイラスト：Cr...",
       "goodsSummary": "官方商店現正販售中：ホロライブ ハロウィンボイス2026 〜7つの甘罪〜",
+      "priceJpy": 500,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/20261002_Halloween2026_2_jp.png?v=1790565303",
       "url": "https://shop.hololivepro.com/products/hololive_halloween2026_sevensweetsins"
     },
     {
-      "id": "shop_43702663",
+      "id": "shop_23874366",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2470,11 +2496,12 @@
       "title": "【ホロプラス】あの子を遊びに誘うなら梅田のココ!!デジタルフォトフレーム",
       "desc": "ホロプラスで開催された「hololive production official shop in Osaka Umeda」開店1周年記念「あの子を遊びに誘うなら梅田のココ!!」フォ...",
       "goodsSummary": "官方商店現正販售中：【ホロプラス】あの子を遊びに誘うなら梅田のココ!!デジタルフォトフレーム",
+      "priceJpy": 0,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/E3_82_B5_E3_83_A0_E3_83_8D__E5_89_8D_E5_8D_8A_E3_82_B9_E3_82_AF_E3_82_A8_E3_82_A2_JP.jpg?v=1789116345",
       "url": "https://shop.hololivepro.com/products/holoplus_umeda_digitalphotoframe"
     },
     {
-      "id": "shop_1638417",
+      "id": "shop_10065669",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2482,11 +2509,12 @@
       "title": "ReGLOSS 3周年記念",
       "desc": "hololive「ReGLOSS」の3周年記念商品です。※本商品はお品切れとなった場合、追加販売を行う可能性がございます。※本商品は、告知なく販売を終了する可能性がございます。※こ...",
       "goodsSummary": "官方商店現正販售中：ReGLOSS 3周年記念",
+      "priceJpy": 550,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_ReGLOSS_3th_banner_JP_260819_ol_2.png?v=1788853777",
       "url": "https://shop.hololivepro.com/products/regloss_anniversary_3rd"
     },
     {
-      "id": "shop_45801853",
+      "id": "shop_38960644",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2494,11 +2522,12 @@
       "title": "ReGLOSS 3周年記念ボイス",
       "desc": "「表彰パーティー」をテーマに、ReGLOSSの3周年を記念したボイスです。表彰式を目前に大盛り上がりなReGLOSSを覗いてみませんか？キービジュアルイラスト：なかゥまボイスの感想...",
       "goodsSummary": "官方商店現正販售中：ReGLOSS 3周年記念ボイス",
+      "priceJpy": 2000,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/20260910_ReGLOSS3rdAnniversaryVoicePack_2_jp.png?v=1788744913",
       "url": "https://shop.hololivepro.com/products/regloss_anniversary_3rd_voicepack"
     },
     {
-      "id": "shop_51564373",
+      "id": "shop_64610213",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2506,11 +2535,12 @@
       "title": "【再販売】 ReGLOSS 1st Live “Flashpoint”ライブグッズ",
       "desc": "ReGLOSS 1st Live “Flashpoint” 過去ライブグッズの再販売です。︎◼関連情報ReGLOSS 1st Live “Flashpoint” 特設サイト...",
       "goodsSummary": "官方商店現正販售中：【再販売】 ReGLOSS 1st Live “Flashpoint”ライブグッズ",
+      "priceJpy": 2500,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/260821_ReGLOSS_1stLIVE_EC_banner.png?v=1787045249",
       "url": "https://shop.hololivepro.com/products/hololiveregloss_1stlive_flashpoint_resale"
     },
     {
-      "id": "shop_41142297",
+      "id": "shop_44666235",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2518,11 +2548,12 @@
       "title": "ホロライブ ドキドキの極ボイス",
       "desc": "「ドキドキ」をテーマにしたシチュエーションボイスです。王道の恋愛系から、変化球なホラーまでさまざまなドキドキを味わってみませんか？イラスト：みや監修：犬乃ぴすけボイスの感想はハッシ...",
       "goodsSummary": "官方商店現正販售中：ホロライブ ドキドキの極ボイス",
+      "priceJpy": 1000,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/20260806_MakingYourHeartRace_2_jp.png?v=1785395192",
       "url": "https://shop.hololivepro.com/products/hololive_makingyourheartracevoice"
     },
     {
-      "id": "shop_39719196",
+      "id": "shop_20140238",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2530,11 +2561,12 @@
       "title": "Regular Outfit hololive DEV_IS アクリルスタンド",
       "desc": "タレントの通常衣装をテーマにした『Regular Outfitシリーズ』のアクリルスタンドです。■関連情報『Regular Outfit シリーズ』商品一覧※2026/7/24より...",
       "goodsSummary": "官方商店現正販售中：Regular Outfit hololive DEV_IS アクリルスタンド",
+      "priceJpy": 1760,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_RO_as_banner_JP_260723_ol_1_r.png?v=1784881015",
       "url": "https://shop.hololivepro.com/products/hololivedevis_regularoutfit_acrylicstand"
     },
     {
-      "id": "shop_94924297",
+      "id": "shop_77343527",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2542,11 +2574,12 @@
       "title": "ReGLOSS バケーショングッズ",
       "desc": "hololive DEV_IS「ReGLOSS」の配信企画「ReGLOSS Vacation in London」の開催を記念した商品です。※本商品はお品切れとなった場合、追加販売...",
       "goodsSummary": "官方商店現正販售中：ReGLOSS バケーショングッズ",
+      "priceJpy": 440,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_ReGLOSS_20Vacation_20Merch_banner_JP_260706_2.png?v=1783409178",
       "url": "https://shop.hololivepro.com/products/regloss_vacationmerch"
     },
     {
-      "id": "shop_55943311",
+      "id": "shop_56960681",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2554,11 +2587,12 @@
       "title": "ホロライブ ひと夏の淡い想い出ボイス",
       "desc": "「甘く切ない想い」をテーマにしたシチュエーションボイスです。淡くて、眩しくて、少し苦い。おさえてた想いが、溢れ出す。イラスト：赤木渉監修：犬乃ぴすけボイスの感想はハッシュタグ「#ホ...",
       "goodsSummary": "官方商店現正販售中：ホロライブ ひと夏の淡い想い出ボイス",
+      "priceJpy": 500,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/20260707_SimmeringSummerSentiments_2_jp.png?v=1782881720",
       "url": "https://shop.hololivepro.com/products/hololive_simmeringsummersentiments"
     },
     {
-      "id": "shop_86289859",
+      "id": "shop_47863827",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2566,11 +2600,12 @@
       "title": "hololive friends with u 儒烏風亭らでん",
       "desc": "ホロライブプロダクション初の公式グッズブランド『hololive friends with u』から「儒烏風亭らでん」が登場！◼関連情報「hololive friends」特設サイ...",
       "goodsSummary": "官方商店現正販售中：hololive friends with u 儒烏風亭らでん",
+      "priceJpy": 3740,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/hololivefriends_vol.15_top_JuufuuteiRaden.png?v=1725328691",
       "url": "https://shop.hololivepro.com/products/hololivefriendswithu_juufuuteiraden"
     },
     {
-      "id": "shop_81253272",
+      "id": "shop_1401349",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2578,11 +2613,45 @@
       "title": "ホロライブ 秘密の雨の日ボイス ～紫陽花の見える温泉宿で～",
       "desc": "「秘密の雨の日」をテーマにしたシチュエーションボイスです。雨の日だけ現れる不思議な温泉宿で、日常を忘れ、大切な方と一緒に、ごゆるりとおくつろぎください。イラスト：時坂まこと監修：よ...",
       "goodsSummary": "官方商店現正販售中：ホロライブ 秘密の雨の日ボイス ～紫陽花の見える温泉宿で～",
+      "priceJpy": 500,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/20260604_secret_rainy_day_JP_2.png?v=1779938917",
       "url": "https://shop.hololivepro.com/products/hololive_asecretrainyday"
     },
     {
-      "id": "shop_11058857",
+      "id": "news_53425814",
+      "talentId": "raden",
+      "type": "news",
+      "category": "📰 最新活動快訊",
+      "date": "2026-12-29 14:50 (HKT)",
+      "title": "hololive儒烏風亭螺鈿首場Talk Show 2月登東京國立博物館 打造限定舞台 - 4Gamers",
+      "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
+      "goodsSummary": "",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVjVGVG1EVVRERkNzYkdteGl0SEJFWkZSY0htSUh0U2NFVzJRQkF5dDhGQk95UzNHV181aGQ2dVp1eGxVRzlwenV4bjNoY0VHRGpKT0tkTWZxUTZvR3NWLWxQYlNqNVRhUkJmOVJpOWhDaXRKZDEyZmFwODFZV1RlZUtTV0RxSWVCYno1eW9tbV9wa1ROdm9jOEp4WmNlOWVHdzgyRXdrOG5hYlFtZzNF?oc=5"
+    },
+    {
+      "id": "news_50660938",
+      "talentId": "raden",
+      "type": "news",
+      "category": "📰 最新活動快訊",
+      "date": "2026-12-19 00:54 (HKT)",
+      "title": "「hololive production Travel Diary 旅行日記展」與推一同遊歷四季城市✈️季節場景、互動裝置＆限定周邊收藏一整年份的回憶！ - QooApp",
+      "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
+      "goodsSummary": "",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBWTTVZNk9TQ3p0NVdlZ3NVblUzVm5HMXEycmRTMUhrbjBHQW9LUUVyb2x3eFJ4QUpoNG9NS2x5b05ETHBfQVJhUmNEU28xbWJEdGlzdUN5RXFXS0dvZDFtTnFqVFJNLVUwSXc?oc=5"
+    },
+    {
+      "id": "news_68670235",
+      "talentId": "raden",
+      "type": "news",
+      "category": "📰 最新活動快訊",
+      "date": "2026-11-16 16:00 (HKT)",
+      "title": "儒烏風亭螺鈿舊好藝術節車掌服設計細節曝光 左營辦桌加開150席 - 4Gamers",
+      "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
+      "goodsSummary": "",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNT1J0QXVuYV9YTEdhV0VuSHVjejRFenRFak9xUEJrTkQ3amYtZ3h5RGJXSkczanNZSTJzRVEzWUctM2pYSEZZY3BMdmZmem9WREdXSnBOUDdib01taVRhWnRkM2lfUDVOXy03bnhYOWVUMmNoZ2ZURlA4WjRNTFNxbVN4bjNhNmt4UzVJNW00dkpNMk5oTUxKMW5iRzRFc21wVTRkc1FCWmZMaVVwQ0ZBcjZfbzFGdHgwdzIzbmJYUmY5Q1U?oc=5"
+    },
+    {
+      "id": "shop_85926915",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2590,11 +2659,12 @@
       "title": "アソビ★まわり隊！のGURU★GROOVE 03",
       "desc": "hololive「アソビ★まわり隊！」の音楽活動を通じて制作されたクリエイティブを用いたグッズシリーズ『アソビ★まわり隊！のGURU★GROOVE』第3弾が登場！︎◼関連情報「アソ...",
       "goodsSummary": "官方商店現正販售中：アソビ★まわり隊！のGURU★GROOVE 03",
+      "priceJpy": 770,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_GURU_GROOVE_03_banner_JP_261211_2.png?v=1797232668",
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_gurugroove_03"
     },
     {
-      "id": "shop_38647909",
+      "id": "shop_51036017",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2602,11 +2672,12 @@
       "title": "ホロライブ クリスマスボイス2026 ——銀華の余白を埋める、ふたりの体温。",
       "desc": "「ホワイトクリスマス」をテーマにしたシチュエーションボイスです。雪のように白くて儚い時間を、プレゼント。あなたとわたしだけの、特別な一瞬を過ごしませんか。キービジュアルイラスト：a...",
       "goodsSummary": "官方商店現正販售中：ホロライブ クリスマスボイス2026 ——銀華の余白を埋める、ふたりの体温。",
+      "priceJpy": 500,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/20261203_Christmas_20Voice_202026_JP_02.png?v=1795685933",
       "url": "https://shop.hololivepro.com/products/hololive_christmasaudiostory_2026"
     },
     {
-      "id": "shop_55776791",
+      "id": "shop_27753836",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2614,11 +2685,12 @@
       "title": "アソビ★まわり隊！のGURU★GROOVE 02",
       "desc": "hololive「アソビ★まわり隊！」の音楽活動を通じて制作されたクリエイティブを用いたグッズシリーズ『アソビ★まわり隊！のGURU★GROOVE』第2弾が登場！︎◼関連情報「アソ...",
       "goodsSummary": "官方商店現正販售中：アソビ★まわり隊！のGURU★GROOVE 02",
+      "priceJpy": 660,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_GURU_GROOVE_02_banner_JP_261118_ol_2.png?v=1795488596",
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_gurugroove_02"
     },
     {
-      "id": "shop_51051563",
+      "id": "shop_31494432",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2626,11 +2698,12 @@
       "title": "ホロライブ ユーミートガールボイス",
       "desc": "「ボーイミーツガール」をテーマにしたシチュエーションボイスです。その日、あなたとタレントは初めて出会う。キービジュアルイラスト：時坂まこと監修：よもさかボイスの感想はハッシュタグ「...",
       "goodsSummary": "官方商店現正販售中：ホロライブ ユーミートガールボイス",
+      "priceJpy": 500,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/261106_When_We_First_Met_JP_02.png?v=1793593553",
       "url": "https://shop.hololivepro.com/products/hololive_audiostory_whenwefirstmet"
     },
     {
-      "id": "shop_65616196",
+      "id": "shop_13534062",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2638,11 +2711,12 @@
       "title": "アソビ★まわり隊！のGURU★GROOVE 01",
       "desc": "hololive「アソビ★まわり隊！」の音楽活動を通じて制作されたクリエイティブを用いたグッズシリーズ『アソビ★まわり隊！のGURU★GROOVE』が登場！※本商品はお品切れとなっ...",
       "goodsSummary": "官方商店現正販售中：アソビ★まわり隊！のGURU★GROOVE 01",
+      "priceJpy": 660,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_GURU_GROOVE_01_banner_JP_261021_ol_2.png?v=1792981617",
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_gurugroove_01"
     },
     {
-      "id": "shop_16643757",
+      "id": "shop_53834630",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2650,11 +2724,12 @@
       "title": "アソビ★まわり隊！デビュー記念",
       "desc": "「アソビ★まわり隊！」のデビュー記念商品です。︎◼関連情報アソビ★まわり隊！ スターティングボイス&amp;グッズ※本商品はお品切れとなった場合、追加販売を行う可能性がございます。...",
       "goodsSummary": "官方商店現正販售中：アソビ★まわり隊！デビュー記念",
+      "priceJpy": 880,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/asobi_banner_JP__2.png?v=1790231415",
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_debut"
     },
     {
-      "id": "shop_162282",
+      "id": "shop_67319221",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2662,11 +2737,12 @@
       "title": "Regular Outfit アソビ★まわり隊！",
       "desc": "タレントの通常衣装をテーマにした『Regular Outfitシリーズ』です。︎◼関連情報アソビ★まわり隊！ スターティングボイス&amp;グッズ『Regular Outfit シ...",
       "goodsSummary": "官方商店現正販售中：Regular Outfit アソビ★まわり隊！",
+      "priceJpy": 550,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/asobi_goods_banner_JP1.png?v=1790228321",
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_regularoutfit"
     },
     {
-      "id": "shop_64649362",
+      "id": "shop_24961137",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2674,11 +2750,12 @@
       "title": "アソビ★まわり隊！ PC用動く壁紙",
       "desc": "「アソビ★まわり隊！」の「PC用動く壁紙」が登場！彼女たちの魅力をぜひパソコンの画面でもお楽しみください！イラスト（百灯キョーコ）：宮波イラスト（熱千めら）　　：梅之シイイラスト（...",
       "goodsSummary": "官方商店現正販售中：アソビ★まわり隊！ PC用動く壁紙",
+      "priceJpy": 1000,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/20260925_hololive_PCLiveWallpaper_2_jp_png.png?v=1789721908",
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_pclivewallpaper"
     },
     {
-      "id": "shop_82721050",
+      "id": "shop_94325276",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2686,11 +2763,12 @@
       "title": "スターティングボイス 宙科そぴあ",
       "desc": "アソビ★まわり隊！「宙科そぴあ」のスターティングボイスが発売！全5本のショートボイスを収録しており、タレントの自己紹介や、着信ボイスなど、様々なボイスがお楽しみいただけます。※本商...",
       "goodsSummary": "官方商店現正販售中：スターティングボイス 宙科そぴあ",
+      "priceJpy": 1000,
       "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/20260925_hololive_StartingVoice_SorashinaSopia_2_jp.png?v=1789713888",
       "url": "https://shop.hololivepro.com/products/startingvoice_sorashinasopia"
     },
     {
-      "id": "news_324186",
+      "id": "news_78107495",
       "talentId": "sopia",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2701,7 +2779,51 @@
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA0ZEZWYWZpclc1dDlDd19Gb0FpOVBKZzltWFJkYnZROWpyNDhpZ2NYczl3QUVFajQ1Q1VGWG5yem5LQ0NodkZ6NWNCcHpuZGNPV2NkbElDb09iZ9IBX0FVX3lxTE81UFRFTWFHeGRiOXF4NC05dUlqak9mTDZNa192UnViVG9TOTZHX19abDQ2TkU4TjJQOTd2eVBXUVdkMk82M0JNb1BDdzhIcTRWa1IwUllBSWVQRjRpTUtr?oc=5"
     },
     {
-      "id": "pr_44659777",
+      "id": "jpnews_90757623",
+      "talentId": "raden",
+      "type": "news",
+      "category": "🇯🇵 日文媒體快訊",
+      "date": "2026-12-28 20:57 (HKT)",
+      "title": "「儒烏風亭らでん」2027年2月7日に東京国立博物館にてトークショー開催決定！ - ホロライブ公式",
+      "desc": "Google News 日本版自動同步之最新聯名與活動報導。",
+      "goodsSummary": "",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5TWjRNd1BhNXVIbVZfTk4xX0swZTY3SWhZbkI4eDhybDl5TW9LTkItUVFZc2J0cmF5Y04wckExZjJRRzRkcWZwLWxOMUc3cVlnNkl3aVd5ZVNIaUgzVnU3cXlPS0c?oc=5"
+    },
+    {
+      "id": "jpnews_18225977",
+      "talentId": "raden",
+      "type": "news",
+      "category": "🇯🇵 日文媒體快訊",
+      "date": "2026-12-29 12:31 (HKT)",
+      "title": "ホロライブ儒烏風亭らでん、東京国立博物館でトークショー開催 ミュージアムならではのステージに - KAI-YOU",
+      "desc": "Google News 日本版自動同步之最新聯名與活動報導。",
+      "goodsSummary": "",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFAwd0czUXdmSS1hdHc0N0NpZExSWC1pVU4wd3hCeHlVc2l4a044S1RERzF0d2hHVHEzM1YySlVrYzE2Y3JINHhrVQ?oc=5"
+    },
+    {
+      "id": "jpnews_98492479",
+      "talentId": "raden",
+      "type": "news",
+      "category": "🇯🇵 日文媒體快訊",
+      "date": "2026-11-25 16:00 (HKT)",
+      "title": "「ホロライブ」儒烏風亭らでんのフィギュアが可愛い！和風オフスタイル衣装にも注目 - インサイド",
+      "desc": "Google News 日本版自動同步之最新聯名與活動報導。",
+      "goodsSummary": "",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Ec2lnRC1fMnVPUk52d0pTUnZBMEhwbGdGRm9sZkd3MUcxTDAycTUzNnlmYms2bHdnNmVVckRHejUtdjF2VHFPazdjUV9nMUVkN29XNDhRakhWV3F2OUhBQmVnUExraFF5RXc?oc=5"
+    },
+    {
+      "id": "jpnews_17044262",
+      "talentId": "raden",
+      "type": "news",
+      "category": "🇯🇵 日文媒體快訊",
+      "date": "2026-12-14 16:00 (HKT)",
+      "title": "ホロライブ儒烏風亭らでん、フェリーで船旅へ 配信で江戸時代からの北前船や海上物流の歴史を語る - KAI-YOU",
+      "desc": "Google News 日本版自動同步之最新聯名與活動報導。",
+      "goodsSummary": "",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBTc1ZjVTB2T3ViR3FPM2FRM1BVTE1taXRfaEtxZ056eGFpVm5KOXVJY2RaNWp0MEliTzljT3g1OEp5Rm43VjFzQQ?oc=5"
+    },
+    {
+      "id": "pr_31868894",
       "talentId": "all",
       "type": "event",
       "category": "🏢 PR TIMES 官方合作",
@@ -2712,7 +2834,7 @@
       "url": "https://prtimes.jp/main/html/rd/p/000001289.000030268.html"
     },
     {
-      "id": "pr_29606963",
+      "id": "pr_48563816",
       "talentId": "all",
       "type": "event",
       "category": "🏢 PR TIMES 官方合作",
@@ -2723,18 +2845,7 @@
       "url": "https://prtimes.jp/main/html/rd/p/000001287.000030268.html"
     },
     {
-      "id": "pr_2740518",
-      "talentId": "all",
-      "type": "event",
-      "category": "🏢 PR TIMES 官方合作",
-      "date": "2026-11-14 19:20",
-      "title": "「ホロライブ」新イベント『ホロライブわちゃわちゃ学園祭』DAY1を開催！川柳対決、ロケ企画、体力王 紅白戦、全員合唱までを速報レポート！",
-      "desc": "COVER 株式會社（hololive）近 90 天內發布之正式合作、線下商店或大型活動新聞稿。",
-      "goodsSummary": "",
-      "url": "https://prtimes.jp/main/html/rd/p/000001285.000030268.html"
-    },
-    {
-      "id": "official_18149409",
+      "id": "official_80738039",
       "talentId": "all",
       "type": "event",
       "category": "📢 hololive 官網進行中活動",
@@ -2746,7 +2857,7 @@
       "url": "https://hololive.hololivepro.com/events/hololivesuperexpo2027/"
     },
     {
-      "id": "collab_69741051",
+      "id": "collab_22644613",
       "talentId": "all",
       "type": "event",
       "category": "☕ Collabo Cafe 聯名快訊",
@@ -2757,7 +2868,7 @@
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRmcxUzNLRDF0ZktWYlhCMVNLUlRoOElCZzJsa2VQQWdzVWVvX1owUldsOEZVMjYxNHZoOC14YUYzUjFFTkc3LUZGTkhScTNacU02SUtaU2RiM3J4TXFEM0I4d0RqVjljYkVENWg0ZGI0UWVpYmotQ1hJeUYxQW5CdmEzam9zZUM5TldCRDVRY3NzSGNoX01lR2gyQloxYjZrLWc?oc=5"
     },
     {
-      "id": "collab_2305767",
+      "id": "collab_81666707",
       "talentId": "all",
       "type": "event",
       "category": "🚄 JR東海 推し旅聯名",
