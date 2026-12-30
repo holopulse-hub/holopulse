@@ -117,10 +117,34 @@ def detect_talent_from_text(text):
     return "all"
 
 
+
+def is_ended_event(title, desc="", date_str=""):
+    text = f"{title} {desc}"
+    # 1. 排除事後速報／回顧報導／已結束公告
+    ended_kws = [
+        "速報レポート", "公式レポート", "開催レポート", "ライブレポート", "イベントレポート",
+        "アフターレポート", "終了いたしました", "終了しました", "閉幕しました", "大盛況のうちに",
+        "盛況のうちに", "開催いたしました", "振り返りレポート"
+    ]
+    if any(k in text for k in ended_kws):
+        return True
+    # 2. 偵測標題或日期字串中所有完整年月日 (YYYY年M月D日 / YYYY.M.D / YYYY/M/D / YYYY-M-D)
+    # 若偵測到明確的活動日期，且其中最晚的一天已經早於今天 (HKT)，視為已結束活動
+    today_str = datetime.now(TW_TZ).strftime("%Y-%m-%d")
+    scan_str = f"{title} {date_str}"
+    dates = re.findall(r'(20\d{2})[年./-](\d{1,2})[月./-](\d{1,2})', scan_str)
+    if dates:
+        parsed = [f"{y}-{int(m):02d}-{int(d):02d}" for y, m, d in dates if 1 <= int(m) <= 12 and 1 <= int(d) <= 31]
+        if parsed and max(parsed) < today_str:
+            # 排除純發布日期 (例如 "2026-12-20 12:00 (HKT)")：只有當該日期出現在標題或含區間符號(~ / ～ / 開催)時才判定為活動結束日
+            if any(re.search(r'20\d{2}[年./-]\d{1,2}[月./-]\d{1,2}', title) for _ in [1]) or any(s in date_str for s in ["~", "～", "まで"]):
+                return True
+    return False
+
 def is_noise_news(title, expected_tid):
     low = (title or "").lower()
     # 排除烤肉轉載站或非新聞雜訊
-    if any(b in low for b in ["howl.link", "切り抜きまとめ"]):
+    if any(b in low for b in ["howl.link", "切り抜きまとめ"]) or is_ended_event(title):
         return True
     # 確保標題真的與該位推角或全員大型活動相關，排除無關成員報導
     detected = detect_talent_from_text(title)
@@ -258,8 +282,16 @@ def main():
                 for p in shop_data.get("products", []):
                     variants = p.get("variants", [])
                     # 只保留至少有一個規格仍可購買 (available == True) 的商品，自動過濾已截止或售完品項
-                    if not any(v.get("available") for v in variants):
+                    avail_vars = [v for v in variants if v.get("available")]
+                    if not avail_vars:
                         continue
+                    prices = []
+                    for av in avail_vars:
+                        try:
+                            prices.append(int(float(av.get("price", 0))))
+                        except Exception:
+                            pass
+                    min_price = min(prices) if prices else 0
                     title = (p.get("title") or "").strip()
                     handle = (p.get("handle") or "").strip()
                     if not title or not handle:
@@ -282,6 +314,7 @@ def main():
                             "title": title,
                             "desc": (summary + "...") if summary else "hololive 官方商店目前仍可購買之商品。",
                             "goodsSummary": f"官方商店現正販售中：{title}",
+                            "priceJpy": min_price,
                             "image": img_url,
                             "url": url
                         })
@@ -401,6 +434,8 @@ def main():
                     pr_items.append((title, url, pub))
 
         for title, url, pub in pr_items:
+            if is_ended_event(title, "", pub):
+                continue
             tid = detect_talent_from_text(title)
             if tid == "all" and not is_all_member_major_event(title):
                 continue
@@ -475,6 +510,8 @@ def main():
                     off_items.append((title, url, pub, desc, ""))
 
         for title, url, pub, desc, img_url in off_items:
+            if is_ended_event(title, desc, pub):
+                continue
             tid = detect_talent_from_text(title + " " + desc)
             if tid == "all" and not is_all_member_major_event(title + " " + desc):
                 continue
@@ -519,6 +556,8 @@ def main():
                 pub = fmt_rfc2822_hk(item.findtext("pubDate", "") or "")
                 if pub and len(pub) >= 10 and pub[:10] < cutoff_90:
                     continue
+                if is_ended_event(title, "", pub):
+                    continue
                 tid = detect_talent_from_text(title)
                 if tid == "all" and not is_all_member_major_event(title):
                     continue
@@ -542,6 +581,35 @@ def main():
             print(f"[WARN] Collab source failed ({cat_label}): {e}")
             fail_count += 1
 
+
+    # 9. 音樂與歌回專區 (透過 Holodex topic 抓取原創曲 MV、翻唱與歌回存檔)
+    music_list = []
+    seen_music = set()
+    for t in TALENTS:
+        for topic_key, m_cat in [("Original_Song", "原創曲 MV"), ("Music_Cover", "翻唱 Cover"), ("singing", "歌回存檔")]:
+            try:
+                m_url = f"https://holodex.net/api/v2/channels/{t['channelId']}/videos?status=past&topic={topic_key}&limit=8"
+                m_data = fetch_json(m_url, headers=holodex_headers)
+                for v in m_data:
+                    vid = v.get("id")
+                    if not vid or vid in seen_music:
+                        continue
+                    seen_music.add(vid)
+                    raw_t = v.get("start_actual") or v.get("published_at") or v.get("available_at")
+                    music_list.append({
+                        "id": f"m_{vid}",
+                        "talentId": t["id"],
+                        "category": m_cat,
+                        "topic": topic_key,
+                        "title": v.get("title", "未命名音樂影片"),
+                        "time": fmt_tw_time(raw_t),
+                        "duration": fmt_duration(v.get("duration", 0), "archived"),
+                        "url": f"https://www.youtube.com/watch?v={vid}"
+                    })
+            except Exception as e:
+                print(f"[WARN] Music fetch failed ({t['id']}/{topic_key}): {e}")
+    music_list.sort(key=lambda x: x.get("time", ""), reverse=True)
+
     output = {
         "lastUpdated": datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M:%S (Holodex 雲端自動更新 HKT)"),
         "syncStats": {"ok": ok_count, "fail": fail_count},
@@ -549,6 +617,7 @@ def main():
         "clippers": [{"id": "holodex_auto", "name": "Holodex 全網繁中／日文精華自動彙整", "channelId": "UCJFZiqLMntJufDCHc6bQixg", "lang": "繁中精華"}],
         "streams": streams,
         "clips": clips,
+        "music": music_list,
         "eventsAndGoods": events_goods
     }
 
