@@ -78,9 +78,9 @@
 <body>
 
 <header>
-  <div class="brand">✦ <span>HoloPulse</span> 推活整合觀測站 <span class="badge" style="color:var(--accent)">v3.2 雙引擎防限流版</span></div>
+  <div class="brand">✦ <span>HoloPulse</span> 推活整合觀測站 <span class="badge" style="color:var(--accent)">v4.0 雲端全自動版</span></div>
   <div class="controls">
-    <button class="primary" onclick="syncAll()" title="一鍵同步 YouTube 影片、精華剪輯、官方周邊與活動新聞">🔄 一鍵全面同步</button>
+    <button class="primary" onclick="loadCloudData(true)" title="從 GitHub 雲端重新載入最新自動抓取的資料">☁️ 重新載入雲端資料</button>
     <button onclick="openAddModal()">➕ 新增／更新資料</button>
     <button onclick="exportJSON()">💾 匯出備份</button>
     <button onclick="document.getElementById('importFile').click()">📂 匯入還原</button>
@@ -1175,8 +1175,39 @@ function renderAll() {
   renderTabContent();
 }
 
+
+async function loadCloudData(manual = false) {
+  const statusEl = document.getElementById("syncText");
+  if (manual) statusEl.textContent = "⏳ 正在從 GitHub 雲端讀取最新 data.json...";
+  try {
+    const res = await fetch(`./data.json?t=${Date.now()}`);
+    if (!res.ok) throw new Error("data.json 尚未產生");
+    const cloud = await res.json();
+    if (cloud && Array.isArray(cloud.streams)) {
+      appData.lastUpdated = cloud.lastUpdated || appData.lastUpdated;
+      appData.talents = cloud.talents || appData.talents;
+      appData.clippers = cloud.clippers || appData.clippers;
+      appData.streams = cloud.streams;
+      appData.clips = cloud.clips;
+      appData.eventsAndGoods = cloud.eventsAndGoods;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      document.getElementById("lastUpdated").textContent = "最後更新：" + appData.lastUpdated;
+      renderAll();
+      const st = cloud.syncStats || {};
+      statusEl.textContent = `☁️ 已載入雲端最新資料！（影片 ${cloud.streams.length}、精華 ${cloud.clips.length}、活動周邊 ${cloud.eventsAndGoods.length} 筆｜雲端成功 ${st.ok ?? '-'} 來源）`;
+      return;
+    }
+  } catch (err) {
+    if (manual) {
+      statusEl.textContent = "⚠️ 尚未偵測到雲端 data.json（請先至 GitHub Actions 手動執行一次排程）。";
+    }
+  }
+}
+
 document.getElementById("lastUpdated").textContent = "最後更新：" + appData.lastUpdated;
 renderAll();
+loadCloudData(false);
+
 </script>
 </body>
 </html>
