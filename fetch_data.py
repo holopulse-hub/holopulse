@@ -113,6 +113,17 @@ def fmt_rfc2822_hk(date_str):
     except Exception:
         return date_str[:16]
 
+
+def detect_talent_from_text(text):
+    t = text or ""
+    if any(k in t for k in ["大空スバル", "大空昴", "スバル"]):
+        return "subaru"
+    if any(k in t for k in ["儒烏風亭らでん", "儒烏風亭螺鈿", "らでん", "螺鈿"]):
+        return "raden"
+    if any(k in t for k in ["宙科そぴあ", "そぴあ", "Sopia"]):
+        return "sopia"
+    return "all"
+
 def is_free_chat(title, status):
     if status != "upcoming":
         return False
@@ -239,7 +250,7 @@ def main():
             try:
                 root = fetch_xml(f"https://shop.hololivepro.com/collections/{t['shopSlug']}.atom")
                 ok_count += 1
-                for entry in root.findall("a:entry", ns_atom)[:4]:
+                for entry in root.findall("a:entry", ns_atom):
                     title = entry.findtext("a:title", "", ns_atom)
                     link_el = entry.find("a:link[@rel='alternate']", ns_atom) or entry.find("a:link", ns_atom)
                     url = link_el.attrib.get("href", "") if link_el is not None else ""
@@ -271,10 +282,12 @@ def main():
                 q = urllib.parse.quote(t["newsQuery"])
                 root = fetch_xml(f"https://news.google.com/rss/search?q={q}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant")
                 ok_count += 1
-                for item in root.findall("./channel/item")[:3]:
+                for item in root.findall("./channel/item")[:25]:
                     title = item.findtext("title", "")
                     url = item.findtext("link", "")
                     pub = fmt_rfc2822_hk(item.findtext("pubDate", "") or "")
+                    if pub and len(pub) >= 10 and pub[:10] < (datetime.now(TW_TZ) - timedelta(days=45)).strftime("%Y-%m-%d"):
+                        continue
                     if url and url not in seen_eg:
                         seen_eg.add(url)
                         events_goods.append({
@@ -301,6 +314,158 @@ def main():
     streams = live_up + archived
 
     clips.sort(key=lambda x: x.get("time", ""), reverse=True)
+
+
+    # 5. Google News 日文版 (每位成員各抓最新 3 筆)
+    for t in TALENTS:
+        try:
+            q = urllib.parse.quote(f"{t['newsQuery']} ホロライブ")
+            gnews_jp_url = f"https://news.google.com/rss/search?q={q}&hl=ja&gl=JP&ceid=JP:ja"
+            xml_text = fetch_url(gnews_jp_url)
+            root = ET.fromstring(xml_text)
+            for item in root.findall(".//item")[:25]:
+                title = (item.findtext("title", "") or "").strip()
+                url = (item.findtext("link", "") or "").strip()
+                pub = fmt_rfc2822_hk(item.findtext("pubDate", "") or "")
+                if pub and len(pub) >= 10 and pub[:10] < (datetime.now(TW_TZ) - timedelta(days=45)).strftime("%Y-%m-%d"):
+                    continue
+                if url and url not in seen_eg:
+                    seen_eg.add(url)
+                    events_goods.append({
+                        "id": f"jpnews_{abs(hash(url)) % 10**8}",
+                        "talentId": t["id"],
+                        "type": "news",
+                        "category": "🇯🇵 日文媒體快訊",
+                        "date": pub,
+                        "title": title,
+                        "desc": "Google News 日本版自動同步之最新聯名與活動報導。",
+                        "goodsSummary": "",
+                        "url": url
+                    })
+            ok_count += 1
+        except Exception as e:
+            print(f"[WARN] Google News JP failed for {t['id']}: {e}")
+            fail_count += 1
+
+    # 6. PR TIMES 官方新聞稿 (全量抓取近 45 天內所有正式合作、大型活動與線下商店新聞稿，上限 25 筆)
+    try:
+        pr_items = []
+        cutoff_str = (datetime.now(TW_TZ) - timedelta(days=45)).strftime("%Y-%m-%d")
+        collab_kws = ["コラボ", "イベント", "ストア", "ショップ", "展示", "ライブ", "発売", "販売", "グッズ", "ポップアップ", "フェア", "キャンペーン", "限定", "開催", "カフェ", "ポップアップ"]
+        try:
+            pr_xml = fetch_url("https://prtimes.jp/companyrdf.php?company_id=30268", timeout=15)
+            pr_root = ET.fromstring(pr_xml)
+            ns_rdf = {"r": "http://purl.org/rss/1.0/", "dc": "http://purl.org/dc/elements/1.1/"}
+            for item in pr_root.findall(".//r:item", ns_rdf):
+                title = (item.findtext("r:title", "", ns_rdf) or "").strip()
+                url = (item.findtext("r:link", "", ns_rdf) or "").strip()
+                pub = fmt_tw_time(item.findtext("dc:date", "", ns_rdf) or "")
+                if title and url and (not pub or pub[:10] >= cutoff_str):
+                    if any(kw in title for kw in collab_kws) or detect_talent_from_text(title) != "all":
+                        pr_items.append((title, url, pub))
+                if len(pr_items) >= 40:
+                    break
+        except Exception:
+            q_pr = urllib.parse.quote("site:prtimes.jp カバー ホロライブ")
+            pr_xml = fetch_url(f"https://news.google.com/rss/search?q={q_pr}&hl=ja&gl=JP&ceid=JP:ja")
+            pr_root = ET.fromstring(pr_xml)
+            for item in pr_root.findall(".//item")[:20]:
+                title = (item.findtext("title", "") or "").strip()
+                url = (item.findtext("link", "") or "").strip()
+                pub = fmt_rfc2822_hk(item.findtext("pubDate", "") or "")
+                if pub and len(pub) >= 10 and pub[:10] < (datetime.now(TW_TZ) - timedelta(days=45)).strftime("%Y-%m-%d"):
+                    continue
+                if title and url:
+                    pr_items.append((title, url, pub))
+
+        for title, url, pub in pr_items:
+            if url not in seen_eg:
+                seen_eg.add(url)
+                events_goods.append({
+                    "id": f"pr_{abs(hash(url)) % 10**8}",
+                    "talentId": detect_talent_from_text(title),
+                    "type": "event",
+                    "category": "🏢 PR TIMES 官方合作",
+                    "date": pub,
+                    "title": title,
+                    "desc": "COVER 株式會社（hololive）近 45 天內發布之正式合作、線下商店或大型活動新聞稿。",
+                    "goodsSummary": "",
+                    "url": url
+                })
+        ok_count += 1
+    except Exception as e:
+        print(f"[WARN] PR TIMES failed: {e}")
+        fail_count += 1
+
+    # 7. hololive 官方網站「所有進行中／即將舉辦」活動全量抓取 (翻頁掃描 /events/ 第 1~3 頁，含 RSS 備援)
+    try:
+        off_items = []
+        seen_off_urls = set()
+        try:
+            for page_num in range(1, 6):
+                page_url = "https://hololive.hololivepro.com/events/" if page_num == 1 else f"https://hololive.hololivepro.com/events/page/{page_num}/"
+                try:
+                    page_html = fetch_url(page_url, timeout=15)
+                except Exception:
+                    break
+                # 萃取官網活動卡片 (<a href="https://hololive.hololivepro.com/events/..."> ... </a>)
+                blocks = re.findall(r'<a[^>]+href="(https://hololive\.hololivepro\.com/events/[^"/]+/?)"[^>]*>(.*?)</a>', page_html, flags=re.S)
+                found_on_page = 0
+                for ev_url, inner in blocks:
+                    if ev_url in seen_off_urls or "/events/page/" in ev_url:
+                        continue
+                    img_m = re.search(r'<img[^>]+src="([^"]+)"', inner)
+                    img_url = img_m.group(1) if img_m else ""
+                    txt = strip_tags(inner)
+                    if not txt or len(txt) < 4:
+                        continue
+                    seen_off_urls.add(ev_url)
+                    found_on_page += 1
+                    # 嘗試擷取日期字串 (例如 2026.12.30 或 2027年3月14日)
+                    date_m = re.search(r'(20\d{2}[./年]\d{1,2}[./月]\d{1,2}日?(?:\s*[~～\-]\s*(?:20\d{2}[./年])?\d{1,2}[./月]\d{1,2}日?)?)', txt)
+                    date_str = date_m.group(1) if date_m else "官網進行中／即將舉辦"
+                    clean_title = txt.replace(date_str, "").strip(" ・|/\n\t")
+                    if not clean_title:
+                        clean_title = txt
+                    off_items.append((clean_title[:120], ev_url, date_str, "hololive 官方網站目前進行中／即將舉辦之大型活動或線下商店。", img_url))
+                if found_on_page == 0:
+                    break
+        except Exception:
+            pass
+
+        # 若官網 HTML 結構變動導致未抓到，自動退回 /events/feed/ 全量 RSS
+        if not off_items:
+            off_xml = fetch_url("https://hololive.hololivepro.com/events/feed/", timeout=15)
+            off_root = ET.fromstring(off_xml)
+            for item in off_root.findall(".//item"):
+                title = (item.findtext("title", "") or "").strip()
+                url = (item.findtext("link", "") or "").strip()
+                pub = fmt_rfc2822_hk(item.findtext("pubDate", "") or "")
+                if pub and len(pub) >= 10 and pub[:10] < (datetime.now(TW_TZ) - timedelta(days=45)).strftime("%Y-%m-%d"):
+                    continue
+                desc = strip_tags(item.findtext("description", "") or "")[:90]
+                if title and url:
+                    off_items.append((title, url, pub, desc, ""))
+
+        for title, url, pub, desc, img_url in off_items:
+            if url not in seen_eg:
+                seen_eg.add(url)
+                events_goods.append({
+                    "id": f"official_{abs(hash(url)) % 10**8}",
+                    "talentId": detect_talent_from_text(title),
+                    "type": "event",
+                    "category": "📢 hololive 官網進行中活動",
+                    "date": pub,
+                    "title": title,
+                    "desc": (desc + "...") if desc and not desc.endswith("。") else (desc or "hololive 官方網站進行中／即將舉辦之活動。"),
+                    "goodsSummary": "",
+                    "image": img_url,
+                    "url": url
+                })
+        ok_count += 1
+    except Exception as e:
+        print(f"[WARN] Official hololive events failed: {e}")
+        fail_count += 1
 
     output = {
         "lastUpdated": datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M:%S (Holodex 雲端自動更新 HKT)"),
