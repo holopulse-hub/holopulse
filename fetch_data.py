@@ -116,11 +116,23 @@ def detect_talent_from_text(text):
         return "sopia"
     return "all"
 
+
+def is_noise_news(title, expected_tid):
+    low = (title or "").lower()
+    # 排除烤肉轉載站或非新聞雜訊
+    if any(b in low for b in ["howl.link", "切り抜きまとめ"]):
+        return True
+    # 確保標題真的與該位推角或全員大型活動相關，排除無關成員報導
+    detected = detect_talent_from_text(title)
+    if detected != expected_tid and not is_all_member_major_event(title):
+        return True
+    return False
+
 def is_free_chat(title, status):
     if status != "upcoming":
         return False
     low = (title or "").lower()
-    return any(kw in low for kw in ["フリーチャット", "free chat", "freechat", "お知らせ掲示板", "掲示板", "自由聊天", "常駐"])
+    return any(kw in low for kw in ["フリーチャット", "free chat", "freechat", "お知らせ掲示板", "掲示板", "自由聊天", "常駐", "今週のスケジュール", "お便り応募フォーム", "応募フォーム", "schedule"])
 
 def fmt_duration(sec, status):
     if status == "live":
@@ -329,6 +341,8 @@ def main():
             root = ET.fromstring(xml_text)
             for item in root.findall(".//item")[:25]:
                 title = (item.findtext("title", "") or "").strip()
+                if is_noise_news(title, t["id"]):
+                    continue
                 url = (item.findtext("link", "") or "").strip()
                 pub = fmt_rfc2822_hk(item.findtext("pubDate", "") or "")
                 if pub and len(pub) >= 10 and pub[:10] < (datetime.now(TW_TZ) - timedelta(days=45)).strftime("%Y-%m-%d"):
@@ -377,6 +391,8 @@ def main():
             pr_root = ET.fromstring(pr_xml)
             for item in pr_root.findall(".//item")[:20]:
                 title = (item.findtext("title", "") or "").strip()
+                if is_noise_news(title, t["id"]):
+                    continue
                 url = (item.findtext("link", "") or "").strip()
                 pub = fmt_rfc2822_hk(item.findtext("pubDate", "") or "")
                 if pub and len(pub) >= 10 and pub[:10] < (datetime.now(TW_TZ) - timedelta(days=45)).strftime("%Y-%m-%d"):
