@@ -5,6 +5,7 @@ import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
+from email.utils import parsedate_to_datetime
 
 TW_TZ = timezone(timedelta(hours=8))
 HOLODEX_KEY = os.environ.get("HOLODEX_API_KEY", "").strip()
@@ -103,6 +104,21 @@ def fmt_tw_time(iso_str):
     except Exception:
         return iso_str[:16].replace("T", " ")
 
+def fmt_rfc2822_hk(date_str):
+    if not date_str:
+        return ""
+    try:
+        dt = parsedate_to_datetime(date_str)
+        return dt.astimezone(TW_TZ).strftime("%Y-%m-%d %H:%M (HKT)")
+    except Exception:
+        return date_str[:16]
+
+def is_free_chat(title, status):
+    if status != "upcoming":
+        return False
+    low = (title or "").lower()
+    return any(kw in low for kw in ["フリーチャット", "free chat", "freechat", "お知らせ掲示板", "掲示板", "自由聊天", "常駐"])
+
 def fmt_duration(sec, status):
     if status == "live":
         return "直播中"
@@ -134,7 +150,7 @@ def main():
     # 1. Fetch Streams (live / upcoming / past) via Holodex API
     for t in TALENTS:
         try:
-            url = f"https://holodex.net/api/v2/channels/{t['channelId']}/videos?status=live,upcoming,past&limit=10&include=clips"
+            url = f"https://holodex.net/api/v2/channels/{t['channelId']}/videos?status=live,upcoming,past&limit=10&include=clips,live_info"
             data = fetch_json(url, holo_headers)
             ok_count += 1
             for v in data:
@@ -144,7 +160,14 @@ def main():
                 seen_streams.add(vid)
                 raw_status = v.get("status", "past")
                 status = "live" if raw_status == "live" else ("upcoming" if raw_status == "upcoming" else "archived")
-                time_str = fmt_tw_time(v.get("start_actual") or v.get("start_scheduled") or v.get("published_at") or v.get("available_at"))
+                title_str = v.get("title", "未命名直播")
+                if is_free_chat(title_str, status):
+                    continue
+                if status == "upcoming":
+                    raw_time = v.get("start_scheduled") or v.get("available_at") or v.get("published_at")
+                else:
+                    raw_time = v.get("start_actual") or v.get("start_scheduled") or v.get("available_at") or v.get("published_at")
+                time_str = fmt_tw_time(raw_time)
                 streams.append({
                     "id": f"yt_{vid}",
                     "talentId": t["id"],
@@ -251,7 +274,7 @@ def main():
                 for item in root.findall("./channel/item")[:3]:
                     title = item.findtext("title", "")
                     url = item.findtext("link", "")
-                    pub = (item.findtext("pubDate", "") or "")[:16]
+                    pub = fmt_rfc2822_hk(item.findtext("pubDate", "") or "")
                     if url and url not in seen_eg:
                         seen_eg.add(url)
                         events_goods.append({
