@@ -215,6 +215,7 @@ def main():
                     "status": status,
                     "time": time_str,
                     "duration": fmt_duration(v.get("duration"), status),
+                    "topic": v.get("topic_id") or "",
                     "url": f"https://www.youtube.com/watch?v={vid}"
                 })
 
@@ -589,7 +590,7 @@ def main():
         for topic_key, m_cat in [("Original_Song", "原創曲 MV"), ("Music_Cover", "翻唱 Cover"), ("singing", "歌回存檔")]:
             try:
                 m_url = f"https://holodex.net/api/v2/channels/{t['channelId']}/videos?status=past&topic={topic_key}&limit=8"
-                m_data = fetch_json(m_url, headers=holodex_headers)
+                m_data = fetch_json(m_url, headers=holo_headers)
                 for v in m_data:
                     vid = v.get("id")
                     if not vid or vid in seen_music:
