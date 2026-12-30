@@ -55,8 +55,10 @@ PINNED_EVENTS = [
     {
         "id": "eg_4",
         "talentId": "raden",
+        "type": "event",
         "category": "博物館合作展 & 周邊",
-        "date": "2027-01-13 ~ 03-22",
+        "date": "2027-01-13 ~ 2027-03-22",
+        "endDate": "2027-03-22",
         "title": "儒烏風亭螺鈿 meets 東京國立博物館（上野公園）",
         "desc": "提供儒烏風亭螺鈿專屬館內導覽語音與專用謎解き解謎手冊。",
         "goodsSummary": "合作周邊：等身／迷你壓克力立牌、B2掛軸（ClaN MARKET 預約出貨），博物館現場另售隨機扇子吊飾與徽章（共7款）",
@@ -65,8 +67,10 @@ PINNED_EVENTS = [
     {
         "id": "eg_6",
         "talentId": "all",
+        "type": "event",
         "category": "大型線下盛會 & 全員周邊",
-        "date": "2027-03-12 ~ 03-14",
+        "date": "2027-03-12 ~ 2027-03-14",
+        "endDate": "2027-03-14",
         "title": "hololive SUPER EXPO 2027 & 8th fes. Brand-New Fanfare",
         "desc": "千葉幕張展覽館舉辦，大空昴、儒烏風亭螺鈿、宙科そぴあ皆已列入參展名單！",
         "goodsSummary": "活動周邊：EXPO 2027 “hololive CLIPPING” 主題限定周邊與應援法被、手燈（官方商店同步預購）",
@@ -217,17 +221,22 @@ def main():
                     link_el = entry.find("a:link[@rel='alternate']", ns_atom) or entry.find("a:link", ns_atom)
                     url = link_el.attrib.get("href", "") if link_el is not None else ""
                     pub = (entry.findtext("a:published", "", ns_atom) or entry.findtext("a:updated", "", ns_atom) or "")[:10]
-                    summary = strip_tags(entry.findtext("a:summary", "", ns_atom))[:90]
+                    raw_summary = entry.findtext("a:summary", "", ns_atom) or ""
+                    img_m = re.search(r'<img[^>]+src="([^"]+)"', raw_summary)
+                    img_url = img_m.group(1) if img_m else ""
+                    summary = strip_tags(raw_summary)[:90]
                     if url and url not in seen_eg:
                         seen_eg.add(url)
                         events_goods.append({
                             "id": f"shop_{abs(hash(url)) % 10**8}",
                             "talentId": t["id"],
+                            "type": "goods",
                             "category": "🛍️ 官方商店新品",
                             "date": f"{pub} 上架／更新",
                             "title": title,
                             "desc": (summary + "...") if summary else "hololive 官方商店最新上架商品。",
                             "goodsSummary": f"官方商店同步品項：{title}",
+                            "image": img_url,
                             "url": url
                         })
             except Exception as e:
@@ -248,6 +257,7 @@ def main():
                         events_goods.append({
                             "id": f"news_{abs(hash(url)) % 10**8}",
                             "talentId": t["id"],
+                            "type": "news",
                             "category": "📰 最新活動快訊",
                             "date": pub,
                             "title": title,
@@ -270,7 +280,7 @@ def main():
     clips.sort(key=lambda x: x.get("time", ""), reverse=True)
 
     output = {
-        "lastUpdated": datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M:%S (Holodex 雲端自動更新)"),
+        "lastUpdated": datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M:%S (Holodex 雲端自動更新 HKT)"),
         "syncStats": {"ok": ok_count, "fail": fail_count},
         "talents": TALENTS,
         "clippers": [{"id": "holodex_auto", "name": "Holodex 全網繁中／日文精華自動彙整", "channelId": "UCJFZiqLMntJufDCHc6bQixg", "lang": "繁中精華"}],

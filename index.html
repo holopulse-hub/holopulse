@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HoloPulse 推活整合觀測站 v5.0 — 直播、精華與今日班表</title>
+<title>HoloPulse 推活整合觀測站 v5.2 — 直播、精華與今日班表</title>
 <style>
   :root {
     --bg: #0f1117;
@@ -94,12 +94,22 @@
   a.link-btn:hover { text-decoration: underline; }
   .load-more-wrap { text-align: center; margin-top: 22px; }
   footer { text-align: center; margin-top: 40px; font-size: 0.78rem; color: var(--muted); opacity: 0.8; }
+
+  .shop-img-wrap { width: 100%; aspect-ratio: 16 / 10; background: #0b0e14; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .shop-img-wrap img { width: 100%; height: 100%; object-fit: contain; background: #111520; transition: 0.25s; }
+  .card:hover .shop-img-wrap img { transform: scale(1.03); }
+  .wish-btn { padding: 4px 9px; font-size: 0.78rem; border-radius: 6px; }
+  .wish-btn.want { background: rgba(244, 63, 94, 0.2); border-color: #f43f5e; color: #fda4af; }
+  .wish-btn.bought { background: rgba(52, 211, 153, 0.2); border-color: #34d399; color: #6ee7b7; }
+  details.archived-events { margin-top: 24px; background: rgba(24, 28, 38, 0.6); border: 1px dashed var(--border); border-radius: 12px; padding: 12px 16px; }
+  details.archived-events summary { cursor: pointer; font-weight: 700; color: var(--muted); font-size: 0.92rem; }
+  details.archived-events[open] summary { margin-bottom: 14px; color: var(--text); }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">✦ <span>HoloPulse</span> 推活觀測站 <span class="badge" style="color:var(--accent)">v5.0 HKT 雲端版</span></div>
+  <div class="brand">✦ <span>HoloPulse</span> 推活觀測站 <span class="badge" style="color:var(--accent)">v5.2 HKT 雲端版</span></div>
   <div class="controls">
     <button class="primary" onclick="loadCloudData(true)">☁️ 重新載入雲端資料</button>
     <button onclick="exportJSON()">💾 匯出備份</button>
@@ -126,20 +136,21 @@
     <button class="tab" data-tab="planner" onclick="switchTab('planner')">🗓️ 今日班表規劃</button>
     <button class="tab" data-tab="clips" onclick="switchTab('clips')">🎬 精華剪輯與搜尋</button>
     <button class="tab" data-tab="events_goods" onclick="switchTab('events_goods')">🎪 活動情報與周邊</button>
-    <button class="tab" data-tab="rank" onclick="switchTab('rank')">🏆 直播時數排行</button>
   </div>
 
   <!-- 動態內容區 -->
   <div id="tabContent"></div>
 
   <footer>
-    HoloPulse v5.0 · 香港時間 (HKT / UTC+8) · 每 10 分鐘自動背景更新 · Data powered by <a class="link-btn" href="https://holodex.net/" target="_blank">Holodex</a>
+    HoloPulse v5.2 · 香港時間 (HKT / UTC+8) · 每 10 分鐘自動背景更新 · Data powered by <a class="link-btn" href="https://holodex.net/" target="_blank">Holodex</a>
   </footer>
 </div>
 
 <script>
 const STORAGE_KEY = "holopulse_offline_hub_v5";
 const PLANNER_KEY = "holopulse_custom_schedule_v5";
+const WISHLIST_KEY = "holopulse_wishlist_v5";
+const CUSTOM_EG_KEY = "holopulse_custom_events_v5";
 
 function getHKTodayStr(offsetDays = 0) {
   const now = new Date();
@@ -191,6 +202,10 @@ const DEFAULT_DATA = {
 
 let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_DATA));
 let customSchedule = JSON.parse(localStorage.getItem(PLANNER_KEY)) || [];
+let wishlistMap = JSON.parse(localStorage.getItem(WISHLIST_KEY)) || {};
+let customEvents = JSON.parse(localStorage.getItem(CUSTOM_EG_KEY)) || [];
+let eventSearchQuery = "";
+let showAddEventForm = false;
 
 let selectedTalent = "all";
 let currentTab = "streams";
@@ -258,6 +273,14 @@ function switchTab(tab) {
   currentTab = tab;
   document.querySelectorAll(".tab").forEach(el => el.classList.toggle("active", el.dataset.tab === tab));
   renderTabContent();
+}
+
+
+function isFreeChat(s) {
+  if (!s || s.status !== "upcoming") return false;
+  const t = (s.title || "").toLowerCase();
+  const kws = ["フリーチャット", "free chat", "freechat", "お知らせ掲示板", "掲示板", "自由聊天", "常駐"];
+  return kws.some(kw => t.includes(kw));
 }
 
 function filterByTalent(list, includeAllTag = false) {
@@ -346,7 +369,7 @@ function renderTabContent() {
   const container = document.getElementById("tabContent");
 
   if (currentTab === "streams") {
-    const list = filterByTalent(appData.streams);
+    const list = filterByTalent(appData.streams).filter(s => !isFreeChat(s));
     const liveList = list.filter(s => s.status === "live");
     const upList = list.filter(s => s.status === "upcoming");
     const archList = list.filter(s => s.status === "archived");
@@ -371,7 +394,7 @@ function renderTabContent() {
 
     // 合併該日期的「雲端自動抓取直播」與「使用者手動輸入的簡易行程」
     const cloudForDate = filterByTalent(appData.streams)
-      .filter(s => (s.time || "").startsWith(plannerDate))
+      .filter(s => !isFreeChat(s) && (s.time || "").startsWith(plannerDate))
       .map(s => ({
         id: s.id,
         isCloud: true,
@@ -476,57 +499,163 @@ function renderTabContent() {
     `;
     renderClipsGridOnly();
   } else if (currentTab === "events_goods") {
-    let list = filterByTalent(appData.eventsAndGoods, true);
-    if (eventCatFilter === "hasGoods") list = list.filter(e => e.goodsSummary && e.goodsSummary.trim() !== "");
-
+    const talentOpts = `<option value="all">🌟 全體 / 多人</option>` + appData.talents.map(t => `<option value="${t.id}">${t.name.split(" ")[0]}</option>`).join("");
     container.innerHTML = `
-      <div class="section-bar">
-        <h3>🎪 活動情報、線下展覽與官方周邊（共 ${list.length} 筆）</h3>
-        <div style="display:flex; gap:8px;">
+      <div class="filter-bar">
+        <input type="text" class="search-input" placeholder="🔎 搜尋周邊品項、展覽或新聞..." value="${eventSearchQuery.replace(/"/g, '&quot;')}" oninput="eventSearchQuery=this.value; renderEventsGridOnly()">
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
           <button class="${eventCatFilter === 'all' ? 'primary' : ''}" onclick="eventCatFilter='all'; renderTabContent()">全部</button>
-          <button class="${eventCatFilter === 'hasGoods' ? 'primary' : ''}" onclick="eventCatFilter='hasGoods'; renderTabContent()">🛍️ 含周邊情報</button>
+          <button class="${eventCatFilter === 'goods' ? 'primary' : ''}" onclick="eventCatFilter='goods'; renderTabContent()">🛍️ 官方周邊</button>
+          <button class="${eventCatFilter === 'event' ? 'primary' : ''}" onclick="eventCatFilter='event'; renderTabContent()">🎪 線下展覽</button>
+          <button class="${eventCatFilter === 'news' ? 'primary' : ''}" onclick="eventCatFilter='news'; renderTabContent()">📰 媒體快訊</button>
+          <button class="${eventCatFilter === 'wishlist' ? 'primary' : ''}" onclick="eventCatFilter='wishlist'; renderTabContent()">❤️ 想買／已預購</button>
+          <button onclick="showAddEventForm=!showAddEventForm; renderTabContent()">${showAddEventForm ? '✕ 收合表單' : '➕ 新增活動／周邊'}</button>
         </div>
       </div>
-      <div class="grid">
-        ${list.map(e => {
-          const t = getTalent(e.talentId);
-          return `
-            <div class="card">
-              <div class="card-body">
-                <div class="card-header">
-                  <span class="tag" style="border-left:3px solid ${t.color}">${t.name.split(" ")[0]}</span>
-                  <span class="badge">${e.category}</span>
-                </div>
-                <div class="card-title">${e.title}</div>
-                <div class="meta">🗓️ ${e.date}</div>
-                <p style="font-size:0.86rem; color:#cbd5e1;">${e.desc}</p>
-                ${e.goodsSummary ? `<div class="goods-box">🛍️ <b>${e.goodsSummary}</b></div>` : ""}
-                <div class="card-actions">
-                  <span></span>
-                  ${e.url ? `<a class="link-btn" href="${e.url}" target="_blank">官方情報／商店頁 ↗</a>` : ""}
-                </div>
-              </div>
-            </div>
-          `;
-        }).join("")}
-      </div>
-    `;
-  } else if (currentTab === "rank") {
-    const sortedTalents = [...appData.talents].sort((a,b) => (b.hoursThisMonth||0) - (a.hoursThisMonth||0));
-    const maxHours = Math.max(...sortedTalents.map(t => t.hoursThisMonth || 1), 100);
-    container.innerHTML = `
-      <div class="section-bar"><h3>🏆 本月直播時數排行榜</h3></div>
-      <div>
-        ${sortedTalents.map((t, idx) => `
-          <div class="leaderboard-row">
-            <div style="min-width:190px; font-weight:700;">#${idx+1} ${t.name.split(" ")[0]}</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${((t.hoursThisMonth||0)/maxHours)*100}%; background:${t.color};"></div></div>
-            <div style="font-weight:700; color:${t.color};">${t.hoursThisMonth || 0} 小時</div>
+
+      ${showAddEventForm ? `
+        <div class="planner-box" style="margin-bottom:18px;">
+          <h4 style="margin-bottom:10px;">➕ 手動新增活動情報或周邊（自動保存於本機）</h4>
+          <div class="planner-form">
+            <select id="eg_talent">${talentOpts}</select>
+            <select id="eg_type">
+              <option value="event">🎪 線下展覽／活動</option>
+              <option value="goods">🛍️ 官方／聯名周邊</option>
+              <option value="news">📰 其他情報</option>
+            </select>
+            <input type="text" id="eg_title" class="full-span" placeholder="活動或周邊標題（例：香港快閃店 / 誕生日紀念套組）">
+            <input type="date" id="eg_end" title="結束／預購截止日期（選填，過期將自動收納）">
+            <button class="primary" onclick="addCustomEvent()">儲存新增</button>
           </div>
-        `).join("")}
-      </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;">
+            <input type="text" id="eg_desc" placeholder="地點、時間或重點說明（選填）">
+            <input type="text" id="eg_url" placeholder="官方網址或商店連結（選填）">
+          </div>
+        </div>` : ""}
+
+      <div id="eventsGridArea"></div>
     `;
+    renderEventsGridOnly();
   }
+}
+
+function getEventType(e) {
+  if (e.type) return e.type;
+  const cat = (e.category || "");
+  if (cat.includes("商店") || cat.includes("周邊")) return "goods";
+  if (cat.includes("快訊") || cat.includes("新聞")) return "news";
+  return "event";
+}
+
+function isEventEnded(e) {
+  const today = getHKTodayStr(0);
+  if (e.endDate && /^\d{4}-\d{2}-\d{2}$/.test(e.endDate)) {
+    return e.endDate < today;
+  }
+  return false;
+}
+
+function toggleWishStatus(id, status) {
+  if (wishlistMap[id] === status) delete wishlistMap[id];
+  else wishlistMap[id] = status;
+  localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlistMap));
+  renderEventsGridOnly();
+}
+
+function addCustomEvent() {
+  const title = document.getElementById("eg_title").value.trim();
+  if (!title) { alert("請輸入活動或周邊標題！"); return; }
+  const type = document.getElementById("eg_type").value;
+  const endDate = document.getElementById("eg_end").value;
+  customEvents.unshift({
+    id: "ceg_" + Date.now(),
+    isCustom: true,
+    talentId: document.getElementById("eg_talent").value,
+    type,
+    category: type === "goods" ? "🛍️ 自訂周邊" : type === "event" ? "🎪 自訂活動" : "📰 自訂情報",
+    date: endDate ? `截止／結束日：${endDate}` : "手動新增",
+    endDate: endDate || "",
+    title,
+    desc: document.getElementById("eg_desc").value.trim() || "個人手動登錄之活動／周邊情報。",
+    goodsSummary: "",
+    url: document.getElementById("eg_url").value.trim()
+  });
+  localStorage.setItem(CUSTOM_EG_KEY, JSON.stringify(customEvents));
+  showAddEventForm = false;
+  renderTabContent();
+}
+
+function deleteCustomEvent(id) {
+  customEvents = customEvents.filter(x => x.id !== id);
+  localStorage.setItem(CUSTOM_EG_KEY, JSON.stringify(customEvents));
+  renderEventsGridOnly();
+}
+
+function renderEventCard(e) {
+  const t = getTalent(e.talentId);
+  const wState = wishlistMap[e.id] || "";
+  return `
+    <div class="card">
+      ${e.image ? `
+        <a class="shop-img-wrap" href="${e.url || '#'}" target="_blank">
+          <img src="${e.image}" loading="lazy" alt="product">
+        </a>` : ""}
+      <div class="card-body">
+        <div class="card-header">
+          <span class="tag" style="border-left:3px solid ${t.color}">${t.name.split(" ")[0]}</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span class="badge">${e.category}</span>
+            ${e.isCustom ? `<span style="cursor:pointer; color:var(--muted); font-size:0.8rem;" title="刪除" onclick="deleteCustomEvent('${e.id}')">✕</span>` : ""}
+          </div>
+        </div>
+        <div class="card-title">${e.title}</div>
+        <div class="meta">🗓️ ${e.date}</div>
+        <p style="font-size:0.85rem; color:#cbd5e1;">${e.desc}</p>
+        ${e.goodsSummary ? `<div class="goods-box">🛍️ <b>${e.goodsSummary}</b></div>` : ""}
+        <div class="card-actions">
+          <div style="display:flex; gap:6px;">
+            <button class="wish-btn ${wState === 'want' ? 'want' : ''}" onclick="toggleWishStatus('${e.id}', 'want')">❤️ 想買</button>
+            <button class="wish-btn ${wState === 'bought' ? 'bought' : ''}" onclick="toggleWishStatus('${e.id}', 'bought')">✅ 已預購</button>
+          </div>
+          ${e.url ? `<a class="link-btn" href="${e.url}" target="_blank">前往查看 ↗</a>` : ""}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderEventsGridOnly() {
+  const area = document.getElementById("eventsGridArea");
+  if (!area) return;
+  let list = filterByTalent([...customEvents, ...appData.eventsAndGoods], true);
+  if (eventCatFilter === "wishlist") {
+    list = list.filter(e => wishlistMap[e.id] === "want" || wishlistMap[e.id] === "bought");
+  } else if (eventCatFilter !== "all") {
+    list = list.filter(e => getEventType(e) === eventCatFilter);
+  }
+  if (eventSearchQuery.trim()) {
+    const q = eventSearchQuery.trim().toLowerCase();
+    list = list.filter(e =>
+      (e.title || "").toLowerCase().includes(q) ||
+      (e.desc || "").toLowerCase().includes(q) ||
+      (e.goodsSummary || "").toLowerCase().includes(q)
+    );
+  }
+
+  const activeList = list.filter(e => !isEventEnded(e));
+  const endedList = list.filter(e => isEventEnded(e));
+
+  area.innerHTML = `
+    <div style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">進行中／最新情報共 ${activeList.length} 筆${endedList.length ? `（另有 ${endedList.length} 筆已結束收納於下方）` : ""}</div>
+    <div class="grid">
+      ${activeList.length ? activeList.map(renderEventCard).join("") : `<p style="color:var(--muted);">目前篩選條件下尚無符合的活動或周邊資料。</p>`}
+    </div>
+    ${endedList.length ? `
+      <details class="archived-events">
+        <summary>📦 已結束的活動與過期周邊（共 ${endedList.length} 筆，點擊展開）</summary>
+        <div class="grid">${endedList.map(renderEventCard).join("")}</div>
+      </details>` : ""}
+  `;
 }
 
 function renderClipsGridOnly() {
@@ -610,7 +739,7 @@ async function loadCloudData(manual = false) {
 }
 
 function exportJSON() {
-  const payload = { appData, customSchedule };
+  const payload = { appData, customSchedule, wishlistMap, customEvents };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -628,6 +757,14 @@ function importJSON(event) {
       if (parsed.customSchedule) {
         customSchedule = parsed.customSchedule;
         localStorage.setItem(PLANNER_KEY, JSON.stringify(customSchedule));
+      }
+      if (parsed.wishlistMap) {
+        wishlistMap = parsed.wishlistMap;
+        localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlistMap));
+      }
+      if (parsed.customEvents) {
+        customEvents = parsed.customEvents;
+        localStorage.setItem(CUSTOM_EG_KEY, JSON.stringify(customEvents));
       }
       if (parsed.appData && parsed.appData.talents) {
         appData = parsed.appData;
