@@ -241,34 +241,41 @@ def main():
     for t in TALENTS:
         if t.get("shopSlug"):
             try:
-                root = fetch_xml(f"https://shop.hololivepro.com/collections/{t['shopSlug']}.atom")
-                ok_count += 1
-                for entry in root.findall("a:entry", ns_atom):
-                    title = entry.findtext("a:title", "", ns_atom)
-                    link_el = entry.find("a:link[@rel='alternate']", ns_atom) or entry.find("a:link", ns_atom)
-                    url = link_el.attrib.get("href", "") if link_el is not None else ""
-                    pub = (entry.findtext("a:published", "", ns_atom) or entry.findtext("a:updated", "", ns_atom) or "")[:10]
-                    raw_summary = entry.findtext("a:summary", "", ns_atom) or ""
-                    img_m = re.search(r'<img[^>]+src="([^"]+)"', raw_summary)
-                    img_url = img_m.group(1) if img_m else ""
-                    summary = strip_tags(raw_summary)[:90]
+                shop_url = f"https://shop.hololivepro.com/collections/{t['shopSlug']}/products.json?limit=50"
+                shop_data = fetch_json(shop_url)
+                for p in shop_data.get("products", []):
+                    variants = p.get("variants", [])
+                    # 只保留至少有一個規格仍可購買 (available == True) 的商品，自動過濾已截止或售完品項
+                    if not any(v.get("available") for v in variants):
+                        continue
+                    title = (p.get("title") or "").strip()
+                    handle = (p.get("handle") or "").strip()
+                    if not title or not handle:
+                        continue
+                    url = f"https://shop.hololivepro.com/products/{handle}"
+                    pub = (p.get("published_at") or p.get("updated_at") or "")[:10]
+                    imgs = p.get("images") or []
+                    img_url = imgs[0].get("src", "") if imgs else ""
+                    summary = strip_tags(p.get("body_html") or "")[:90]
                     norm_t = normalize_title(title)
-                    if url and url not in seen_eg and norm_t not in seen_titles:
+                    if url not in seen_eg and norm_t not in seen_titles:
                         seen_eg.add(url)
                         seen_titles.add(norm_t)
                         events_goods.append({
                             "id": f"shop_{abs(hash(url)) % 10**8}",
                             "talentId": t["id"],
                             "type": "goods",
-                            "category": "🛍️ 官方商店新品",
-                            "date": f"{pub} 上架／更新",
+                            "category": "🛍️ 官方商店販售中",
+                            "date": f"{pub} 上架（販售中）",
                             "title": title,
-                            "desc": (summary + "...") if summary else "hololive 官方商店最新上架商品。",
-                            "goodsSummary": f"官方商店同步品項：{title}",
+                            "desc": (summary + "...") if summary else "hololive 官方商店目前仍可購買之商品。",
+                            "goodsSummary": f"官方商店現正販售中：{title}",
                             "image": img_url,
                             "url": url
                         })
+                ok_count += 1
             except Exception as e:
+                print(f"[WARN] Shop JSON failed for {t['id']}: {e}")
                 fail_count += 1
                 print(f"[WARN] Shop {t['shopSlug']} failed: {e}")
 
