@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30 17:45:16 (Holodex 雲端自動更新 HKT)",
+  "lastUpdated": "2026-12-30 17:50:25 (Holodex 雲端自動更新 HKT)",
   "syncStats": {
     "ok": 20,
     "fail": 0
@@ -78,6 +78,7 @@
       "status": "upcoming",
       "time": "2026-12-30 19:00",
       "duration": "已排定 (24H內)",
+      "topic": "3D_Stream",
       "url": "https://www.youtube.com/watch?v=AO642IAiDb4"
     },
     {
@@ -87,6 +88,7 @@
       "status": "upcoming",
       "time": "2026-12-30 20:00",
       "duration": "已排定 (24H內)",
+      "topic": "minecraft",
       "url": "https://www.youtube.com/watch?v=C7qj32DDHZ8"
     },
     {
@@ -96,6 +98,7 @@
       "status": "upcoming",
       "time": "2026-12-30 21:00",
       "duration": "已排定 (24H內)",
+      "topic": "talk",
       "url": "https://www.youtube.com/watch?v=da8UBvtyfsQ"
     },
     {
@@ -105,6 +108,7 @@
       "status": "upcoming",
       "time": "2026-12-31 16:45",
       "duration": "已排定 (24H內)",
+      "topic": "watchalong",
       "url": "https://www.youtube.com/watch?v=s9A381JC2Zw"
     },
     {
@@ -114,6 +118,7 @@
       "status": "archived",
       "time": "2026-12-29 11:00",
       "duration": "03:44:26",
+      "topic": "hololive_Dreams",
       "url": "https://www.youtube.com/watch?v=2GhBLC2qpBk"
     },
     {
@@ -123,6 +128,7 @@
       "status": "archived",
       "time": "2026-12-28 20:58",
       "duration": "01:16:00",
+      "topic": "Quiz",
       "url": "https://www.youtube.com/watch?v=7BnSaEafcDE"
     },
     {
@@ -132,6 +138,7 @@
       "status": "archived",
       "time": "2026-12-28 19:59",
       "duration": "01:50:12",
+      "topic": "",
       "url": "https://www.youtube.com/watch?v=Cw94Sr0El3M"
     },
     {
@@ -141,6 +148,7 @@
       "status": "archived",
       "time": "2026-12-28 14:06",
       "duration": "02:48:32",
+      "topic": "hololive_Dreams",
       "url": "https://www.youtube.com/watch?v=XQIBvvU5L6s"
     },
     {
@@ -150,6 +158,7 @@
       "status": "archived",
       "time": "2026-12-27 19:01",
       "duration": "03:55:00",
+      "topic": "Big_Walk",
       "url": "https://www.youtube.com/watch?v=3XoIGqQvtFo"
     },
     {
@@ -159,6 +168,7 @@
       "status": "archived",
       "time": "2026-12-27 12:03",
       "duration": "04:58:48",
+      "topic": "Dragon_Quest",
       "url": "https://www.youtube.com/watch?v=BHKN64ggr-k"
     },
     {
@@ -168,6 +178,7 @@
       "status": "archived",
       "time": "2026-12-26 18:01",
       "duration": "01:23:37",
+      "topic": "membersonly",
       "url": "https://www.youtube.com/watch?v=WH6UBObC3Rg"
     },
     {
@@ -177,6 +188,7 @@
       "status": "archived",
       "time": "2026-12-26 11:02",
       "duration": "03:03:13",
+      "topic": "Dragon_Quest",
       "url": "https://www.youtube.com/watch?v=GC0l3kEsQ-o"
     },
     {
@@ -186,6 +198,7 @@
       "status": "archived",
       "time": "2026-12-26 09:02",
       "duration": "01:24:47",
+      "topic": "morning",
       "url": "https://www.youtube.com/watch?v=h9MNORaXG4A"
     },
     {
@@ -195,6 +208,7 @@
       "status": "archived",
       "time": "2026-12-25 21:42",
       "duration": "00:38",
+      "topic": "membersonly",
       "url": "https://www.youtube.com/watch?v=p_LWrcZsEiM"
     },
     {
@@ -204,6 +218,7 @@
       "status": "archived",
       "time": "2026-12-25 21:04",
       "duration": "01:09:44",
+      "topic": "membersonly",
       "url": "https://www.youtube.com/watch?v=MnOvsbGa7wU"
     },
     {
@@ -213,6 +228,7 @@
       "status": "archived",
       "time": "2026-12-25 20:02",
       "duration": "01:13:41",
+      "topic": "Gathering",
       "url": "https://www.youtube.com/watch?v=lcLfZ5JaCK8"
     },
     {
@@ -222,6 +238,7 @@
       "status": "archived",
       "time": "2026-12-25 00:00",
       "duration": "20:34",
+      "topic": "singing",
       "url": "https://www.youtube.com/watch?v=M2aw-gbleBY"
     },
     {
@@ -231,6 +248,7 @@
       "status": "archived",
       "time": "2026-12-24 22:01",
       "duration": "02:52:23",
+      "topic": "membersonly",
       "url": "https://www.youtube.com/watch?v=57n--IRUVEg"
     },
     {
@@ -240,6 +258,7 @@
       "status": "archived",
       "time": "2026-12-24 15:59",
       "duration": "20:08",
+      "topic": "singing",
       "url": "https://www.youtube.com/watch?v=uvDbq6opDdA"
     },
     {
@@ -249,6 +268,7 @@
       "status": "archived",
       "time": "2026-12-23 21:01",
       "duration": "01:55:58",
+      "topic": "membersonly",
       "url": "https://www.youtube.com/watch?v=ZBt_yFW1exY"
     },
     {
@@ -258,6 +278,7 @@
       "status": "archived",
       "time": "2026-12-23 19:02",
       "duration": "01:32:05",
+      "topic": "Juufuutei_Raden's_Guide_for_Pixel_Museum",
       "url": "https://www.youtube.com/watch?v=rfrwYabF6_w"
     },
     {
@@ -267,6 +288,7 @@
       "status": "archived",
       "time": "2026-12-21 20:03",
       "duration": "04:19:53",
+      "topic": "minecraft",
       "url": "https://www.youtube.com/watch?v=xA6_jaRvMEU"
     },
     {
@@ -276,6 +298,7 @@
       "status": "archived",
       "time": "2026-12-20 21:00",
       "duration": "01:04:41",
+      "topic": "MECCHA_CHAMELEON",
       "url": "https://www.youtube.com/watch?v=v6qFO6xW9ro"
     },
     {
@@ -285,6 +308,7 @@
       "status": "archived",
       "time": "2026-12-19 19:01",
       "duration": "02:35:05",
+      "topic": "minecraft",
       "url": "https://www.youtube.com/watch?v=Y68SoknZFv4"
     },
     {
@@ -294,6 +318,7 @@
       "status": "archived",
       "time": "2026-12-18 18:49",
       "duration": "02:01:06",
+      "topic": "Mario_Kart",
       "url": "https://www.youtube.com/watch?v=FpwSlMkxNqc"
     },
     {
@@ -303,6 +328,7 @@
       "status": "archived",
       "time": "2026-12-17 19:00",
       "duration": "01:17:30",
+      "topic": "",
       "url": "https://www.youtube.com/watch?v=sd6Uz2-2EMU"
     },
     {
@@ -312,6 +338,7 @@
       "status": "archived",
       "time": "2026-12-13 21:00",
       "duration": "01:37:40",
+      "topic": "MIMESIS",
       "url": "https://www.youtube.com/watch?v=7k8YIhb-34s"
     }
   ],
@@ -2105,10 +2132,541 @@
       "url": "https://www.youtube.com/watch?v=JtCSqiBzqWI"
     }
   ],
-  "music": [],
+  "music": [
+    {
+      "id": "m_M2aw-gbleBY",
+      "talentId": "raden",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【#ホロクリスマス歌枠リレー】ゴールまで駆け抜ける!【儒烏風亭らでん #ReGLOSS 】",
+      "time": "2026-12-25 00:23",
+      "duration": "20:34",
+      "url": "https://www.youtube.com/watch?v=M2aw-gbleBY"
+    },
+    {
+      "id": "m_uvDbq6opDdA",
+      "talentId": "sopia",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【#ホロクリスマス歌枠リレー】そぴらぶっ!〜天才宇宙飛行士と恋しませんか?〜【宙科そぴあ/ホロライブ/アソビ★まわり隊!】",
+      "time": "2026-12-24 16:23",
+      "duration": "20:08",
+      "url": "https://www.youtube.com/watch?v=uvDbq6opDdA"
+    },
+    {
+      "id": "m_ZPknHAsm0js",
+      "talentId": "sopia",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "深夜のチル歌枠【宙科そぴあ/ホロライブ/アソビ★まわり隊!】",
+      "time": "2026-12-08 23:18",
+      "duration": "01:12:06",
+      "url": "https://www.youtube.com/watch?v=ZPknHAsm0js"
+    },
+    {
+      "id": "m_78wnR8uh5Ts",
+      "talentId": "subaru",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【#生スバル】歌枠やるしゅばあああああああああああああああああああああああああああああああああああ【ホロライブ/大空スバル】",
+      "time": "2026-12-03 22:46",
+      "duration": "01:33:50",
+      "url": "https://www.youtube.com/watch?v=78wnR8uh5Ts"
+    },
+    {
+      "id": "m_AFBJLmEjrQ0",
+      "talentId": "sopia",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "趣味全開カラオケ歌枠 邦ロック編【宙科そぴあ/ホロライブ/アソビ★まわり隊!】",
+      "time": "2026-11-05 20:49",
+      "duration": "01:43:02",
+      "url": "https://www.youtube.com/watch?v=AFBJLmEjrQ0"
+    },
+    {
+      "id": "m_etHdRM82XOE",
+      "talentId": "subaru",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【#生スバル】まだ、ギリ夏――――――【ホロライブ/大空スバル】",
+      "time": "2026-11-01 19:11",
+      "duration": "01:01:25",
+      "url": "https://www.youtube.com/watch?v=etHdRM82XOE"
+    },
+    {
+      "id": "m_-2PukiIw3qg",
+      "talentId": "sopia",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【#アソビまわり隊歌枠リレー】色んな一面、見せちゃうぞっ!【宙科そぴあ/ホロライブ/アソビ★まわり隊!】",
+      "time": "2026-10-04 19:44",
+      "duration": "20:30",
+      "url": "https://www.youtube.com/watch?v=-2PukiIw3qg"
+    },
+    {
+      "id": "m_hZHAzSPjXpE",
+      "talentId": "sopia",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【初歌枠】十八番ソングを歌います♪【宙科そぴあ/ホロライブ/アソビ★まわり隊!】",
+      "time": "2026-09-28 20:52",
+      "duration": "01:10:43",
+      "url": "https://www.youtube.com/watch?v=hZHAzSPjXpE"
+    },
+    {
+      "id": "m_yP8OIadPmQc",
+      "talentId": "sopia",
+      "category": "翻唱 Cover",
+      "topic": "Music_Cover",
+      "title": "惑星ループ covered by 宙科そぴあ",
+      "time": "2026-09-26 22:15",
+      "duration": "03:27",
+      "url": "https://www.youtube.com/watch?v=yP8OIadPmQc"
+    },
+    {
+      "id": "m_JyP1hD-IzZg",
+      "talentId": "subaru",
+      "category": "原創曲 MV",
+      "topic": "Original_Song",
+      "title": "【MV】Okie Dokie Dance  / 大空スバル【ホロライブ/大空スバル】",
+      "time": "2026-09-16 21:40",
+      "duration": "03:18",
+      "url": "https://www.youtube.com/watch?v=JyP1hD-IzZg"
+    },
+    {
+      "id": "m_GPfgTo9HwDM",
+      "talentId": "raden",
+      "category": "原創曲 MV",
+      "topic": "Original_Song",
+      "title": "らでんの旅ぷらん (Instrumental)",
+      "time": "2026-09-10 23:00",
+      "duration": "03:02",
+      "url": "https://www.youtube.com/watch?v=GPfgTo9HwDM"
+    },
+    {
+      "id": "m_TVU-0uDK4ys",
+      "talentId": "raden",
+      "category": "原創曲 MV",
+      "topic": "Original_Song",
+      "title": "らでんの旅ぷらん",
+      "time": "2026-09-10 23:00",
+      "duration": "03:02",
+      "url": "https://www.youtube.com/watch?v=TVU-0uDK4ys"
+    },
+    {
+      "id": "m_B6rNHlzGyKw",
+      "talentId": "subaru",
+      "category": "原創曲 MV",
+      "topic": "Original_Song",
+      "title": "Okie Dokie Dance (Instrumental)",
+      "time": "2026-07-02 23:00",
+      "duration": "02:18",
+      "url": "https://www.youtube.com/watch?v=B6rNHlzGyKw"
+    },
+    {
+      "id": "m_vNx_vZTaY20",
+      "talentId": "subaru",
+      "category": "原創曲 MV",
+      "topic": "Original_Song",
+      "title": "Okie Dokie Dance",
+      "time": "2026-07-02 23:00",
+      "duration": "02:18",
+      "url": "https://www.youtube.com/watch?v=vNx_vZTaY20"
+    },
+    {
+      "id": "m_Ywgr33dovHI",
+      "talentId": "raden",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【歌枠】かかぽと最後のコラボ!一緒にカラオケするぞー!!【儒烏風亭らでん #ReGLOSS 】",
+      "time": "2026-06-06 20:34",
+      "duration": "01:28:34",
+      "url": "https://www.youtube.com/watch?v=Ywgr33dovHI"
+    },
+    {
+      "id": "m_o5seggyi0lc",
+      "talentId": "raden",
+      "category": "翻唱 Cover",
+      "topic": "Music_Cover",
+      "title": "【cover】光のすみか/安田レイ【儒烏風亭らでん/鷹嶺ルイ/虎金妃笑虎】",
+      "time": "2026-05-31 22:00",
+      "duration": "03:23",
+      "url": "https://www.youtube.com/watch?v=o5seggyi0lc"
+    },
+    {
+      "id": "m_df2yMS7uZCw",
+      "talentId": "raden",
+      "category": "原創曲 MV",
+      "topic": "Original_Song",
+      "title": "Miracle Palette (Instrumental)",
+      "time": "2026-05-17 23:00",
+      "duration": "03:37",
+      "url": "https://www.youtube.com/watch?v=df2yMS7uZCw"
+    },
+    {
+      "id": "m_STg1B8CXzk4",
+      "talentId": "raden",
+      "category": "原創曲 MV",
+      "topic": "Original_Song",
+      "title": "Miracle Palette",
+      "time": "2026-05-17 23:00",
+      "duration": "03:37",
+      "url": "https://www.youtube.com/watch?v=STg1B8CXzk4"
+    },
+    {
+      "id": "m_gmbXUFiiKYU",
+      "talentId": "raden",
+      "category": "原創曲 MV",
+      "topic": "Original_Song",
+      "title": "【original】 Miracle Palette 【儒烏風亭らでん】",
+      "time": "2026-05-17 20:10",
+      "duration": "03:37",
+      "url": "https://www.youtube.com/watch?v=gmbXUFiiKYU"
+    },
+    {
+      "id": "m_SRSm0_gjjrI",
+      "talentId": "raden",
+      "category": "原創曲 MV",
+      "topic": "Original_Song",
+      "title": "【original】「出囃子ジャポニズム」静岡県立美術館ver【儒烏風亭らでん】",
+      "time": "2026-05-03 22:23",
+      "duration": "03:42",
+      "url": "https://www.youtube.com/watch?v=SRSm0_gjjrI"
+    },
+    {
+      "id": "m_9ZqmQPIlLEc",
+      "talentId": "raden",
+      "category": "翻唱 Cover",
+      "topic": "Music_Cover",
+      "title": "【cover】「エンバーミング」in静岡県立美術館ロダン館【儒烏風亭らでん】",
+      "time": "2026-03-28 18:32",
+      "duration": "04:30",
+      "url": "https://www.youtube.com/watch?v=9ZqmQPIlLEc"
+    },
+    {
+      "id": "m_zGxgs3Nw5EY",
+      "talentId": "raden",
+      "category": "原創曲 MV",
+      "topic": "Original_Song",
+      "title": "出囃子ジャポニズム (Instrumental)",
+      "time": "2026-02-04 23:00",
+      "duration": "03:38",
+      "url": "https://www.youtube.com/watch?v=zGxgs3Nw5EY"
+    },
+    {
+      "id": "m_aSmPF7QwVUI",
+      "talentId": "raden",
+      "category": "原創曲 MV",
+      "topic": "Original_Song",
+      "title": "出囃子ジャポニズム",
+      "time": "2026-02-04 23:00",
+      "duration": "03:38",
+      "url": "https://www.youtube.com/watch?v=aSmPF7QwVUI"
+    },
+    {
+      "id": "m_KI42-csKR20",
+      "talentId": "raden",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【歌枠】平沢進縛り歌枠【儒烏風亭らでん #ReGLOSS 】",
+      "time": "2026-01-06 00:45",
+      "duration": "01:41:07",
+      "url": "https://www.youtube.com/watch?v=KI42-csKR20"
+    },
+    {
+      "id": "m_KIkV6EY6HNo",
+      "talentId": "raden",
+      "category": "翻唱 Cover",
+      "topic": "Music_Cover",
+      "title": "【歌ってみた】ココロパズルリズム【儒烏風亭らでん】",
+      "time": "2025-12-23 22:00",
+      "duration": "05:04",
+      "url": "https://www.youtube.com/watch?v=KIkV6EY6HNo"
+    },
+    {
+      "id": "m_2J3lEm2TJWA",
+      "talentId": "raden",
+      "category": "翻唱 Cover",
+      "topic": "Music_Cover",
+      "title": "【歌ってみた】ピ ピカソ/モダンチョキチョキズ【儒烏風亭らでん】",
+      "time": "2025-12-20 22:00",
+      "duration": "04:36",
+      "url": "https://www.youtube.com/watch?v=2J3lEm2TJWA"
+    },
+    {
+      "id": "m_2uaoZXXC6jY",
+      "talentId": "raden",
+      "category": "翻唱 Cover",
+      "topic": "Music_Cover",
+      "title": "【歌ってみた】1/6の夢旅人2002/樋口了一【儒烏風亭らでん/白銀ノエル/尾丸ポルカ/輪堂千速/虎金妃笑虎/響咲リオナ】",
+      "time": "2025-12-10 19:00",
+      "duration": "03:59",
+      "url": "https://www.youtube.com/watch?v=2uaoZXXC6jY"
+    },
+    {
+      "id": "m_GQ5toNItpRY",
+      "talentId": "raden",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【耐久歌枠】チャンネル登録者120万人耐久!達成したら嬉しいお知らせ!!【儒烏風亭らでん #ReGLOSS 】",
+      "time": "2025-11-30 19:10",
+      "duration": "01:58:03",
+      "url": "https://www.youtube.com/watch?v=GQ5toNItpRY"
+    },
+    {
+      "id": "m_qncyu_JxpiU",
+      "talentId": "raden",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【歌枠】前半全体公開!後半メン限!アルバムリリースありがとう抜歯怖かった歌枠【儒烏風亭らでん #ReGLOSS 】",
+      "time": "2025-11-14 20:02",
+      "duration": "39:16",
+      "url": "https://www.youtube.com/watch?v=qncyu_JxpiU"
+    },
+    {
+      "id": "m_Eia9toluYII",
+      "talentId": "raden",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【歌枠】前半全体公開!後半メン限!!【儒烏風亭らでん #ReGLOSS 】",
+      "time": "2025-10-06 18:00",
+      "duration": "50:58",
+      "url": "https://www.youtube.com/watch?v=Eia9toluYII"
+    },
+    {
+      "id": "m_ObL6ydDCdCE",
+      "talentId": "raden",
+      "category": "翻唱 Cover",
+      "topic": "Music_Cover",
+      "title": "【cover】さよーならまたいつか!【ReGLOSSより】",
+      "time": "2025-10-03 16:00",
+      "duration": "03:26",
+      "url": "https://www.youtube.com/watch?v=ObL6ydDCdCE"
+    },
+    {
+      "id": "m_NUg9S85L5ZQ",
+      "talentId": "subaru",
+      "category": "原創曲 MV",
+      "topic": "Original_Song",
+      "title": "ラブミ!",
+      "time": "2025-09-16 23:00",
+      "duration": "03:11",
+      "url": "https://www.youtube.com/watch?v=NUg9S85L5ZQ"
+    },
+    {
+      "id": "m_9yNCCqEILGE",
+      "talentId": "subaru",
+      "category": "原創曲 MV",
+      "topic": "Original_Song",
+      "title": "ラブミ! (Instrumental)",
+      "time": "2025-09-16 23:00",
+      "duration": "03:11",
+      "url": "https://www.youtube.com/watch?v=9yNCCqEILGE"
+    },
+    {
+      "id": "m_-a9hq46v0Tk",
+      "talentId": "subaru",
+      "category": "原創曲 MV",
+      "topic": "Original_Song",
+      "title": "【オリジナル曲】ラブミ!【ホロライブ/大空スバル】",
+      "time": "2025-09-16 21:00",
+      "duration": "03:13",
+      "url": "https://www.youtube.com/watch?v=-a9hq46v0Tk"
+    },
+    {
+      "id": "m_cLZXcIV9PdI",
+      "talentId": "raden",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【 #ホロナツ歌枠リレー 】ぎょえええええええ【儒烏風亭らでん #ReGLOSS 】",
+      "time": "2025-07-25 23:41",
+      "duration": "18:52",
+      "url": "https://www.youtube.com/watch?v=cLZXcIV9PdI"
+    },
+    {
+      "id": "m_q-XJNHpAVbs",
+      "talentId": "raden",
+      "category": "翻唱 Cover",
+      "topic": "Music_Cover",
+      "title": "【歌ってみた】FG ROADSTER/FLOW GLOW【儒烏風亭らでん #ReGLOSS 】",
+      "time": "2025-05-09 17:00",
+      "duration": "03:03",
+      "url": "https://www.youtube.com/watch?v=q-XJNHpAVbs"
+    },
+    {
+      "id": "m_v-2eM7LoNq8",
+      "talentId": "subaru",
+      "category": "原創曲 MV",
+      "topic": "Original_Song",
+      "title": "【MV】スターライト【ホロライブ/大空スバル】",
+      "time": "2025-04-26 21:50",
+      "duration": "04:07",
+      "url": "https://www.youtube.com/watch?v=v-2eM7LoNq8"
+    },
+    {
+      "id": "m_RnV6r9QiFu4",
+      "talentId": "raden",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【歌枠】3Dミニライブ前日!メン限お試し版ちょっとだけ全体公開するよスペシャル【儒烏風亭らでん #ReGLOSS 】",
+      "time": "2025-03-29 21:35",
+      "duration": "30:49",
+      "url": "https://www.youtube.com/watch?v=RnV6r9QiFu4"
+    },
+    {
+      "id": "m_2tKdw6G_EDs",
+      "talentId": "subaru",
+      "category": "原創曲 MV",
+      "topic": "Original_Song",
+      "title": "サマーハイヒール",
+      "time": "2025-03-02 23:04",
+      "duration": "03:33",
+      "url": "https://www.youtube.com/watch?v=2tKdw6G_EDs"
+    },
+    {
+      "id": "m_ed-0AKPWaf8",
+      "talentId": "raden",
+      "category": "翻唱 Cover",
+      "topic": "Music_Cover",
+      "title": "【歌ってみた】STAR TRAIN/Perfume【ReGLOSS】",
+      "time": "2025-02-05 22:30",
+      "duration": "04:37",
+      "url": "https://www.youtube.com/watch?v=ed-0AKPWaf8"
+    },
+    {
+      "id": "m_1UvQLzbKYxw",
+      "talentId": "subaru",
+      "category": "翻唱 Cover",
+      "topic": "Music_Cover",
+      "title": "【歌ってみた】忘れてやらない【ホロライブ/大空スバル】",
+      "time": "2024-09-06 19:00",
+      "duration": "03:44",
+      "url": "https://www.youtube.com/watch?v=1UvQLzbKYxw"
+    },
+    {
+      "id": "m_9rp3TO4iu7Y",
+      "talentId": "subaru",
+      "category": "翻唱 Cover",
+      "topic": "Music_Cover",
+      "title": "【歌ってみた】君が飛び降りるのならば!【ホロライブ/大空スバル】",
+      "time": "2024-07-02 20:00",
+      "duration": "02:55",
+      "url": "https://www.youtube.com/watch?v=9rp3TO4iu7Y"
+    },
+    {
+      "id": "m_4UqntMq_kNE",
+      "talentId": "subaru",
+      "category": "翻唱 Cover",
+      "topic": "Music_Cover",
+      "title": "東京サマーセッション",
+      "time": "2024-02-26 23:01",
+      "duration": "03:49",
+      "url": "https://www.youtube.com/watch?v=4UqntMq_kNE"
+    },
+    {
+      "id": "m_vAvYZZYJ9D0",
+      "talentId": "subaru",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【#ホロクリスマス歌枠リレー 】メリークリスマスしゅばあああああああああああああああああああああああ!!!!!!【ホロライブ/大空スバル】",
+      "time": "2023-12-25 18:02",
+      "duration": "19:25",
+      "url": "https://www.youtube.com/watch?v=vAvYZZYJ9D0"
+    },
+    {
+      "id": "m_r-pqYefnc68",
+      "talentId": "subaru",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【#生スバル】utawaku!!!!!!!!【ホロライブ/大空スバル】",
+      "time": "2023-10-25 20:46",
+      "duration": "01:36:16",
+      "url": "https://www.youtube.com/watch?v=r-pqYefnc68"
+    },
+    {
+      "id": "m_0ZSnVjrZA_Q",
+      "talentId": "subaru",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【 #ホロサマ歌枠リレー 】夏だ~~~~!!!水着歌枠しゅばああああああああああああああああああ!!!!!!：sing song【ホロライブ/大空スバル】",
+      "time": "2023-07-30 17:41",
+      "duration": "18:46",
+      "url": "https://www.youtube.com/watch?v=0ZSnVjrZA_Q"
+    },
+    {
+      "id": "m_KH33LaO1mNM",
+      "talentId": "subaru",
+      "category": "翻唱 Cover",
+      "topic": "Music_Cover",
+      "title": "【歌ってみた】愛言葉Ⅳ【ホロライブ/大空スバル】",
+      "time": "2023-07-02 20:30",
+      "duration": "03:42",
+      "url": "https://www.youtube.com/watch?v=KH33LaO1mNM"
+    },
+    {
+      "id": "m_vtIvn4A6vm0",
+      "talentId": "subaru",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【#生スバル】歌わくしゅばああああああああああああああああああああああああああああああああああああああああああああああああ【ホロライブ/大空スバル】",
+      "time": "2023-06-14 22:26",
+      "duration": "03:14:39",
+      "url": "https://www.youtube.com/watch?v=vtIvn4A6vm0"
+    },
+    {
+      "id": "m_tMnDul9mnsw",
+      "talentId": "subaru",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【#生スバル】#歌枠から逃げるな! ：sing song【ホロライブ/大空スバル】",
+      "time": "2023-03-08 20:10",
+      "duration": "01:02:11",
+      "url": "https://www.youtube.com/watch?v=tMnDul9mnsw"
+    },
+    {
+      "id": "m_9KvAxqwO524",
+      "talentId": "subaru",
+      "category": "歌回存檔",
+      "topic": "singing",
+      "title": "【】 Song☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻☻sing【】",
+      "time": "2022-09-21 20:17",
+      "duration": "01:08:43",
+      "url": "https://www.youtube.com/watch?v=9KvAxqwO524"
+    },
+    {
+      "id": "m_b5djTDjlTNM",
+      "talentId": "subaru",
+      "category": "翻唱 Cover",
+      "topic": "Music_Cover",
+      "title": "Fantastic future/大空スバル(cover) -VARK LIVE version",
+      "time": "2022-02-21 20:30",
+      "duration": "04:18",
+      "url": "https://www.youtube.com/watch?v=b5djTDjlTNM"
+    },
+    {
+      "id": "m_t-Y-UnC2HQo",
+      "talentId": "subaru",
+      "category": "翻唱 Cover",
+      "topic": "Music_Cover",
+      "title": "【うたみた】恋の魔法【ホロライブ/大空スバル】",
+      "time": "2020-06-26 21:30",
+      "duration": "03:19",
+      "url": "https://www.youtube.com/watch?v=t-Y-UnC2HQo"
+    },
+    {
+      "id": "m_qrZtEACCwIU",
+      "talentId": "subaru",
+      "category": "翻唱 Cover",
+      "topic": "Music_Cover",
+      "title": "【ガチ恋】どぅーまいべすと!歌ってみた!【ぢろ】",
+      "time": "2020-01-18 21:00",
+      "duration": "01:43",
+      "url": "https://www.youtube.com/watch?v=qrZtEACCwIU"
+    }
+  ],
   "eventsAndGoods": [
     {
-      "id": "shop_37206473",
+      "id": "shop_17884047",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2121,7 +2679,7 @@
       "url": "https://shop.hololivepro.com/products/talentlogo_acryliccharm"
     },
     {
-      "id": "shop_43751779",
+      "id": "shop_36895165",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2134,7 +2692,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_randomfoilstampedbuttonbadge_newyearoutfitver"
     },
     {
-      "id": "shop_93525187",
+      "id": "shop_32994303",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2147,7 +2705,7 @@
       "url": "https://shop.hololivepro.com/products/hololiveseasonaldays_autumnstreet"
     },
     {
-      "id": "shop_4515368",
+      "id": "shop_41688926",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2160,7 +2718,7 @@
       "url": "https://shop.hololivepro.com/products/oozorasubaru_hololivefriendspoutique_funhat"
     },
     {
-      "id": "shop_21293753",
+      "id": "shop_48757556",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2173,7 +2731,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_regularoutfit_acrylicstand"
     },
     {
-      "id": "shop_15840208",
+      "id": "shop_1380044",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2186,7 +2744,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_regularoutfit_buttonbadge"
     },
     {
-      "id": "shop_52834000",
+      "id": "shop_70310946",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2199,7 +2757,7 @@
       "url": "https://shop.hololivepro.com/products/hoshimaticproject_2026"
     },
     {
-      "id": "shop_77708925",
+      "id": "shop_50178434",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2212,7 +2770,7 @@
       "url": "https://shop.hololivepro.com/products/hoshimaticproject_beepbeep"
     },
     {
-      "id": "shop_56411018",
+      "id": "shop_56065913",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2225,7 +2783,7 @@
       "url": "https://shop.hololivepro.com/products/oozorasubaru_voicearchive"
     },
     {
-      "id": "shop_67032932",
+      "id": "shop_8085332",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2238,7 +2796,7 @@
       "url": "https://shop.hololivepro.com/products/hololiveproduction_fannamecharm"
     },
     {
-      "id": "shop_15366652",
+      "id": "shop_47744135",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2251,7 +2809,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_standard2dvisualseries"
     },
     {
-      "id": "shop_1936425",
+      "id": "shop_75552977",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2264,7 +2822,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_holonatsuparadisemerch_vol2_acrylicstand"
     },
     {
-      "id": "shop_15715879",
+      "id": "shop_5611565",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2277,7 +2835,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_holonatsuparadisemerch_vol2_buttonbadgeandchekistylecardset"
     },
     {
-      "id": "shop_49423364",
+      "id": "shop_6847048",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2290,7 +2848,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_holonatsuparadisemerch_vol2"
     },
     {
-      "id": "shop_85331813",
+      "id": "shop_51493173",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2303,7 +2861,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_holonatsuparadisemerch_vol1"
     },
     {
-      "id": "shop_56311713",
+      "id": "shop_56637456",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2316,7 +2874,7 @@
       "url": "https://shop.hololivepro.com/products/holokatsu_flauntyouroshibusinesscard"
     },
     {
-      "id": "news_75778037",
+      "id": "news_86053907",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2327,7 +2885,7 @@
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wOGk4WTNGbU0zM3ZHVnVKRmt3aFNHQ1pvbzh4aXo0Wm95MkNoa0o5QTJsSHJoMC13U0ZvcElwcG91X3JKLTlCM0tFZ0hRWXExZVFncVlaaTI?oc=5"
     },
     {
-      "id": "news_93873722",
+      "id": "news_47844448",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2338,7 +2896,7 @@
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5SLTVtUTR2WGVEZ0JnaXppMGVFZV9lZ0gtSXlNdFpTcmZrRzFlUzZ1a01QaUc4elBtcTNCS2ttdWFkNGVVTmFvSDg0MU1BbTE5dndxRHBsVEgwX3RSQjZyQmhJbzdvdTZJcC1NeDJ6SUxla0ZGdW5rMQ?oc=5"
     },
     {
-      "id": "news_44397465",
+      "id": "news_84268446",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2349,7 +2907,7 @@
       "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9YdUJaN0s4TlZ3RnhOWjNoUWJNSjl2WjRQWjFtbldtQ1hqX3VlZG5hZXljUWJhOFNQeEpqSVZXc0FCcXN6dkNxMHNFYl8?oc=5"
     },
     {
-      "id": "news_53674534",
+      "id": "news_22203742",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2360,7 +2918,7 @@
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbW5aS2d4WkR0cllRR0VPWDBRSy1CUzVtbVdEMGk1cXBabUZvaVU4aWloVk5vaFh3cUo1ZUx0SFVOaklHaE5OZU85eFlqTUFQYjUwTUNabzJWYk1kMDd3SFBqVTZScWRjR3dOMlBjbzUtWGt1akJQYjdXcld2dmphSXN2NHdqanIwdkRkS1J3WXBZajJMd3VESnJhOA?oc=5"
     },
     {
-      "id": "news_50219650",
+      "id": "news_46646792",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2371,7 +2929,7 @@
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOenRxN2ItN1g0UjltV0M5QjA1QlFuMjdscEIxMS16OENIQUVjQzhmRExlX2tVQUZsZWRoRWlBZGhWMlY3eEJpaWhXZzRqeXM1UllwdG9EcFpKWThJZElwcUZNcm5vQThnN0l3blo1UWFZRkl1VXVHT01lZEVNSDhxeGptR3NmS3IzT081Sk90OWRlaFZnWDVWNjFXSkhHMTM0NFZOUE9EclpUQWFZUlRzSm9Nb1lFSm5EOXdTRVhCdk1fQQ?oc=5"
     },
     {
-      "id": "shop_3822725",
+      "id": "shop_8923529",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2384,7 +2942,7 @@
       "url": "https://shop.hololivepro.com/products/reglossflowglow_randomfoilstampedbuttonbadge_newyearoutfit"
     },
     {
-      "id": "shop_94845430",
+      "id": "shop_92785909",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2397,7 +2955,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_manzaivoicecollection_2026"
     },
     {
-      "id": "shop_1816034",
+      "id": "shop_95831422",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2410,7 +2968,7 @@
       "url": "https://shop.hololivepro.com/products/situationhololive_yourbirthday"
     },
     {
-      "id": "shop_24176478",
+      "id": "shop_8940636",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2423,7 +2981,7 @@
       "url": "https://shop.hololivepro.com/products/ririkaraden_anniversary_3rd"
     },
     {
-      "id": "shop_22674970",
+      "id": "shop_1314164",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2436,7 +2994,7 @@
       "url": "https://shop.hololivepro.com/products/juufuuteiraden_okayamacastle_collabmerch"
     },
     {
-      "id": "shop_77065461",
+      "id": "shop_90326263",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2449,7 +3007,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_asmr_myfeelingsinkedonpaper"
     },
     {
-      "id": "shop_84900707",
+      "id": "shop_58946673",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2462,7 +3020,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_myfeelingsinkedonpaper_decembercalendar"
     },
     {
-      "id": "shop_74908731",
+      "id": "shop_22574322",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2475,7 +3033,7 @@
       "url": "https://shop.hololivepro.com/products/regloss_arlive_xrechord"
     },
     {
-      "id": "shop_91180451",
+      "id": "shop_27374680",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2488,7 +3046,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_halloween2026_sevensweetsins"
     },
     {
-      "id": "shop_23874366",
+      "id": "shop_59268212",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2501,7 +3059,7 @@
       "url": "https://shop.hololivepro.com/products/holoplus_umeda_digitalphotoframe"
     },
     {
-      "id": "shop_10065669",
+      "id": "shop_23536530",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2514,7 +3072,7 @@
       "url": "https://shop.hololivepro.com/products/regloss_anniversary_3rd"
     },
     {
-      "id": "shop_38960644",
+      "id": "shop_9481517",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2527,7 +3085,7 @@
       "url": "https://shop.hololivepro.com/products/regloss_anniversary_3rd_voicepack"
     },
     {
-      "id": "shop_64610213",
+      "id": "shop_61239953",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2540,7 +3098,7 @@
       "url": "https://shop.hololivepro.com/products/hololiveregloss_1stlive_flashpoint_resale"
     },
     {
-      "id": "shop_44666235",
+      "id": "shop_96752805",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2553,7 +3111,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_makingyourheartracevoice"
     },
     {
-      "id": "shop_20140238",
+      "id": "shop_2245799",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2566,7 +3124,7 @@
       "url": "https://shop.hololivepro.com/products/hololivedevis_regularoutfit_acrylicstand"
     },
     {
-      "id": "shop_77343527",
+      "id": "shop_64619133",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2579,7 +3137,7 @@
       "url": "https://shop.hololivepro.com/products/regloss_vacationmerch"
     },
     {
-      "id": "shop_56960681",
+      "id": "shop_86677059",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2592,7 +3150,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_simmeringsummersentiments"
     },
     {
-      "id": "shop_47863827",
+      "id": "shop_38885204",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2605,7 +3163,7 @@
       "url": "https://shop.hololivepro.com/products/hololivefriendswithu_juufuuteiraden"
     },
     {
-      "id": "shop_1401349",
+      "id": "shop_88472590",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2618,7 +3176,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_asecretrainyday"
     },
     {
-      "id": "news_53425814",
+      "id": "news_3172556",
       "talentId": "raden",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2629,7 +3187,7 @@
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVjVGVG1EVVRERkNzYkdteGl0SEJFWkZSY0htSUh0U2NFVzJRQkF5dDhGQk95UzNHV181aGQ2dVp1eGxVRzlwenV4bjNoY0VHRGpKT0tkTWZxUTZvR3NWLWxQYlNqNVRhUkJmOVJpOWhDaXRKZDEyZmFwODFZV1RlZUtTV0RxSWVCYno1eW9tbV9wa1ROdm9jOEp4WmNlOWVHdzgyRXdrOG5hYlFtZzNF?oc=5"
     },
     {
-      "id": "news_50660938",
+      "id": "news_77235969",
       "talentId": "raden",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2640,7 +3198,7 @@
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBWTTVZNk9TQ3p0NVdlZ3NVblUzVm5HMXEycmRTMUhrbjBHQW9LUUVyb2x3eFJ4QUpoNG9NS2x5b05ETHBfQVJhUmNEU28xbWJEdGlzdUN5RXFXS0dvZDFtTnFqVFJNLVUwSXc?oc=5"
     },
     {
-      "id": "news_68670235",
+      "id": "news_16327623",
       "talentId": "raden",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2651,7 +3209,7 @@
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNT1J0QXVuYV9YTEdhV0VuSHVjejRFenRFak9xUEJrTkQ3amYtZ3h5RGJXSkczanNZSTJzRVEzWUctM2pYSEZZY3BMdmZmem9WREdXSnBOUDdib01taVRhWnRkM2lfUDVOXy03bnhYOWVUMmNoZ2ZURlA4WjRNTFNxbVN4bjNhNmt4UzVJNW00dkpNMk5oTUxKMW5iRzRFc21wVTRkc1FCWmZMaVVwQ0ZBcjZfbzFGdHgwdzIzbmJYUmY5Q1U?oc=5"
     },
     {
-      "id": "shop_85926915",
+      "id": "shop_3221817",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2664,7 +3222,7 @@
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_gurugroove_03"
     },
     {
-      "id": "shop_51036017",
+      "id": "shop_12575420",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2677,7 +3235,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_christmasaudiostory_2026"
     },
     {
-      "id": "shop_27753836",
+      "id": "shop_83150623",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2690,7 +3248,7 @@
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_gurugroove_02"
     },
     {
-      "id": "shop_31494432",
+      "id": "shop_54893433",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2703,7 +3261,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_audiostory_whenwefirstmet"
     },
     {
-      "id": "shop_13534062",
+      "id": "shop_51077068",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2716,7 +3274,7 @@
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_gurugroove_01"
     },
     {
-      "id": "shop_53834630",
+      "id": "shop_81156553",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2729,7 +3287,7 @@
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_debut"
     },
     {
-      "id": "shop_67319221",
+      "id": "shop_57774019",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2742,7 +3300,7 @@
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_regularoutfit"
     },
     {
-      "id": "shop_24961137",
+      "id": "shop_82525721",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2755,7 +3313,7 @@
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_pclivewallpaper"
     },
     {
-      "id": "shop_94325276",
+      "id": "shop_24681154",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2768,7 +3326,7 @@
       "url": "https://shop.hololivepro.com/products/startingvoice_sorashinasopia"
     },
     {
-      "id": "news_78107495",
+      "id": "news_73406959",
       "talentId": "sopia",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2779,7 +3337,7 @@
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA0ZEZWYWZpclc1dDlDd19Gb0FpOVBKZzltWFJkYnZROWpyNDhpZ2NYczl3QUVFajQ1Q1VGWG5yem5LQ0NodkZ6NWNCcHpuZGNPV2NkbElDb09iZ9IBX0FVX3lxTE81UFRFTWFHeGRiOXF4NC05dUlqak9mTDZNa192UnViVG9TOTZHX19abDQ2TkU4TjJQOTd2eVBXUVdkMk82M0JNb1BDdzhIcTRWa1IwUllBSWVQRjRpTUtr?oc=5"
     },
     {
-      "id": "jpnews_90757623",
+      "id": "jpnews_62493459",
       "talentId": "raden",
       "type": "news",
       "category": "🇯🇵 日文媒體快訊",
@@ -2790,7 +3348,7 @@
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5TWjRNd1BhNXVIbVZfTk4xX0swZTY3SWhZbkI4eDhybDl5TW9LTkItUVFZc2J0cmF5Y04wckExZjJRRzRkcWZwLWxOMUc3cVlnNkl3aVd5ZVNIaUgzVnU3cXlPS0c?oc=5"
     },
     {
-      "id": "jpnews_18225977",
+      "id": "jpnews_39473754",
       "talentId": "raden",
       "type": "news",
       "category": "🇯🇵 日文媒體快訊",
@@ -2801,7 +3359,7 @@
       "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFAwd0czUXdmSS1hdHc0N0NpZExSWC1pVU4wd3hCeHlVc2l4a044S1RERzF0d2hHVHEzM1YySlVrYzE2Y3JINHhrVQ?oc=5"
     },
     {
-      "id": "jpnews_98492479",
+      "id": "jpnews_59248658",
       "talentId": "raden",
       "type": "news",
       "category": "🇯🇵 日文媒體快訊",
@@ -2812,7 +3370,7 @@
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Ec2lnRC1fMnVPUk52d0pTUnZBMEhwbGdGRm9sZkd3MUcxTDAycTUzNnlmYms2bHdnNmVVckRHejUtdjF2VHFPazdjUV9nMUVkN29XNDhRakhWV3F2OUhBQmVnUExraFF5RXc?oc=5"
     },
     {
-      "id": "jpnews_17044262",
+      "id": "jpnews_5340590",
       "talentId": "raden",
       "type": "news",
       "category": "🇯🇵 日文媒體快訊",
@@ -2823,7 +3381,7 @@
       "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBTc1ZjVTB2T3ViR3FPM2FRM1BVTE1taXRfaEtxZ056eGFpVm5KOXVJY2RaNWp0MEliTzljT3g1OEp5Rm43VjFzQQ?oc=5"
     },
     {
-      "id": "pr_31868894",
+      "id": "pr_40909703",
       "talentId": "all",
       "type": "event",
       "category": "🏢 PR TIMES 官方合作",
@@ -2834,7 +3392,7 @@
       "url": "https://prtimes.jp/main/html/rd/p/000001289.000030268.html"
     },
     {
-      "id": "pr_48563816",
+      "id": "pr_36466218",
       "talentId": "all",
       "type": "event",
       "category": "🏢 PR TIMES 官方合作",
@@ -2845,7 +3403,7 @@
       "url": "https://prtimes.jp/main/html/rd/p/000001287.000030268.html"
     },
     {
-      "id": "official_80738039",
+      "id": "official_3861636",
       "talentId": "all",
       "type": "event",
       "category": "📢 hololive 官網進行中活動",
@@ -2857,7 +3415,7 @@
       "url": "https://hololive.hololivepro.com/events/hololivesuperexpo2027/"
     },
     {
-      "id": "collab_22644613",
+      "id": "collab_26381201",
       "talentId": "all",
       "type": "event",
       "category": "☕ Collabo Cafe 聯名快訊",
@@ -2868,7 +3426,7 @@
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRmcxUzNLRDF0ZktWYlhCMVNLUlRoOElCZzJsa2VQQWdzVWVvX1owUldsOEZVMjYxNHZoOC14YUYzUjFFTkc3LUZGTkhScTNacU02SUtaU2RiM3J4TXFEM0I4d0RqVjljYkVENWg0ZGI0UWVpYmotQ1hJeUYxQW5CdmEzam9zZUM5TldCRDVRY3NzSGNoX01lR2gyQloxYjZrLWc?oc=5"
     },
     {
-      "id": "collab_81666707",
+      "id": "collab_7959816",
       "talentId": "all",
       "type": "event",
       "category": "🚄 JR東海 推し旅聯名",
