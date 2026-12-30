@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30 12:49:43 (Holodex 雲端自動更新)",
+  "lastUpdated": "2026-12-30 12:59:04 (Holodex 雲端自動更新 HKT)",
   "syncStats": {
     "ok": 12,
     "fail": 0
@@ -2112,8 +2112,10 @@
     {
       "id": "eg_4",
       "talentId": "raden",
+      "type": "event",
       "category": "博物館合作展 & 周邊",
-      "date": "2027-01-13 ~ 03-22",
+      "date": "2027-01-13 ~ 2027-03-22",
+      "endDate": "2027-03-22",
       "title": "儒烏風亭螺鈿 meets 東京國立博物館（上野公園）",
       "desc": "提供儒烏風亭螺鈿專屬館內導覽語音與專用謎解き解謎手冊。",
       "goodsSummary": "合作周邊：等身／迷你壓克力立牌、B2掛軸（ClaN MARKET 預約出貨），博物館現場另售隨機扇子吊飾與徽章（共7款）",
@@ -2122,56 +2124,67 @@
     {
       "id": "eg_6",
       "talentId": "all",
+      "type": "event",
       "category": "大型線下盛會 & 全員周邊",
-      "date": "2027-03-12 ~ 03-14",
+      "date": "2027-03-12 ~ 2027-03-14",
+      "endDate": "2027-03-14",
       "title": "hololive SUPER EXPO 2027 & 8th fes. Brand-New Fanfare",
       "desc": "千葉幕張展覽館舉辦，大空昴、儒烏風亭螺鈿、宙科そぴあ皆已列入參展名單！",
       "goodsSummary": "活動周邊：EXPO 2027 “hololive CLIPPING” 主題限定周邊與應援法被、手燈（官方商店同步預購）",
       "url": "https://hololivesuperexpo.hololivepro.com/2027/"
     },
     {
-      "id": "shop_46444341",
+      "id": "shop_44145666",
       "talentId": "subaru",
+      "type": "goods",
       "category": "🛍️ 官方商店新品",
       "date": "2026-12-24 上架／更新",
       "title": "タレントロゴアクリルチャーム",
       "desc": "販売元: hololive production official shop         タイプ:          価格:              880         ...",
       "goodsSummary": "官方商店同步品項：タレントロゴアクリルチャーム",
+      "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_talentlogo_charm_banner_JP_261217_ol_2.png?v=1797838087",
       "url": "https://shop.hololivepro.com/products/talentlogo_acryliccharm"
     },
     {
-      "id": "shop_56957871",
+      "id": "shop_38319915",
       "talentId": "subaru",
+      "type": "goods",
       "category": "🛍️ 官方商店新品",
       "date": "2026-12-18 上架／更新",
       "title": "ランダム箔押し缶バッジ 正月衣装ver.",
       "desc": "販売元: hololive production official shop         タイプ:          価格:              660         ...",
       "goodsSummary": "官方商店同步品項：ランダム箔押し缶バッジ 正月衣装ver.",
+      "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_shogatu_badge_banner_JP_1216_1080x1080_JP_2.png?v=1766025772",
       "url": "https://shop.hololivepro.com/products/hololive_randomfoilstampedbuttonbadge_newyearoutfitver"
     },
     {
-      "id": "shop_91264882",
+      "id": "shop_35906387",
       "talentId": "subaru",
+      "type": "goods",
       "category": "🛍️ 官方商店新品",
       "date": "2026-10-23 上架／更新",
       "title": "hololive Seasonal Days オータムストリート",
       "desc": "販売元: seasonaldays_autumnstreet         タイプ:          価格:              400 - 8800          ...",
       "goodsSummary": "官方商店同步品項：hololive Seasonal Days オータムストリート",
+      "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_autumnstreet_banner_JP_261005_2.png?v=1792404654",
       "url": "https://shop.hololivepro.com/products/hololiveseasonaldays_autumnstreet"
     },
     {
-      "id": "shop_65334510",
+      "id": "shop_46541315",
       "talentId": "subaru",
+      "type": "goods",
       "category": "🛍️ 官方商店新品",
       "date": "2026-09-17 上架／更新",
       "title": "hololive 2nd Generation Anniversary Parade -Celestial-",
       "desc": "販売元: hololive gen 2         タイプ:          価格:              1100 - 8910             (11 var...",
       "goodsSummary": "官方商店同步品項：hololive 2nd Generation Anniversary Parade -Celestial-",
+      "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_2ndGen_AnniversaryParade_-Celestial-_JP_260915_2.png?v=1789459133",
       "url": "https://shop.hololivepro.com/products/hololivegen2_anniversary_2026"
     },
     {
-      "id": "news_15540816",
+      "id": "news_15903871",
       "talentId": "subaru",
+      "type": "news",
       "category": "📰 最新活動快訊",
       "date": "Wed, 16 Dec 2026",
       "title": "《hololive Dreams》「飄散至冬日天空的白色氣息」活動開跑 大空昴等 4 名成員以新服裝登場 - GNN 新聞網",
@@ -2180,8 +2193,9 @@
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wOGk4WTNGbU0zM3ZHVnVKRmt3aFNHQ1pvbzh4aXo0Wm95MkNoa0o5QTJsSHJoMC13U0ZvcElwcG91X3JKLTlCM0tFZ0hRWXExZVFncVlaaTI?oc=5"
     },
     {
-      "id": "news_71157658",
+      "id": "news_29458584",
       "talentId": "subaru",
+      "type": "news",
       "category": "📰 最新活動快訊",
       "date": "Wed, 30 Dec 2026",
       "title": "hololive 同人新作《Gigi Murin’s World of Whimsy》正式公開！在 Gigi 所創造的混亂世界中經營自己的聚落 - Paradaily",
@@ -2190,8 +2204,9 @@
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5SLTVtUTR2WGVEZ0JnaXppMGVFZV9lZ0gtSXlNdFpTcmZrRzFlUzZ1a01QaUc4elBtcTNCS2ttdWFkNGVVTmFvSDg0MU1BbTE5dndxRHBsVEgwX3RSQjZyQmhJbzdvdTZJcC1NeDJ6SUxla0ZGdW5rMQ?oc=5"
     },
     {
-      "id": "news_66694721",
+      "id": "news_49780928",
       "talentId": "subaru",
+      "type": "news",
       "category": "📰 最新活動快訊",
       "date": "Tue, 19 May 2026",
       "title": "hololive大空昴突破200萬訂閱 從低潮、Yagoo吵架到後輩依靠的存在 - 4Gamers",
@@ -2200,38 +2215,45 @@
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPZ1duaU0wRENmaW5wM3FGWkk2anhyYlNZek9LYXpNelBuUUlWT1FqVFRSbEtjMVgwLU0zQ2ZzNC1FaFYxVkU0NVFiaVc1V1lZSk05azRzNkhmVWEyN0kwVDRxM0hhWm5PMmNuMjdsTllNREZIeEhDcGpFZjZRZjlieEpuMDNIVVhYM1ZZcFI1YWJ4bzJjcURlMTJNM3IzSi1qRFhDS0xURQ?oc=5"
     },
     {
-      "id": "shop_8007950",
+      "id": "shop_60298280",
       "talentId": "raden",
+      "type": "goods",
       "category": "🛍️ 官方商店新品",
       "date": "2026-12-18 上架／更新",
       "title": "ランダム箔押し缶バッジ 正月衣装ver.（ReGLOSS＋FLOW GLOW）",
       "desc": "販売元: ReGLOSS FLOW GLOW         タイプ:          価格:              660                       ラン...",
       "goodsSummary": "官方商店同步品項：ランダム箔押し缶バッジ 正月衣装ver.（ReGLOSS＋FLOW GLOW）",
+      "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/20261127_holo_shogatu_badge_banner_2BRLFG_1080x1080_JP_01.png?v=1796868848",
       "url": "https://shop.hololivepro.com/products/reglossflowglow_randomfoilstampedbuttonbadge_newyearoutfit"
     },
     {
-      "id": "shop_19790685",
+      "id": "shop_92263259",
       "talentId": "raden",
+      "type": "goods",
       "category": "🛍️ 官方商店新品",
       "date": "2026-12-18 上架／更新",
       "title": "ホロライブ 聴き漫才ボイス2026",
       "desc": "販売元: hololive production official shop         タイプ:          価格:              1650 - 11550...",
       "goodsSummary": "官方商店同步品項：ホロライブ 聴き漫才ボイス2026",
+      "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/20261218_ManzaiVoiceCollection2026_2_jp.png?v=1796953119",
       "url": "https://shop.hololivepro.com/products/hololive_manzaivoicecollection_2026"
     },
     {
-      "id": "shop_15093174",
+      "id": "shop_51397216",
       "talentId": "raden",
+      "type": "goods",
       "category": "🛍️ 官方商店新品",
       "date": "2026-12-14 上架／更新",
       "title": "Situation hololive -Your Birthday-",
       "desc": "販売元: Situation hololive -Your Birthday-         タイプ:          価格:              550 - 10780...",
       "goodsSummary": "官方商店同步品項：Situation hololive -Your Birthday-",
+      "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_Situation_hololive_-Your_20Birthday-_banner_JP_1208_ol_2.png?v=1796788361",
       "url": "https://shop.hololivepro.com/products/situationhololive_yourbirthday"
     },
     {
-      "id": "news_55631555",
+      "id": "news_72924120",
       "talentId": "raden",
+      "type": "news",
       "category": "📰 最新活動快訊",
       "date": "Tue, 29 Dec 2026",
       "title": "hololive儒烏風亭螺鈿首場Talk Show 2月登東京國立博物館 打造限定舞台 - 4Gamers",
@@ -2240,8 +2262,9 @@
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVjVGVG1EVVRERkNzYkdteGl0SEJFWkZSY0htSUh0U2NFVzJRQkF5dDhGQk95UzNHV181aGQ2dVp1eGxVRzlwenV4bjNoY0VHRGpKT0tkTWZxUTZvR3NWLWxQYlNqNVRhUkJmOVJpOWhDaXRKZDEyZmFwODFZV1RlZUtTV0RxSWVCYno1eW9tbV9wa1ROdm9jOEp4WmNlOWVHdzgyRXdrOG5hYlFtZzNF?oc=5"
     },
     {
-      "id": "news_43525651",
+      "id": "news_70359740",
       "talentId": "raden",
+      "type": "news",
       "category": "📰 最新活動快訊",
       "date": "Thu, 05 Nov 2026",
       "title": "hololive「ReGLOSS」儒烏風亭らでん與台灣「2026 舊好藝術節《左營有光》」展開特別合作 - GNN 新聞網",
@@ -2250,8 +2273,9 @@
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE50UVl3YTY0REd3LTUtaVM2NkI1Q05ZSEhHRFd1OUNkVzRZUnpYTTVEOEszU1RkNG43M3BSYXFIb3RUeWpnajVIVGhWTVY3R1JNLWF6M0wwY0o?oc=5"
     },
     {
-      "id": "news_19709126",
+      "id": "news_50950786",
       "talentId": "raden",
+      "type": "news",
       "category": "📰 最新活動快訊",
       "date": "Fri, 06 Nov 2026",
       "title": "hololive儒烏風亭螺鈿玩高雄！左營古蹟變集章景點、2290元吃辦桌 | 動漫 | 電玩 - NOWnews今日新聞",
@@ -2260,38 +2284,45 @@
       "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5kUVFuN1VNSWkxZWlMNTItUEpMSHp2Q0xxWUZxRldwZGw1ZGtRZi1SRHJHZUFON3VZUXEySXRNempMLUVFUk10Wl9IQ0I?oc=5"
     },
     {
-      "id": "shop_84747454",
+      "id": "shop_85332080",
       "talentId": "sopia",
+      "type": "goods",
       "category": "🛍️ 官方商店新品",
       "date": "2026-12-26 上架／更新",
       "title": "アソビ★まわり隊！のGURU★GROOVE 03",
       "desc": "販売元: hololive ASOBIMAWARITAI         タイプ:          価格:              770 - 1870            ...",
       "goodsSummary": "官方商店同步品項：アソビ★まわり隊！のGURU★GROOVE 03",
+      "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_GURU_GROOVE_03_banner_JP_261211_2.png?v=1797232668",
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_gurugroove_03"
     },
     {
-      "id": "shop_64826854",
+      "id": "shop_68243557",
       "talentId": "sopia",
+      "type": "goods",
       "category": "🛍️ 官方商店新品",
       "date": "2026-12-03 上架／更新",
       "title": "ホロライブ クリスマスボイス2026 ——銀華の余白を埋める、ふたりの体温。",
       "desc": "販売元: hololive production official shop         タイプ:          価格:              500 - 23500 ...",
       "goodsSummary": "官方商店同步品項：ホロライブ クリスマスボイス2026 ——銀華の余白を埋める、ふたりの体温。",
+      "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/20261203_Christmas_20Voice_202026_JP_02.png?v=1795685933",
       "url": "https://shop.hololivepro.com/products/hololive_christmasaudiostory_2026"
     },
     {
-      "id": "shop_68999472",
+      "id": "shop_92175635",
       "talentId": "sopia",
+      "type": "goods",
       "category": "🛍️ 官方商店新品",
       "date": "2026-11-27 上架／更新",
       "title": "アソビ★まわり隊！のGURU★GROOVE 02",
       "desc": "販売元: hololive ASOBIMAWARITAI         タイプ:          価格:              660 - 3850            ...",
       "goodsSummary": "官方商店同步品項：アソビ★まわり隊！のGURU★GROOVE 02",
+      "image": "https://cdn.shopify.com/s/files/1/0529/2641/5045/files/holo_GURU_GROOVE_02_banner_JP_261118_ol_2.png?v=1795488596",
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_gurugroove_02"
     },
     {
-      "id": "news_37982696",
+      "id": "news_26201457",
       "talentId": "sopia",
+      "type": "news",
       "category": "📰 最新活動快訊",
       "date": "Fri, 30 Oct 2026",
       "title": "當物理遇上藝術！holo拉電與宙科索菲婭將成立雙人組合 並公開兩人竟是青梅竹馬 - udn遊戲角落",
@@ -2300,8 +2331,9 @@
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jSGpQLVhEcXFiOEFFWWo1bDFWWWZ1ZDVLSTBRVzRBNmdvUndhZm9mVHRjdG5vYkpZaERxZ3MzWUVTMXpmbGN0ZXlhUDFBaVpCdWFqQjc2VFVVUdIBX0FVX3lxTFBnWmpRbnYtR0V5bW05NjFjTnlkbVM3aXZUNExKOFJ6bVJ6Q3RKUHMzWGFudzQ0VDVFdWtSamdRdDBSc3FIRlFva1d3M3E4bXM4QS1OQjJWbm95X19RTlVR?oc=5"
     },
     {
-      "id": "news_18927511",
+      "id": "news_42800070",
       "talentId": "sopia",
+      "type": "news",
       "category": "📰 最新活動快訊",
       "date": "Thu, 05 Nov 2026",
       "title": "儒烏風亭螺鈿重申與新人索菲婭是「網路青梅竹馬」 完全不知道她要來hololive！ - 4Gamers",
@@ -2310,8 +2342,9 @@
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMkQ5U1B4emJ0VFBfTjhISngxWnJBdVFQSlRicXlrUFM1OURvYjdMY3ktMS1ncDM3MllZZWtnMHFjTzg5eDIxYzVNVEJhRXBiczJzRlhueHlOM2RyVEhSLWp1N1dnd0otR3Nfa2lWdHFwT1J2QncwbW10S0xRdk9nQWFoX1c4UFJXUFJudUtsQ01reThVOUxmYjNjdG1qTThOZjJtVkloalpoU2lfWUdBdGNR?oc=5"
     },
     {
-      "id": "news_63605955",
+      "id": "news_95892267",
       "talentId": "sopia",
+      "type": "news",
       "category": "📰 最新活動快訊",
       "date": "Thu, 24 Sep 2026",
       "title": "hololive來了真的博士！VTuber新人「宙科Sopia」學歷超狂 網期待：快跟螺鈿連動 - Yahoo新聞",
