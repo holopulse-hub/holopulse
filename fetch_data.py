@@ -92,6 +92,12 @@ def fetch_xml(url):
     with urllib.request.urlopen(req, timeout=15) as resp:
         return ET.fromstring(resp.read())
 
+
+def fetch_url(url, timeout=20):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (HoloPulse/5.7)"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="ignore")
+
 def strip_tags(text):
     return re.sub(r"<[^>]+>", "", text or "").replace("\n", " ").strip()
 
