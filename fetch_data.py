@@ -103,7 +103,7 @@ def normalize_title(title):
 
 def is_all_member_major_event(text):
     t = (text or "").lower()
-    major_kws = ["grand reception", "super expo", "hololive expo", "fes", "全員", "全体", "63名", "63位", "9周年", "9週年", "regloss", "dev_is"]
+    major_kws = ["grand reception", "super expo", "hololive expo", "fes", "全員", "全体", "63名", "63位", "9周年", "9週年", "10周年", "10週年", "regloss", "dev_is", "ホロドリ", "hololive dreams", "東京駅一番街"]
     return any(k in t for k in major_kws)
 
 def detect_talent_from_text(text):
@@ -498,6 +498,49 @@ def main():
     except Exception as e:
         print(f"[WARN] Official hololive events failed: {e}")
         fail_count += 1
+
+
+    # 8. 日本聯名專門情報源 (Collabo Cafe + JR 東海「推し旅」+ hololive 特設站，近 90 天內，僅收錄推角相關或全員大型企劃)
+    collab_queries = [
+        ("site:collabo-cafe.com ホロライブ", "☕ Collabo Cafe 聯名快訊"),
+        ("site:recommend.jr-central.co.jp (ホロライブ OR ホロドリ)", "🚄 JR東海 推し旅聯名"),
+        ("site:hololive.hololivepro.com/special ホロライブ", "✨ hololive 官方特設企劃"),
+    ]
+    cutoff_90 = (datetime.now(TW_TZ) - timedelta(days=90)).strftime("%Y-%m-%d")
+    for raw_q, cat_label in collab_queries:
+        try:
+            q_enc = urllib.parse.quote(raw_q)
+            c_url = f"https://news.google.com/rss/search?q={q_enc}&hl=ja&gl=JP&ceid=JP:ja"
+            c_xml = fetch_url(c_url, timeout=15)
+            c_root = ET.fromstring(c_xml)
+            for item in c_root.findall(".//item")[:20]:
+                title = (item.findtext("title", "") or "").strip()
+                url = (item.findtext("link", "") or "").strip()
+                pub = fmt_rfc2822_hk(item.findtext("pubDate", "") or "")
+                if pub and len(pub) >= 10 and pub[:10] < cutoff_90:
+                    continue
+                tid = detect_talent_from_text(title)
+                if tid == "all" and not is_all_member_major_event(title):
+                    continue
+                norm_t = normalize_title(title)
+                if url and url not in seen_eg and norm_t not in seen_titles:
+                    seen_eg.add(url)
+                    seen_titles.add(norm_t)
+                    events_goods.append({
+                        "id": f"collab_{abs(hash(url)) % 10**8}",
+                        "talentId": tid,
+                        "type": "event",
+                        "category": cat_label,
+                        "date": pub,
+                        "title": title,
+                        "desc": "日本企業聯名、鐵道合作或期間限定快閃店情報。",
+                        "goodsSummary": "",
+                        "url": url
+                    })
+            ok_count += 1
+        except Exception as e:
+            print(f"[WARN] Collab source failed ({cat_label}): {e}")
+            fail_count += 1
 
     output = {
         "lastUpdated": datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M:%S (Holodex 雲端自動更新 HKT)"),
