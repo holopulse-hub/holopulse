@@ -1,0 +1,407 @@
+{
+  "lastUpdated": "2026-12-30 11:48:12 (雲端自動更新)",
+  "syncStats": {
+    "ok": 6,
+    "fail": 24
+  },
+  "talents": [
+    {
+      "id": "subaru",
+      "name": "大空昴 (Oozora Subaru)",
+      "group": "hololive 二期生",
+      "color": "#facc15",
+      "subs": "182 萬人訂閱",
+      "channelId": "UCvzGlP9oQwU--Y0r9id_jnA",
+      "keywords": [
+        "昴",
+        "大空",
+        "スバル",
+        "Subaru",
+        "鴨子",
+        "486"
+      ],
+      "shopSlug": "oozorasubaru",
+      "newsQuery": "大空スバル hololive",
+      "bio": "元氣滿滿的運動社團經理，招牌企劃《大空警察》與週末晨間雜談《おはすば》。",
+      "hoursThisMonth": 68.5
+    },
+    {
+      "id": "raden",
+      "name": "儒烏風亭螺鈿 (Juufuutei Raden)",
+      "group": "hololive DEV_IS / ReGLOSS",
+      "color": "#34d399",
+      "subs": "115 萬人訂閱",
+      "channelId": "UCdXAk5MpyLD8594lm_OvtGQ",
+      "keywords": [
+        "螺鈿",
+        "儒烏風亭",
+        "らでん",
+        "Raden"
+      ],
+      "shopSlug": "juufuuteiraden",
+      "newsQuery": "儒烏風亭らでん hololive",
+      "bio": "熱愛落語、美術館巡禮與傳統文化的藝文系 VTuber，近期舉辦《誰最懂螺鈿？》與東京國立博物館合作展。",
+      "hoursThisMonth": 74.0
+    },
+    {
+      "id": "sopia",
+      "name": "宙科そぴあ (Sorashina Sopia)",
+      "group": "hololive / アソビ★まわり隊！",
+      "color": "#a78bfa",
+      "subs": "35.9 萬人訂閱",
+      "channelId": "UCROQtXcp2loQEmvpe5rhJzQ",
+      "keywords": [
+        "宙科",
+        "そぴあ",
+        "Sopia",
+        "ソピア"
+      ],
+      "shopSlug": "sorashinasopia",
+      "newsQuery": "宙科そぴあ hololive",
+      "bio": "物理博士、自稱天才的太空人！熱衷科學雜談與《hololive Dreams》主線攻略。",
+      "hoursThisMonth": 81.5
+    }
+  ],
+  "clippers": [
+    {
+      "id": "cp_holo_official",
+      "name": "hololive 官方頻道（精選短片與精華）",
+      "channelId": "UCJFZiqLMntJufDCHc6bQixg",
+      "lang": "日文精華"
+    },
+    {
+      "id": "cp_1",
+      "name": "哭哭公園烤香菇攤【儒烏風亭らでん中文精華】",
+      "channelId": "UC2WKYakMQUIotucpyohyJOA",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_2",
+      "name": "姬同鴨講 hololive切り抜き",
+      "channelId": "UCUjiewGYVBQe74rQSTKkiFQ",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_3",
+      "name": "大空Production",
+      "channelId": "UChuO0zgBu-bxz4lZ_mB44vw",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_4",
+      "name": "單推人【野兔】【飯糰】【雪民】【座員】【眷屬】【船員】【スバ友】",
+      "channelId": "UCER0cLGeVtJm-cETuOKoVvA",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_5",
+      "name": "莉莉華社長的私人助理【一条莉々華 中文剪輯】",
+      "channelId": "UCNsRcZJCpwCRlDYzLwju0ZQ",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_6",
+      "name": "Hololive Vtuber 中譯與精華",
+      "channelId": "UC2O_MEf6NEVX-0RZfVpji2g",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_7",
+      "name": "飛鼠工坊 Owlcean's Ratbirb【Hololive中文烤肉】",
+      "channelId": "UCQQZwDRzuDZwe9q0Tldtx6Q",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_8",
+      "name": "Hololive箱推虎",
+      "channelId": "UCFREDjq-CjYRqQPCl7qDDzQ",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_9",
+      "name": "Hololive台灣應援烤肉屋",
+      "channelId": "UCl1dhq2E5h2yLVRz73z540g",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_10",
+      "name": "屍體在翻譯 Hololive Vtuber",
+      "channelId": "UC5EnPNvbYTKwJC2NxL4OwRg",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_11",
+      "name": "花心大叔的Holo廚房",
+      "channelId": "UCB9PcTmdiuiZn6rPPhPKsFw",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_12",
+      "name": "hololive小酒館",
+      "channelId": "UCvZ_d7PI8d6I_4z-Xlm5ZHQ",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_13",
+      "name": "杏物語【Hololive Monogatari】",
+      "channelId": "UCRM8o1sIyqRh8qRP0Zrop7g",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_14",
+      "name": "小恐龍烤肉屋【Vtuber中文精華】",
+      "channelId": "UC65yxNIJ9-1i_C45JAGrjsw",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_15",
+      "name": "YESYMD【Vtuber剪輯頻道與烤肉精華】",
+      "channelId": "UCZpLJvOj9uIcJxDEv1iYkXA",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_16",
+      "name": "UF烤肉莊【ゆーエフ切り抜き莊】",
+      "channelId": "UC43Si2gldb0ZUW5xcv4ao3w",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_17",
+      "name": "DD烤烤薑餅人【烤肉man】",
+      "channelId": "UCDSQC_AwS35z81Qyh3qcOCw",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_18",
+      "name": "東巴小熊與阿熊雙人烤肉組",
+      "channelId": "UCMkXH8WS0jBxZtaZaBtQgqw",
+      "lang": "繁中精華"
+    },
+    {
+      "id": "cp_19",
+      "name": "MakiQ【切り抜き屋】",
+      "channelId": "UC6UWd4QedNXaDGi3Hk_OTsA",
+      "lang": "日文精華"
+    },
+    {
+      "id": "cp_20",
+      "name": "屋上の切り抜き屋",
+      "channelId": "UCPfB7gx9yKfzfVirTX77LFA",
+      "lang": "日文精華"
+    }
+  ],
+  "streams": [],
+  "clips": [],
+  "eventsAndGoods": [
+    {
+      "id": "eg_4",
+      "talentId": "raden",
+      "category": "博物館合作展 & 周邊",
+      "date": "2027-01-13 ~ 03-22",
+      "title": "儒烏風亭螺鈿 meets 東京國立博物館（上野公園）",
+      "desc": "提供儒烏風亭螺鈿專屬館內導覽語音與專用謎解き解謎手冊。",
+      "goodsSummary": "合作周邊：等身／迷你壓克力立牌、B2掛軸（ClaN MARKET 預約出貨），博物館現場另售隨機扇子吊飾與徽章（共7款）",
+      "url": "https://raden2027.clan-entertainment.com/"
+    },
+    {
+      "id": "eg_6",
+      "talentId": "all",
+      "category": "大型線下盛會 & 全員周邊",
+      "date": "2027-03-12 ~ 03-14",
+      "title": "hololive SUPER EXPO 2027 & 8th fes. Brand-New Fanfare",
+      "desc": "千葉幕張展覽館舉辦，大空昴、儒烏風亭螺鈿、宙科そぴあ皆已列入參展名單！",
+      "goodsSummary": "活動周邊：EXPO 2027 “hololive CLIPPING” 主題限定周邊與應援法被、手燈（官方商店同步預購）",
+      "url": "https://hololivesuperexpo.hololivepro.com/2027/"
+    },
+    {
+      "id": "shop_33087008",
+      "talentId": "subaru",
+      "category": "🛍️ 官方商店新品",
+      "date": "2026-12-24 上架／更新",
+      "title": "タレントロゴアクリルチャーム",
+      "desc": "販売元: hololive production official shop         タイプ:          価格:              880         ...",
+      "goodsSummary": "官方商店同步品項：タレントロゴアクリルチャーム",
+      "url": "https://shop.hololivepro.com/products/talentlogo_acryliccharm"
+    },
+    {
+      "id": "shop_98132163",
+      "talentId": "subaru",
+      "category": "🛍️ 官方商店新品",
+      "date": "2026-12-18 上架／更新",
+      "title": "ランダム箔押し缶バッジ 正月衣装ver.",
+      "desc": "販売元: hololive production official shop         タイプ:          価格:              660         ...",
+      "goodsSummary": "官方商店同步品項：ランダム箔押し缶バッジ 正月衣装ver.",
+      "url": "https://shop.hololivepro.com/products/hololive_randomfoilstampedbuttonbadge_newyearoutfitver"
+    },
+    {
+      "id": "shop_91206275",
+      "talentId": "subaru",
+      "category": "🛍️ 官方商店新品",
+      "date": "2026-10-23 上架／更新",
+      "title": "hololive Seasonal Days オータムストリート",
+      "desc": "販売元: seasonaldays_autumnstreet         タイプ:          価格:              400 - 8800          ...",
+      "goodsSummary": "官方商店同步品項：hololive Seasonal Days オータムストリート",
+      "url": "https://shop.hololivepro.com/products/hololiveseasonaldays_autumnstreet"
+    },
+    {
+      "id": "shop_8866398",
+      "talentId": "subaru",
+      "category": "🛍️ 官方商店新品",
+      "date": "2026-09-17 上架／更新",
+      "title": "hololive 2nd Generation Anniversary Parade -Celestial-",
+      "desc": "販売元: hololive gen 2         タイプ:          価格:              1100 - 8910             (11 var...",
+      "goodsSummary": "官方商店同步品項：hololive 2nd Generation Anniversary Parade -Celestial-",
+      "url": "https://shop.hololivepro.com/products/hololivegen2_anniversary_2026"
+    },
+    {
+      "id": "news_96257046",
+      "talentId": "subaru",
+      "category": "📰 最新活動快訊",
+      "date": "Wed, 16 Dec 2026",
+      "title": "《hololive Dreams》「飄散至冬日天空的白色氣息」活動開跑 大空昴等 4 名成員以新服裝登場 - GNN 新聞網",
+      "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
+      "goodsSummary": "",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wOGk4WTNGbU0zM3ZHVnVKRmt3aFNHQ1pvbzh4aXo0Wm95MkNoa0o5QTJsSHJoMC13U0ZvcElwcG91X3JKLTlCM0tFZ0hRWXExZVFncVlaaTI?oc=5"
+    },
+    {
+      "id": "news_84567554",
+      "talentId": "subaru",
+      "category": "📰 最新活動快訊",
+      "date": "Tue, 19 May 2026",
+      "title": "hololive大空昴突破200萬訂閱 從低潮、Yagoo吵架到後輩依靠的存在 - 4Gamers",
+      "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
+      "goodsSummary": "",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPZ1duaU0wRENmaW5wM3FGWkk2anhyYlNZek9LYXpNelBuUUlWT1FqVFRSbEtjMVgwLU0zQ2ZzNC1FaFYxVkU0NVFiaVc1V1lZSk05azRzNkhmVWEyN0kwVDRxM0hhWm5PMmNuMjdsTllNREZIeEhDcGpFZjZRZjlieEpuMDNIVVhYM1ZZcFI1YWJ4bzJjcURlMTJNM3IzSi1qRFhDS0xURQ?oc=5"
+    },
+    {
+      "id": "news_27326928",
+      "talentId": "subaru",
+      "category": "📰 最新活動快訊",
+      "date": "Wed, 23 Dec 2026",
+      "title": "《hololive Dreams》冬日活動12/16開跑！大空昴等4人新服裝登場，4首原創單曲接力追加！ - JUKSY 街星",
+      "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
+      "goodsSummary": "",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9YdUJaN0s4TlZ3RnhOWjNoUWJNSjl2WjRQWjFtbldtQ1hqX3VlZG5hZXljUWJhOFNQeEpqSVZXc0FCcXN6dkNxMHNFYl8?oc=5"
+    },
+    {
+      "id": "shop_35600755",
+      "talentId": "raden",
+      "category": "🛍️ 官方商店新品",
+      "date": "2026-12-18 上架／更新",
+      "title": "ランダム箔押し缶バッジ 正月衣装ver.（ReGLOSS＋FLOW GLOW）",
+      "desc": "販売元: ReGLOSS FLOW GLOW         タイプ:          価格:              660                       ラン...",
+      "goodsSummary": "官方商店同步品項：ランダム箔押し缶バッジ 正月衣装ver.（ReGLOSS＋FLOW GLOW）",
+      "url": "https://shop.hololivepro.com/products/reglossflowglow_randomfoilstampedbuttonbadge_newyearoutfit"
+    },
+    {
+      "id": "shop_42427613",
+      "talentId": "raden",
+      "category": "🛍️ 官方商店新品",
+      "date": "2026-12-18 上架／更新",
+      "title": "ホロライブ 聴き漫才ボイス2026",
+      "desc": "販売元: hololive production official shop         タイプ:          価格:              1650 - 11550...",
+      "goodsSummary": "官方商店同步品項：ホロライブ 聴き漫才ボイス2026",
+      "url": "https://shop.hololivepro.com/products/hololive_manzaivoicecollection_2026"
+    },
+    {
+      "id": "shop_61323968",
+      "talentId": "raden",
+      "category": "🛍️ 官方商店新品",
+      "date": "2026-12-14 上架／更新",
+      "title": "Situation hololive -Your Birthday-",
+      "desc": "販売元: Situation hololive -Your Birthday-         タイプ:          価格:              550 - 10780...",
+      "goodsSummary": "官方商店同步品項：Situation hololive -Your Birthday-",
+      "url": "https://shop.hololivepro.com/products/situationhololive_yourbirthday"
+    },
+    {
+      "id": "news_41497775",
+      "talentId": "raden",
+      "category": "📰 最新活動快訊",
+      "date": "Tue, 29 Dec 2026",
+      "title": "hololive儒烏風亭螺鈿首場Talk Show 2月登東京國立博物館 打造限定舞台 - 4Gamers",
+      "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
+      "goodsSummary": "",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVjVGVG1EVVRERkNzYkdteGl0SEJFWkZSY0htSUh0U2NFVzJRQkF5dDhGQk95UzNHV181aGQ2dVp1eGxVRzlwenV4bjNoY0VHRGpKT0tkTWZxUTZvR3NWLWxQYlNqNVRhUkJmOVJpOWhDaXRKZDEyZmFwODFZV1RlZUtTV0RxSWVCYno1eW9tbV9wa1ROdm9jOEp4WmNlOWVHdzgyRXdrOG5hYlFtZzNF?oc=5"
+    },
+    {
+      "id": "news_83749563",
+      "talentId": "raden",
+      "category": "📰 最新活動快訊",
+      "date": "Thu, 05 Nov 2026",
+      "title": "hololive「ReGLOSS」儒烏風亭らでん與台灣「2026 舊好藝術節《左營有光》」展開特別合作 - GNN 新聞網",
+      "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
+      "goodsSummary": "",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE50UVl3YTY0REd3LTUtaVM2NkI1Q05ZSEhHRFd1OUNkVzRZUnpYTTVEOEszU1RkNG43M3BSYXFIb3RUeWpnajVIVGhWTVY3R1JNLWF6M0wwY0o?oc=5"
+    },
+    {
+      "id": "news_4340518",
+      "talentId": "raden",
+      "category": "📰 最新活動快訊",
+      "date": "Fri, 06 Nov 2026",
+      "title": "hololive儒烏風亭螺鈿玩高雄！左營古蹟變集章景點、2290元吃辦桌 | 動漫 | 電玩 - NOWnews今日新聞",
+      "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
+      "goodsSummary": "",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5kUVFuN1VNSWkxZWlMNTItUEpMSHp2Q0xxWUZxRldwZGw1ZGtRZi1SRHJHZUFON3VZUXEySXRNempMLUVFUk10Wl9IQ0I?oc=5"
+    },
+    {
+      "id": "shop_43637641",
+      "talentId": "sopia",
+      "category": "🛍️ 官方商店新品",
+      "date": "2026-12-26 上架／更新",
+      "title": "アソビ★まわり隊！のGURU★GROOVE 03",
+      "desc": "販売元: hololive ASOBIMAWARITAI         タイプ:          価格:              770 - 1870            ...",
+      "goodsSummary": "官方商店同步品項：アソビ★まわり隊！のGURU★GROOVE 03",
+      "url": "https://shop.hololivepro.com/products/asobimawari-tai_gurugroove_03"
+    },
+    {
+      "id": "shop_63394101",
+      "talentId": "sopia",
+      "category": "🛍️ 官方商店新品",
+      "date": "2026-12-03 上架／更新",
+      "title": "ホロライブ クリスマスボイス2026 ——銀華の余白を埋める、ふたりの体温。",
+      "desc": "販売元: hololive production official shop         タイプ:          価格:              500 - 23500 ...",
+      "goodsSummary": "官方商店同步品項：ホロライブ クリスマスボイス2026 ——銀華の余白を埋める、ふたりの体温。",
+      "url": "https://shop.hololivepro.com/products/hololive_christmasaudiostory_2026"
+    },
+    {
+      "id": "shop_38736131",
+      "talentId": "sopia",
+      "category": "🛍️ 官方商店新品",
+      "date": "2026-11-27 上架／更新",
+      "title": "アソビ★まわり隊！のGURU★GROOVE 02",
+      "desc": "販売元: hololive ASOBIMAWARITAI         タイプ:          価格:              660 - 3850            ...",
+      "goodsSummary": "官方商店同步品項：アソビ★まわり隊！のGURU★GROOVE 02",
+      "url": "https://shop.hololivepro.com/products/asobimawari-tai_gurugroove_02"
+    },
+    {
+      "id": "news_91246815",
+      "talentId": "sopia",
+      "category": "📰 最新活動快訊",
+      "date": "Fri, 30 Oct 2026",
+      "title": "當物理遇上藝術！holo拉電與宙科索菲婭將成立雙人組合 並公開兩人竟是青梅竹馬 - udn遊戲角落",
+      "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
+      "goodsSummary": "",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jSGpQLVhEcXFiOEFFWWo1bDFWWWZ1ZDVLSTBRVzRBNmdvUndhZm9mVHRjdG5vYkpZaERxZ3MzWUVTMXpmbGN0ZXlhUDFBaVpCdWFqQjc2VFVVUdIBX0FVX3lxTFBnWmpRbnYtR0V5bW05NjFjTnlkbVM3aXZUNExKOFJ6bVJ6Q3RKUHMzWGFudzQ0VDVFdWtSamdRdDBSc3FIRlFva1d3M3E4bXM4QS1OQjJWbm95X19RTlVR?oc=5"
+    },
+    {
+      "id": "news_28677316",
+      "talentId": "sopia",
+      "category": "📰 最新活動快訊",
+      "date": "Thu, 05 Nov 2026",
+      "title": "儒烏風亭螺鈿重申與新人索菲婭是「網路青梅竹馬」 完全不知道她要來hololive！ - 4Gamers",
+      "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
+      "goodsSummary": "",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMkQ5U1B4emJ0VFBfTjhISngxWnJBdVFQSlRicXlrUFM1OURvYjdMY3ktMS1ncDM3MllZZWtnMHFjTzg5eDIxYzVNVEJhRXBiczJzRlhueHlOM2RyVEhSLWp1N1dnd0otR3Nfa2lWdHFwT1J2QncwbW10S0xRdk9nQWFoX1c4UFJXUFJudUtsQ01reThVOUxmYjNjdG1qTThOZjJtVkloalpoU2lfWUdBdGNR?oc=5"
+    },
+    {
+      "id": "news_64074387",
+      "talentId": "sopia",
+      "category": "📰 最新活動快訊",
+      "date": "Thu, 24 Sep 2026",
+      "title": "hololive來了真的博士！VTuber新人「宙科Sopia」學歷超狂 網期待：快跟螺鈿連動 - Yahoo新聞",
+      "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
+      "goodsSummary": "",
+      "url": "https://news.google.com/rss/articles/CBMisgNBVV95cUxQTVZKQk1yWUE5S044VXluMXZWQlI1d2E0OFJ6eGtvTEhqNGFDOEc5V0QySjVTcEkwSDF3dHZmT0I2OHMzN0RJNE5yZV93TFJLbEJZNXZXMzQ5bm5KcVlRcjdST2toZF9ielhub2hKbHUwMkZrY0p1VDVSUk84MC1WVnJnbUloZ0tkRFRTOV9NWHlMWTNtREt1N2N2N3ViN2ZQMEFqb3pSSXJoUUhyM3d1Um0yLTNXX3VRN2p0WFpmSHhiaEdHY09xYmhhWmRFSHdvZkNqWVMxWHhFOWdyVHVyV1I4NVRJaFFxTVQwbG1ON0lrWDdETDJlS0FnTURFejQ3NUx3LWRVZW5jLXFsWjBLc3RFRjNDOHljQmJnTHFGd0dqNUdRZzZrWkNObURWMHFuX3NvR29WRzJ0TFpaS3U0ZGhaRk43T1hsU0ZCOTlKQVFKZUhYZFZXQmtmLXlMMld2aG5lTy1lczBIVzE0LWRRZUk5akgzVzlCMXhJQnRIWjVFYlRKZ2t0YUo3bTd3aFBvalQzZTllaUE5QmJWdDNMMVFqYkhkQnpfb3A2cjZEZ19uQQ?oc=5"
+    }
+  ]
+}
