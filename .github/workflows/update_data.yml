@@ -20,7 +20,9 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run HoloPulse fetcher
+      - name: Run HoloPulse Holodex fetcher
+        env:
+          HOLODEX_API_KEY: ${{ secrets.HOLODEX_API_KEY }}
         run: python fetch_data.py
 
       - name: Commit and push updated data.json
@@ -28,4 +30,4 @@ jobs:
           git config --global user.name "HoloPulse Bot"
           git config --global user.email "bot@holopulse.local"
           git add data.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: auto-update data.json" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: auto-update data.json via Holodex" && git push)
