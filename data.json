@@ -1,8 +1,8 @@
 {
-  "lastUpdated": "2026-12-30 17:11:43 (Holodex 雲端自動更新 HKT)",
+  "lastUpdated": "2026-12-30 17:31:03 (Holodex 雲端自動更新 HKT)",
   "syncStats": {
-    "ok": 20,
-    "fail": 0
+    "ok": 18,
+    "fail": 2
   },
   "talents": [
     {
@@ -2107,7 +2107,7 @@
   ],
   "eventsAndGoods": [
     {
-      "id": "shop_85338044",
+      "id": "shop_25734475",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2119,7 +2119,7 @@
       "url": "https://shop.hololivepro.com/products/talentlogo_acryliccharm"
     },
     {
-      "id": "shop_23999891",
+      "id": "shop_44370437",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2131,7 +2131,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_randomfoilstampedbuttonbadge_newyearoutfitver"
     },
     {
-      "id": "shop_94564830",
+      "id": "shop_54607277",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2143,7 +2143,7 @@
       "url": "https://shop.hololivepro.com/products/hololiveseasonaldays_autumnstreet"
     },
     {
-      "id": "shop_55884835",
+      "id": "shop_27331530",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2155,7 +2155,7 @@
       "url": "https://shop.hololivepro.com/products/oozorasubaru_hololivefriendspoutique_funhat"
     },
     {
-      "id": "shop_26700112",
+      "id": "shop_1293776",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2167,7 +2167,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_regularoutfit_acrylicstand"
     },
     {
-      "id": "shop_2112652",
+      "id": "shop_72037829",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2179,7 +2179,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_regularoutfit_buttonbadge"
     },
     {
-      "id": "shop_58035061",
+      "id": "shop_9712666",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2191,7 +2191,7 @@
       "url": "https://shop.hololivepro.com/products/hoshimaticproject_2026"
     },
     {
-      "id": "shop_855422",
+      "id": "shop_23428098",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2203,7 +2203,7 @@
       "url": "https://shop.hololivepro.com/products/hoshimaticproject_beepbeep"
     },
     {
-      "id": "shop_39715695",
+      "id": "shop_52711764",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2215,7 +2215,7 @@
       "url": "https://shop.hololivepro.com/products/oozorasubaru_voicearchive"
     },
     {
-      "id": "shop_30352004",
+      "id": "shop_31543364",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2227,7 +2227,7 @@
       "url": "https://shop.hololivepro.com/products/hololiveproduction_fannamecharm"
     },
     {
-      "id": "shop_35670368",
+      "id": "shop_93309369",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2239,7 +2239,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_standard2dvisualseries"
     },
     {
-      "id": "shop_84274480",
+      "id": "shop_37357522",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2251,7 +2251,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_holonatsuparadisemerch_vol2_acrylicstand"
     },
     {
-      "id": "shop_37508334",
+      "id": "shop_5454333",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2263,7 +2263,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_holonatsuparadisemerch_vol2_buttonbadgeandchekistylecardset"
     },
     {
-      "id": "shop_57139007",
+      "id": "shop_52680985",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2275,7 +2275,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_holonatsuparadisemerch_vol2"
     },
     {
-      "id": "shop_80784140",
+      "id": "shop_67467428",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2287,7 +2287,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_holonatsuparadisemerch_vol1"
     },
     {
-      "id": "shop_3197303",
+      "id": "shop_98297973",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2299,7 +2299,7 @@
       "url": "https://shop.hololivepro.com/products/holokatsu_flauntyouroshibusinesscard"
     },
     {
-      "id": "news_23365988",
+      "id": "news_11450490",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2310,7 +2310,7 @@
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wOGk4WTNGbU0zM3ZHVnVKRmt3aFNHQ1pvbzh4aXo0Wm95MkNoa0o5QTJsSHJoMC13U0ZvcElwcG91X3JKLTlCM0tFZ0hRWXExZVFncVlaaTI?oc=5"
     },
     {
-      "id": "news_95707591",
+      "id": "news_24661821",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2321,7 +2321,7 @@
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5SLTVtUTR2WGVEZ0JnaXppMGVFZV9lZ0gtSXlNdFpTcmZrRzFlUzZ1a01QaUc4elBtcTNCS2ttdWFkNGVVTmFvSDg0MU1BbTE5dndxRHBsVEgwX3RSQjZyQmhJbzdvdTZJcC1NeDJ6SUxla0ZGdW5rMQ?oc=5"
     },
     {
-      "id": "news_43344124",
+      "id": "news_43372248",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2332,7 +2332,7 @@
       "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9YdUJaN0s4TlZ3RnhOWjNoUWJNSjl2WjRQWjFtbldtQ1hqX3VlZG5hZXljUWJhOFNQeEpqSVZXc0FCcXN6dkNxMHNFYl8?oc=5"
     },
     {
-      "id": "news_47603472",
+      "id": "news_15152147",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2343,7 +2343,7 @@
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbW5aS2d4WkR0cllRR0VPWDBRSy1CUzVtbVdEMGk1cXBabUZvaVU4aWloVk5vaFh3cUo1ZUx0SFVOaklHaE5OZU85eFlqTUFQYjUwTUNabzJWYk1kMDd3SFBqVTZScWRjR3dOMlBjbzUtWGt1akJQYjdXcld2dmphSXN2NHdqanIwdkRkS1J3WXBZajJMd3VESnJhOA?oc=5"
     },
     {
-      "id": "news_67726560",
+      "id": "news_30786331",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2354,7 +2354,7 @@
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOenRxN2ItN1g0UjltV0M5QjA1QlFuMjdscEIxMS16OENIQUVjQzhmRExlX2tVQUZsZWRoRWlBZGhWMlY3eEJpaWhXZzRqeXM1UllwdG9EcFpKWThJZElwcUZNcm5vQThnN0l3blo1UWFZRkl1VXVHT01lZEVNSDhxeGptR3NmS3IzT081Sk90OWRlaFZnWDVWNjFXSkhHMTM0NFZOUE9EclpUQWFZUlRzSm9Nb1lFSm5EOXdTRVhCdk1fQQ?oc=5"
     },
     {
-      "id": "shop_8463843",
+      "id": "shop_75097359",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2366,7 +2366,7 @@
       "url": "https://shop.hololivepro.com/products/reglossflowglow_randomfoilstampedbuttonbadge_newyearoutfit"
     },
     {
-      "id": "shop_286948",
+      "id": "shop_88213934",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2378,7 +2378,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_manzaivoicecollection_2026"
     },
     {
-      "id": "shop_29611394",
+      "id": "shop_31838551",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2390,7 +2390,7 @@
       "url": "https://shop.hololivepro.com/products/situationhololive_yourbirthday"
     },
     {
-      "id": "shop_65829319",
+      "id": "shop_63747010",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2402,7 +2402,7 @@
       "url": "https://shop.hololivepro.com/products/ririkaraden_anniversary_3rd"
     },
     {
-      "id": "shop_2269288",
+      "id": "shop_55620450",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2414,7 +2414,7 @@
       "url": "https://shop.hololivepro.com/products/juufuuteiraden_okayamacastle_collabmerch"
     },
     {
-      "id": "shop_14184455",
+      "id": "shop_48496368",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2426,7 +2426,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_asmr_myfeelingsinkedonpaper"
     },
     {
-      "id": "shop_55213550",
+      "id": "shop_80401534",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2438,7 +2438,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_myfeelingsinkedonpaper_decembercalendar"
     },
     {
-      "id": "shop_88874393",
+      "id": "shop_40900234",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2450,7 +2450,7 @@
       "url": "https://shop.hololivepro.com/products/regloss_arlive_xrechord"
     },
     {
-      "id": "shop_78171875",
+      "id": "shop_19650202",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2462,7 +2462,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_halloween2026_sevensweetsins"
     },
     {
-      "id": "shop_43171654",
+      "id": "shop_43702663",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2474,7 +2474,7 @@
       "url": "https://shop.hololivepro.com/products/holoplus_umeda_digitalphotoframe"
     },
     {
-      "id": "shop_27974755",
+      "id": "shop_1638417",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2486,7 +2486,7 @@
       "url": "https://shop.hololivepro.com/products/regloss_anniversary_3rd"
     },
     {
-      "id": "shop_22330086",
+      "id": "shop_45801853",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2498,7 +2498,7 @@
       "url": "https://shop.hololivepro.com/products/regloss_anniversary_3rd_voicepack"
     },
     {
-      "id": "shop_86500146",
+      "id": "shop_51564373",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2510,7 +2510,7 @@
       "url": "https://shop.hololivepro.com/products/hololiveregloss_1stlive_flashpoint_resale"
     },
     {
-      "id": "shop_73109214",
+      "id": "shop_41142297",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2522,7 +2522,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_makingyourheartracevoice"
     },
     {
-      "id": "shop_66850978",
+      "id": "shop_39719196",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2534,7 +2534,7 @@
       "url": "https://shop.hololivepro.com/products/hololivedevis_regularoutfit_acrylicstand"
     },
     {
-      "id": "shop_53407544",
+      "id": "shop_94924297",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2546,7 +2546,7 @@
       "url": "https://shop.hololivepro.com/products/regloss_vacationmerch"
     },
     {
-      "id": "shop_42359879",
+      "id": "shop_55943311",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2558,7 +2558,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_simmeringsummersentiments"
     },
     {
-      "id": "shop_2911293",
+      "id": "shop_86289859",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2570,7 +2570,7 @@
       "url": "https://shop.hololivepro.com/products/hololivefriendswithu_juufuuteiraden"
     },
     {
-      "id": "shop_92933590",
+      "id": "shop_81253272",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2582,40 +2582,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_asecretrainyday"
     },
     {
-      "id": "news_88322443",
-      "talentId": "raden",
-      "type": "news",
-      "category": "📰 最新活動快訊",
-      "date": "2026-12-29 14:50 (HKT)",
-      "title": "hololive儒烏風亭螺鈿首場Talk Show 2月登東京國立博物館 打造限定舞台 - 4Gamers",
-      "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
-      "goodsSummary": "",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVjVGVG1EVVRERkNzYkdteGl0SEJFWkZSY0htSUh0U2NFVzJRQkF5dDhGQk95UzNHV181aGQ2dVp1eGxVRzlwenV4bjNoY0VHRGpKT0tkTWZxUTZvR3NWLWxQYlNqNVRhUkJmOVJpOWhDaXRKZDEyZmFwODFZV1RlZUtTV0RxSWVCYno1eW9tbV9wa1ROdm9jOEp4WmNlOWVHdzgyRXdrOG5hYlFtZzNF?oc=5"
-    },
-    {
-      "id": "news_12048961",
-      "talentId": "raden",
-      "type": "news",
-      "category": "📰 最新活動快訊",
-      "date": "2026-12-19 00:54 (HKT)",
-      "title": "「hololive production Travel Diary 旅行日記展」與推一同遊歷四季城市✈️季節場景、互動裝置＆限定周邊收藏一整年份的回憶！ - QooApp",
-      "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
-      "goodsSummary": "",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBWTTVZNk9TQ3p0NVdlZ3NVblUzVm5HMXEycmRTMUhrbjBHQW9LUUVyb2x3eFJ4QUpoNG9NS2x5b05ETHBfQVJhUmNEU28xbWJEdGlzdUN5RXFXS0dvZDFtTnFqVFJNLVUwSXc?oc=5"
-    },
-    {
-      "id": "news_76696930",
-      "talentId": "raden",
-      "type": "news",
-      "category": "📰 最新活動快訊",
-      "date": "2026-11-16 16:00 (HKT)",
-      "title": "儒烏風亭螺鈿舊好藝術節車掌服設計細節曝光 左營辦桌加開150席 - 4Gamers",
-      "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
-      "goodsSummary": "",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNT1J0QXVuYV9YTEdhV0VuSHVjejRFenRFak9xUEJrTkQ3amYtZ3h5RGJXSkczanNZSTJzRVEzWUctM2pYSEZZY3BMdmZmem9WREdXSnBOUDdib01taVRhWnRkM2lfUDVOXy03bnhYOWVUMmNoZ2ZURlA4WjRNTFNxbVN4bjNhNmt4UzVJNW00dkpNMk5oTUxKMW5iRzRFc21wVTRkc1FCWmZMaVVwQ0ZBcjZfbzFGdHgwdzIzbmJYUmY5Q1U?oc=5"
-    },
-    {
-      "id": "shop_39916889",
+      "id": "shop_11058857",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2627,7 +2594,7 @@
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_gurugroove_03"
     },
     {
-      "id": "shop_676641",
+      "id": "shop_38647909",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2639,7 +2606,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_christmasaudiostory_2026"
     },
     {
-      "id": "shop_58527261",
+      "id": "shop_55776791",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2651,7 +2618,7 @@
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_gurugroove_02"
     },
     {
-      "id": "shop_90807960",
+      "id": "shop_51051563",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2663,7 +2630,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_audiostory_whenwefirstmet"
     },
     {
-      "id": "shop_40088240",
+      "id": "shop_65616196",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2675,7 +2642,7 @@
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_gurugroove_01"
     },
     {
-      "id": "shop_8626725",
+      "id": "shop_16643757",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2687,7 +2654,7 @@
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_debut"
     },
     {
-      "id": "shop_68137976",
+      "id": "shop_162282",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2699,7 +2666,7 @@
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_regularoutfit"
     },
     {
-      "id": "shop_20919130",
+      "id": "shop_64649362",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2711,7 +2678,7 @@
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_pclivewallpaper"
     },
     {
-      "id": "shop_53823385",
+      "id": "shop_82721050",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店販售中",
@@ -2723,7 +2690,7 @@
       "url": "https://shop.hololivepro.com/products/startingvoice_sorashinasopia"
     },
     {
-      "id": "news_52378687",
+      "id": "news_324186",
       "talentId": "sopia",
       "type": "news",
       "category": "📰 最新活動快訊",
@@ -2734,51 +2701,7 @@
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA0ZEZWYWZpclc1dDlDd19Gb0FpOVBKZzltWFJkYnZROWpyNDhpZ2NYczl3QUVFajQ1Q1VGWG5yem5LQ0NodkZ6NWNCcHpuZGNPV2NkbElDb09iZ9IBX0FVX3lxTE81UFRFTWFHeGRiOXF4NC05dUlqak9mTDZNa192UnViVG9TOTZHX19abDQ2TkU4TjJQOTd2eVBXUVdkMk82M0JNb1BDdzhIcTRWa1IwUllBSWVQRjRpTUtr?oc=5"
     },
     {
-      "id": "jpnews_17840249",
-      "talentId": "raden",
-      "type": "news",
-      "category": "🇯🇵 日文媒體快訊",
-      "date": "2026-12-28 20:57 (HKT)",
-      "title": "「儒烏風亭らでん」2027年2月7日に東京国立博物館にてトークショー開催決定！ - ホロライブ公式",
-      "desc": "Google News 日本版自動同步之最新聯名與活動報導。",
-      "goodsSummary": "",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5TWjRNd1BhNXVIbVZfTk4xX0swZTY3SWhZbkI4eDhybDl5TW9LTkItUVFZc2J0cmF5Y04wckExZjJRRzRkcWZwLWxOMUc3cVlnNkl3aVd5ZVNIaUgzVnU3cXlPS0c?oc=5"
-    },
-    {
-      "id": "jpnews_47422120",
-      "talentId": "raden",
-      "type": "news",
-      "category": "🇯🇵 日文媒體快訊",
-      "date": "2026-12-29 12:31 (HKT)",
-      "title": "ホロライブ儒烏風亭らでん、東京国立博物館でトークショー開催 ミュージアムならではのステージに - KAI-YOU",
-      "desc": "Google News 日本版自動同步之最新聯名與活動報導。",
-      "goodsSummary": "",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFAwd0czUXdmSS1hdHc0N0NpZExSWC1pVU4wd3hCeHlVc2l4a044S1RERzF0d2hHVHEzM1YySlVrYzE2Y3JINHhrVQ?oc=5"
-    },
-    {
-      "id": "jpnews_40222459",
-      "talentId": "raden",
-      "type": "news",
-      "category": "🇯🇵 日文媒體快訊",
-      "date": "2026-11-25 16:00 (HKT)",
-      "title": "「ホロライブ」儒烏風亭らでんのフィギュアが可愛い！和風オフスタイル衣装にも注目 - インサイド",
-      "desc": "Google News 日本版自動同步之最新聯名與活動報導。",
-      "goodsSummary": "",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Ec2lnRC1fMnVPUk52d0pTUnZBMEhwbGdGRm9sZkd3MUcxTDAycTUzNnlmYms2bHdnNmVVckRHejUtdjF2VHFPazdjUV9nMUVkN29XNDhRakhWV3F2OUhBQmVnUExraFF5RXc?oc=5"
-    },
-    {
-      "id": "jpnews_65735116",
-      "talentId": "raden",
-      "type": "news",
-      "category": "🇯🇵 日文媒體快訊",
-      "date": "2026-12-14 16:00 (HKT)",
-      "title": "ホロライブ儒烏風亭らでん、フェリーで船旅へ 配信で江戸時代からの北前船や海上物流の歴史を語る - KAI-YOU",
-      "desc": "Google News 日本版自動同步之最新聯名與活動報導。",
-      "goodsSummary": "",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBTc1ZjVTB2T3ViR3FPM2FRM1BVTE1taXRfaEtxZ056eGFpVm5KOXVJY2RaNWp0MEliTzljT3g1OEp5Rm43VjFzQQ?oc=5"
-    },
-    {
-      "id": "pr_8869682",
+      "id": "pr_44659777",
       "talentId": "all",
       "type": "event",
       "category": "🏢 PR TIMES 官方合作",
@@ -2789,7 +2712,7 @@
       "url": "https://prtimes.jp/main/html/rd/p/000001289.000030268.html"
     },
     {
-      "id": "pr_69446127",
+      "id": "pr_29606963",
       "talentId": "all",
       "type": "event",
       "category": "🏢 PR TIMES 官方合作",
@@ -2800,7 +2723,18 @@
       "url": "https://prtimes.jp/main/html/rd/p/000001287.000030268.html"
     },
     {
-      "id": "official_78875303",
+      "id": "pr_2740518",
+      "talentId": "all",
+      "type": "event",
+      "category": "🏢 PR TIMES 官方合作",
+      "date": "2026-11-14 19:20",
+      "title": "「ホロライブ」新イベント『ホロライブわちゃわちゃ学園祭』DAY1を開催！川柳対決、ロケ企画、体力王 紅白戦、全員合唱までを速報レポート！",
+      "desc": "COVER 株式會社（hololive）近 90 天內發布之正式合作、線下商店或大型活動新聞稿。",
+      "goodsSummary": "",
+      "url": "https://prtimes.jp/main/html/rd/p/000001285.000030268.html"
+    },
+    {
+      "id": "official_18149409",
       "talentId": "all",
       "type": "event",
       "category": "📢 hololive 官網進行中活動",
@@ -2812,7 +2746,7 @@
       "url": "https://hololive.hololivepro.com/events/hololivesuperexpo2027/"
     },
     {
-      "id": "collab_40762923",
+      "id": "collab_69741051",
       "talentId": "all",
       "type": "event",
       "category": "☕ Collabo Cafe 聯名快訊",
@@ -2823,7 +2757,7 @@
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRmcxUzNLRDF0ZktWYlhCMVNLUlRoOElCZzJsa2VQQWdzVWVvX1owUldsOEZVMjYxNHZoOC14YUYzUjFFTkc3LUZGTkhScTNacU02SUtaU2RiM3J4TXFEM0I4d0RqVjljYkVENWg0ZGI0UWVpYmotQ1hJeUYxQW5CdmEzam9zZUM5TldCRDVRY3NzSGNoX01lR2gyQloxYjZrLWc?oc=5"
     },
     {
-      "id": "collab_60506023",
+      "id": "collab_2305767",
       "talentId": "all",
       "type": "event",
       "category": "🚄 JR東海 推し旅聯名",
