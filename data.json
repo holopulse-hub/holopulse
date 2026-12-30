@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30 13:47:44 (Holodex 雲端自動更新 HKT)",
+  "lastUpdated": "2026-12-30 14:16:53 (Holodex 雲端自動更新 HKT)",
   "syncStats": {
     "ok": 12,
     "fail": 0
@@ -72,83 +72,74 @@
   ],
   "streams": [
     {
-      "id": "yt_wUEN1KE2ZcU",
-      "talentId": "subaru",
-      "title": "【 】お知らせ掲示板【 】",
-      "status": "upcoming",
-      "time": "2022-10-21 12:37",
-      "duration": "已排定 (24H內)",
-      "url": "https://www.youtube.com/watch?v=wUEN1KE2ZcU"
-    },
-    {
-      "id": "yt_SCVbMM71viE",
-      "talentId": "raden",
-      "title": "今週のスケジュール&お便り応募フォーム",
-      "status": "upcoming",
-      "time": "2023-09-18 12:18",
-      "duration": "已排定 (24H內)",
-      "url": "https://www.youtube.com/watch?v=SCVbMM71viE"
-    },
-    {
-      "id": "yt_XRJ-pUOo7gU",
-      "talentId": "sopia",
-      "title": "【フリーチャット】そぴあのお知らせ掲示板【宙科そぴあ/ホロライブ/アソビ★まわり隊!】",
-      "status": "upcoming",
-      "time": "2026-11-11 16:27",
-      "duration": "已排定 (24H內)",
-      "url": "https://www.youtube.com/watch?v=XRJ-pUOo7gU"
-    },
-    {
       "id": "yt_AO642IAiDb4",
       "talentId": "subaru",
       "title": "【#生スバル】みんなで楽しい3Dすごろく!やるしゅばあああああああああああああああああああああああああああああああああ!!!!!!【ホロライブ/大空スバル】",
       "status": "upcoming",
-      "time": "2026-12-29 00:33",
+      "time": "2026-12-30 19:00",
       "duration": "已排定 (24H內)",
       "url": "https://www.youtube.com/watch?v=AO642IAiDb4"
-    },
-    {
-      "id": "yt_s9A381JC2Zw",
-      "talentId": "subaru",
-      "title": "【】ゆくホロくるホロ同時視聴会【ホロライブ/大空スバル】",
-      "status": "upcoming",
-      "time": "2026-12-29 00:49",
-      "duration": "已排定 (24H內)",
-      "url": "https://www.youtube.com/watch?v=s9A381JC2Zw"
-    },
-    {
-      "id": "yt_da8UBvtyfsQ",
-      "talentId": "raden",
-      "title": "【晩酌】伊豆旅行記&イーガンズで乾杯!!【儒烏風亭らでん / 虎金妃笑虎】",
-      "status": "upcoming",
-      "time": "2026-12-29 22:51",
-      "duration": "已排定 (24H內)",
-      "url": "https://www.youtube.com/watch?v=da8UBvtyfsQ"
     },
     {
       "id": "yt_C7qj32DDHZ8",
       "talentId": "sopia",
       "title": "【#ホロ鉄千】知的チームってことで良いですよね??【宙科そぴあ/ホロライブ/アソビ★まわり隊!】",
       "status": "upcoming",
-      "time": "2026-12-30 00:25",
+      "time": "2026-12-30 20:00",
       "duration": "已排定 (24H內)",
       "url": "https://www.youtube.com/watch?v=C7qj32DDHZ8"
+    },
+    {
+      "id": "yt_da8UBvtyfsQ",
+      "talentId": "raden",
+      "title": "【晩酌】伊豆旅行記&イーガンズで乾杯!!【儒烏風亭らでん / 虎金妃笑虎】",
+      "status": "upcoming",
+      "time": "2026-12-30 21:00",
+      "duration": "已排定 (24H內)",
+      "url": "https://www.youtube.com/watch?v=da8UBvtyfsQ"
+    },
+    {
+      "id": "yt_s9A381JC2Zw",
+      "talentId": "subaru",
+      "title": "【】ゆくホロくるホロ同時視聴会【ホロライブ/大空スバル】",
+      "status": "upcoming",
+      "time": "2026-12-31 16:45",
+      "duration": "已排定 (24H內)",
+      "url": "https://www.youtube.com/watch?v=s9A381JC2Zw"
+    },
+    {
+      "id": "yt_SCVbMM71viE",
+      "talentId": "raden",
+      "title": "今週のスケジュール&お便り応募フォーム",
+      "status": "upcoming",
+      "time": "2027-03-01 12:15",
+      "duration": "已排定 (24H內)",
+      "url": "https://www.youtube.com/watch?v=SCVbMM71viE"
     },
     {
       "id": "yt_2GhBLC2qpBk",
       "talentId": "sopia",
       "title": "【#ホロドリ】メインクエスト1章ラストスパートっ!!【宙科そぴあ/ホロライブ/アソビ★まわり隊!】",
       "status": "archived",
-      "time": "2026-12-29 10:51",
+      "time": "2026-12-29 11:00",
       "duration": "03:44:26",
       "url": "https://www.youtube.com/watch?v=2GhBLC2qpBk"
+    },
+    {
+      "id": "yt_7BnSaEafcDE",
+      "talentId": "raden",
+      "title": "【らでんわかりて選手権本選】重大発表あり!最もらでんを理解しているのは誰だ!?【儒烏風亭らでん #ReGLOSS 】",
+      "status": "archived",
+      "time": "2026-12-28 20:58",
+      "duration": "01:16:00",
+      "url": "https://www.youtube.com/watch?v=7BnSaEafcDE"
     },
     {
       "id": "yt_Cw94Sr0El3M",
       "talentId": "subaru",
       "title": "【#大空警察26】大空警察2026やるしゅばあああああああああああああああああああああああああああああああああ!!!!!：oozora police 2026【ホロライブ/大空スバル】",
       "status": "archived",
-      "time": "2026-12-28 21:55",
+      "time": "2026-12-28 19:59",
       "duration": "01:50:12",
       "url": "https://www.youtube.com/watch?v=Cw94Sr0El3M"
     },
@@ -157,7 +148,7 @@
       "talentId": "sopia",
       "title": "【#ホロドリ】1章ストーリー後半戦わくわくっ!【ホロライブ/アソビ★まわり隊!】",
       "status": "archived",
-      "time": "2026-12-28 13:57",
+      "time": "2026-12-28 14:06",
       "duration": "02:48:32",
       "url": "https://www.youtube.com/watch?v=XQIBvvU5L6s"
     },
@@ -166,7 +157,7 @@
       "talentId": "sopia",
       "title": "【Big Walk】みんなでお散歩謎解きっ!!【宙科そぴあ/ホロライブ/アソビ★まわり隊!】",
       "status": "archived",
-      "time": "2026-12-27 23:16",
+      "time": "2026-12-27 19:01",
       "duration": "03:55:00",
       "url": "https://www.youtube.com/watch?v=3XoIGqQvtFo"
     },
@@ -175,16 +166,25 @@
       "talentId": "subaru",
       "title": "【#6】SFC版!! ドラゴンクエストⅡやるしゅばああああああ!!：Dragon Quest II: Luminaries of the Legendary Line【ネタバレあり】",
       "status": "archived",
-      "time": "2026-12-27 17:12",
+      "time": "2026-12-27 12:03",
       "duration": "04:58:48",
       "url": "https://www.youtube.com/watch?v=BHKN64ggr-k"
+    },
+    {
+      "id": "yt_WH6UBObC3Rg",
+      "talentId": "subaru",
+      "title": "【#生スバル】メンバーシップ配信：membership only stream【ホロライブ/大空スバル】",
+      "status": "archived",
+      "time": "2026-12-26 18:01",
+      "duration": "01:23:37",
+      "url": "https://www.youtube.com/watch?v=WH6UBObC3Rg"
     },
     {
       "id": "yt_GC0l3kEsQ-o",
       "talentId": "subaru",
       "title": "【#5】SFC版!! ドラゴンクエストⅡやるしゅばああああああ!!：Dragon Quest II: Luminaries of the Legendary Line【ネタバレあり】",
       "status": "archived",
-      "time": "2026-12-26 14:15",
+      "time": "2026-12-26 11:02",
       "duration": "03:03:13",
       "url": "https://www.youtube.com/watch?v=GC0l3kEsQ-o"
     },
@@ -193,7 +193,7 @@
       "talentId": "subaru",
       "title": "【#生スバル】おはすば!：FREE TALK【ホロライブ/大空スバル】",
       "status": "archived",
-      "time": "2026-12-26 10:30",
+      "time": "2026-12-26 09:02",
       "duration": "01:24:47",
       "url": "https://www.youtube.com/watch?v=h9MNORaXG4A"
     },
@@ -207,47 +207,29 @@
       "url": "https://www.youtube.com/watch?v=p_LWrcZsEiM"
     },
     {
-      "id": "yt_WH6UBObC3Rg",
-      "talentId": "subaru",
-      "title": "【#生スバル】メンバーシップ配信：membership only stream【ホロライブ/大空スバル】",
+      "id": "yt_MnOvsbGa7wU",
+      "talentId": "raden",
+      "title": "【メン限晩酌】ケーキだ!お酒だ!クリスマス会だー!!!【儒烏風亭らでん #ReGLOSS 】",
       "status": "archived",
-      "time": "2026-12-25 21:21",
-      "duration": "01:23:37",
-      "url": "https://www.youtube.com/watch?v=WH6UBObC3Rg"
+      "time": "2026-12-25 21:04",
+      "duration": "01:09:44",
+      "url": "https://www.youtube.com/watch?v=MnOvsbGa7wU"
     },
     {
       "id": "yt_lcLfZ5JaCK8",
       "talentId": "subaru",
       "title": "【#2期生クリパ】ホロライブ2期生クリスマスパーティやるしゅばああああああああああああああああああああああ!!!!!!【ホロライブ/大空スバル】",
       "status": "archived",
-      "time": "2026-12-25 21:21",
+      "time": "2026-12-25 20:02",
       "duration": "01:13:41",
       "url": "https://www.youtube.com/watch?v=lcLfZ5JaCK8"
-    },
-    {
-      "id": "yt_MnOvsbGa7wU",
-      "talentId": "raden",
-      "title": "【メン限晩酌】ケーキだ!お酒だ!クリスマス会だー!!!【儒烏風亭らでん #ReGLOSS 】",
-      "status": "archived",
-      "time": "2026-12-25 15:23",
-      "duration": "01:09:44",
-      "url": "https://www.youtube.com/watch?v=MnOvsbGa7wU"
-    },
-    {
-      "id": "yt_7BnSaEafcDE",
-      "talentId": "raden",
-      "title": "【らでんわかりて選手権本選】重大発表あり!最もらでんを理解しているのは誰だ!?【儒烏風亭らでん #ReGLOSS 】",
-      "status": "archived",
-      "time": "2026-12-25 15:18",
-      "duration": "01:16:00",
-      "url": "https://www.youtube.com/watch?v=7BnSaEafcDE"
     },
     {
       "id": "yt_M2aw-gbleBY",
       "talentId": "raden",
       "title": "【#ホロクリスマス歌枠リレー】ゴールまで駆け抜ける!【儒烏風亭らでん #ReGLOSS 】",
       "status": "archived",
-      "time": "2026-12-25 00:23",
+      "time": "2026-12-25 00:00",
       "duration": "20:34",
       "url": "https://www.youtube.com/watch?v=M2aw-gbleBY"
     },
@@ -256,7 +238,7 @@
       "talentId": "sopia",
       "title": "【ゲリラメン限】作業配信 20261224【宙科そぴあ/ホロライブ/アソビ★まわり隊!】",
       "status": "archived",
-      "time": "2026-12-24 21:44",
+      "time": "2026-12-24 22:01",
       "duration": "02:52:23",
       "url": "https://www.youtube.com/watch?v=57n--IRUVEg"
     },
@@ -265,34 +247,34 @@
       "talentId": "sopia",
       "title": "【#ホロクリスマス歌枠リレー】そぴらぶっ!〜天才宇宙飛行士と恋しませんか?〜【宙科そぴあ/ホロライブ/アソビ★まわり隊!】",
       "status": "archived",
-      "time": "2026-12-24 16:23",
+      "time": "2026-12-24 15:59",
       "duration": "20:08",
       "url": "https://www.youtube.com/watch?v=uvDbq6opDdA"
-    },
-    {
-      "id": "yt_rfrwYabF6_w",
-      "talentId": "sopia",
-      "title": "【らでピク】まったり(?)ピクロス【宙科そぴあ/ホロライブ/アソビ★まわり隊!】",
-      "status": "archived",
-      "time": "2026-12-23 20:39",
-      "duration": "01:32:05",
-      "url": "https://www.youtube.com/watch?v=rfrwYabF6_w"
     },
     {
       "id": "yt_ZBt_yFW1exY",
       "talentId": "raden",
       "title": "【メン限同時視聴】ReGLOSS AR LIVE「X-ReCHORD」を見よう!!【儒烏風亭らでん #ReGLOSS 】",
       "status": "archived",
-      "time": "2026-12-23 18:07",
+      "time": "2026-12-23 21:01",
       "duration": "01:55:58",
       "url": "https://www.youtube.com/watch?v=ZBt_yFW1exY"
+    },
+    {
+      "id": "yt_rfrwYabF6_w",
+      "talentId": "sopia",
+      "title": "【らでピク】まったり(?)ピクロス【宙科そぴあ/ホロライブ/アソビ★まわり隊!】",
+      "status": "archived",
+      "time": "2026-12-23 19:02",
+      "duration": "01:32:05",
+      "url": "https://www.youtube.com/watch?v=rfrwYabF6_w"
     },
     {
       "id": "yt_xA6_jaRvMEU",
       "talentId": "sopia",
       "title": "【Minecraft】初心者によるホロ鯖マイクラ【宙科そぴあ/ホロライブ/アソビ★まわり隊!】",
       "status": "archived",
-      "time": "2026-12-22 00:39",
+      "time": "2026-12-21 20:03",
       "duration": "04:19:53",
       "url": "https://www.youtube.com/watch?v=xA6_jaRvMEU"
     },
@@ -301,7 +283,7 @@
       "talentId": "raden",
       "title": "【 #めっちゃカメレオン 】負ける気がしねえ【儒烏風亭らでん #ReGLOSS 】",
       "status": "archived",
-      "time": "2026-12-20 22:10",
+      "time": "2026-12-20 21:00",
       "duration": "01:04:41",
       "url": "https://www.youtube.com/watch?v=v6qFO6xW9ro"
     },
@@ -310,7 +292,7 @@
       "talentId": "sopia",
       "title": "【#ホロ幸運研究所】今日はそぴあが被験者に!?!?!?【宙科そぴあ/ホロライブ/アソビ★まわり隊!】",
       "status": "archived",
-      "time": "2026-12-19 21:47",
+      "time": "2026-12-19 19:01",
       "duration": "02:35:05",
       "url": "https://www.youtube.com/watch?v=Y68SoknZFv4"
     },
@@ -319,7 +301,7 @@
       "talentId": "raden",
       "title": "【 #ホロ年末CUP2026 】本番!ブレーキはいらねえ!!!!【儒烏風亭らでん #ReGLOSS 】",
       "status": "archived",
-      "time": "2026-12-18 20:56",
+      "time": "2026-12-18 18:49",
       "duration": "02:01:06",
       "url": "https://www.youtube.com/watch?v=FpwSlMkxNqc"
     },
@@ -328,7 +310,7 @@
       "talentId": "raden",
       "title": "【#らでんと北前船を学ぼう】1泊2日小樽旅 in 新日本海フェリー【儒烏風亭らでん #ReGLOSS 】",
       "status": "archived",
-      "time": "2026-12-17 20:21",
+      "time": "2026-12-17 19:00",
       "duration": "01:17:30",
       "url": "https://www.youtube.com/watch?v=sd6Uz2-2EMU"
     },
@@ -337,7 +319,7 @@
       "talentId": "raden",
       "title": "【MIMESIS】何もわからないミメシス!!!【儒烏風亭らでん】",
       "status": "archived",
-      "time": "2026-12-13 22:42",
+      "time": "2026-12-13 21:00",
       "duration": "01:37:40",
       "url": "https://www.youtube.com/watch?v=7k8YIhb-34s"
     }
@@ -2134,7 +2116,7 @@
       "url": "https://hololivesuperexpo.hololivepro.com/2027/"
     },
     {
-      "id": "shop_66194484",
+      "id": "shop_7551859",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店新品",
@@ -2146,7 +2128,7 @@
       "url": "https://shop.hololivepro.com/products/talentlogo_acryliccharm"
     },
     {
-      "id": "shop_24011133",
+      "id": "shop_44958484",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店新品",
@@ -2158,7 +2140,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_randomfoilstampedbuttonbadge_newyearoutfitver"
     },
     {
-      "id": "shop_38878067",
+      "id": "shop_92270709",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店新品",
@@ -2170,7 +2152,7 @@
       "url": "https://shop.hololivepro.com/products/hololiveseasonaldays_autumnstreet"
     },
     {
-      "id": "shop_25710140",
+      "id": "shop_85138827",
       "talentId": "subaru",
       "type": "goods",
       "category": "🛍️ 官方商店新品",
@@ -2182,40 +2164,40 @@
       "url": "https://shop.hololivepro.com/products/hololivegen2_anniversary_2026"
     },
     {
-      "id": "news_3049550",
+      "id": "news_19186013",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
-      "date": "Wed, 16 Dec 2026",
+      "date": "2026-12-16 16:00 (HKT)",
       "title": "《hololive Dreams》「飄散至冬日天空的白色氣息」活動開跑 大空昴等 4 名成員以新服裝登場 - GNN 新聞網",
       "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
       "goodsSummary": "",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wOGk4WTNGbU0zM3ZHVnVKRmt3aFNHQ1pvbzh4aXo0Wm95MkNoa0o5QTJsSHJoMC13U0ZvcElwcG91X3JKLTlCM0tFZ0hRWXExZVFncVlaaTI?oc=5"
     },
     {
-      "id": "news_29194149",
+      "id": "news_75913497",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
-      "date": "Wed, 30 Dec 2026",
+      "date": "2026-12-30 11:58 (HKT)",
       "title": "hololive 同人新作《Gigi Murin’s World of Whimsy》正式公開！在 Gigi 所創造的混亂世界中經營自己的聚落 - Paradaily",
       "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
       "goodsSummary": "",
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5SLTVtUTR2WGVEZ0JnaXppMGVFZV9lZ0gtSXlNdFpTcmZrRzFlUzZ1a01QaUc4elBtcTNCS2ttdWFkNGVVTmFvSDg0MU1BbTE5dndxRHBsVEgwX3RSQjZyQmhJbzdvdTZJcC1NeDJ6SUxla0ZGdW5rMQ?oc=5"
     },
     {
-      "id": "news_57107773",
+      "id": "news_19213805",
       "talentId": "subaru",
       "type": "news",
       "category": "📰 最新活動快訊",
-      "date": "Tue, 19 May 2026",
+      "date": "2026-05-19 15:00 (HKT)",
       "title": "hololive大空昴突破200萬訂閱 從低潮、Yagoo吵架到後輩依靠的存在 - 4Gamers",
       "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
       "goodsSummary": "",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPZ1duaU0wRENmaW5wM3FGWkk2anhyYlNZek9LYXpNelBuUUlWT1FqVFRSbEtjMVgwLU0zQ2ZzNC1FaFYxVkU0NVFiaVc1V1lZSk05azRzNkhmVWEyN0kwVDRxM0hhWm5PMmNuMjdsTllNREZIeEhDcGpFZjZRZjlieEpuMDNIVVhYM1ZZcFI1YWJ4bzJjcURlMTJNM3IzSi1qRFhDS0xURQ?oc=5"
     },
     {
-      "id": "shop_16384777",
+      "id": "shop_89375854",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店新品",
@@ -2227,7 +2209,7 @@
       "url": "https://shop.hololivepro.com/products/reglossflowglow_randomfoilstampedbuttonbadge_newyearoutfit"
     },
     {
-      "id": "shop_58912744",
+      "id": "shop_83450310",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店新品",
@@ -2239,7 +2221,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_manzaivoicecollection_2026"
     },
     {
-      "id": "shop_63854014",
+      "id": "shop_88090728",
       "talentId": "raden",
       "type": "goods",
       "category": "🛍️ 官方商店新品",
@@ -2251,40 +2233,40 @@
       "url": "https://shop.hololivepro.com/products/situationhololive_yourbirthday"
     },
     {
-      "id": "news_52195567",
+      "id": "news_10883785",
       "talentId": "raden",
       "type": "news",
       "category": "📰 最新活動快訊",
-      "date": "Tue, 29 Dec 2026",
+      "date": "2026-12-29 14:50 (HKT)",
       "title": "hololive儒烏風亭螺鈿首場Talk Show 2月登東京國立博物館 打造限定舞台 - 4Gamers",
       "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
       "goodsSummary": "",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVjVGVG1EVVRERkNzYkdteGl0SEJFWkZSY0htSUh0U2NFVzJRQkF5dDhGQk95UzNHV181aGQ2dVp1eGxVRzlwenV4bjNoY0VHRGpKT0tkTWZxUTZvR3NWLWxQYlNqNVRhUkJmOVJpOWhDaXRKZDEyZmFwODFZV1RlZUtTV0RxSWVCYno1eW9tbV9wa1ROdm9jOEp4WmNlOWVHdzgyRXdrOG5hYlFtZzNF?oc=5"
     },
     {
-      "id": "news_9304726",
+      "id": "news_39546466",
       "talentId": "raden",
       "type": "news",
       "category": "📰 最新活動快訊",
-      "date": "Thu, 05 Nov 2026",
+      "date": "2026-11-05 16:00 (HKT)",
       "title": "hololive「ReGLOSS」儒烏風亭らでん與台灣「2026 舊好藝術節《左營有光》」展開特別合作 - GNN 新聞網",
       "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
       "goodsSummary": "",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE50UVl3YTY0REd3LTUtaVM2NkI1Q05ZSEhHRFd1OUNkVzRZUnpYTTVEOEszU1RkNG43M3BSYXFIb3RUeWpnajVIVGhWTVY3R1JNLWF6M0wwY0o?oc=5"
     },
     {
-      "id": "news_79442280",
+      "id": "news_50196816",
       "talentId": "raden",
       "type": "news",
       "category": "📰 最新活動快訊",
-      "date": "Fri, 06 Nov 2026",
+      "date": "2026-11-06 16:00 (HKT)",
       "title": "hololive儒烏風亭螺鈿玩高雄！左營古蹟變集章景點、2290元吃辦桌 | 動漫 | 電玩 - NOWnews今日新聞",
       "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
       "goodsSummary": "",
       "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5kUVFuN1VNSWkxZWlMNTItUEpMSHp2Q0xxWUZxRldwZGw1ZGtRZi1SRHJHZUFON3VZUXEySXRNempMLUVFUk10Wl9IQ0I?oc=5"
     },
     {
-      "id": "shop_57711978",
+      "id": "shop_89155416",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店新品",
@@ -2296,7 +2278,7 @@
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_gurugroove_03"
     },
     {
-      "id": "shop_16349239",
+      "id": "shop_12404425",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店新品",
@@ -2308,7 +2290,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_christmasaudiostory_2026"
     },
     {
-      "id": "shop_51914204",
+      "id": "shop_98329116",
       "talentId": "sopia",
       "type": "goods",
       "category": "🛍️ 官方商店新品",
@@ -2320,33 +2302,33 @@
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_gurugroove_02"
     },
     {
-      "id": "news_28482566",
+      "id": "news_72815143",
       "talentId": "sopia",
       "type": "news",
       "category": "📰 最新活動快訊",
-      "date": "Fri, 30 Oct 2026",
+      "date": "2026-10-30 15:00 (HKT)",
       "title": "當物理遇上藝術！holo拉電與宙科索菲婭將成立雙人組合 並公開兩人竟是青梅竹馬 - udn遊戲角落",
       "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
       "goodsSummary": "",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jSGpQLVhEcXFiOEFFWWo1bDFWWWZ1ZDVLSTBRVzRBNmdvUndhZm9mVHRjdG5vYkpZaERxZ3MzWUVTMXpmbGN0ZXlhUDFBaVpCdWFqQjc2VFVVUdIBX0FVX3lxTFBnWmpRbnYtR0V5bW05NjFjTnlkbVM3aXZUNExKOFJ6bVJ6Q3RKUHMzWGFudzQ0VDVFdWtSamdRdDBSc3FIRlFva1d3M3E4bXM4QS1OQjJWbm95X19RTlVR?oc=5"
     },
     {
-      "id": "news_13397778",
+      "id": "news_87936270",
       "talentId": "sopia",
       "type": "news",
       "category": "📰 最新活動快訊",
-      "date": "Thu, 05 Nov 2026",
+      "date": "2026-11-05 16:00 (HKT)",
       "title": "儒烏風亭螺鈿重申與新人索菲婭是「網路青梅竹馬」 完全不知道她要來hololive！ - 4Gamers",
       "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
       "goodsSummary": "",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMkQ5U1B4emJ0VFBfTjhISngxWnJBdVFQSlRicXlrUFM1OURvYjdMY3ktMS1ncDM3MllZZWtnMHFjTzg5eDIxYzVNVEJhRXBiczJzRlhueHlOM2RyVEhSLWp1N1dnd0otR3Nfa2lWdHFwT1J2QncwbW10S0xRdk9nQWFoX1c4UFJXUFJudUtsQ01reThVOUxmYjNjdG1qTThOZjJtVkloalpoU2lfWUdBdGNR?oc=5"
     },
     {
-      "id": "news_83612059",
+      "id": "news_5140417",
       "talentId": "sopia",
       "type": "news",
       "category": "📰 最新活動快訊",
-      "date": "Thu, 24 Sep 2026",
+      "date": "2026-09-24 15:00 (HKT)",
       "title": "hololive來了真的博士！VTuber新人「宙科Sopia」學歷超狂 網期待：快跟螺鈿連動 - Yahoo新聞",
       "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
       "goodsSummary": "",
