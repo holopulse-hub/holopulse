@@ -1,3 +1,4 @@
+import os
 import json
 import re
 import urllib.request
@@ -6,6 +7,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 
 TW_TZ = timezone(timedelta(hours=8))
+HOLODEX_KEY = os.environ.get("HOLODEX_API_KEY", "").strip()
 
 TALENTS = [
     {
@@ -49,30 +51,6 @@ TALENTS = [
     }
 ]
 
-CLIPPERS = [
-    {"id": "cp_holo_official", "name": "hololive 官方頻道（精選短片與精華）", "channelId": "UCJFZiqLMntJufDCHc6bQixg", "lang": "日文精華"},
-    {"id": "cp_1", "name": "哭哭公園烤香菇攤【儒烏風亭らでん中文精華】", "channelId": "UC2WKYakMQUIotucpyohyJOA", "lang": "繁中精華"},
-    {"id": "cp_2", "name": "姬同鴨講 hololive切り抜き", "channelId": "UCUjiewGYVBQe74rQSTKkiFQ", "lang": "繁中精華"},
-    {"id": "cp_3", "name": "大空Production", "channelId": "UChuO0zgBu-bxz4lZ_mB44vw", "lang": "繁中精華"},
-    {"id": "cp_4", "name": "單推人【野兔】【飯糰】【雪民】【座員】【眷屬】【船員】【スバ友】", "channelId": "UCER0cLGeVtJm-cETuOKoVvA", "lang": "繁中精華"},
-    {"id": "cp_5", "name": "莉莉華社長的私人助理【一条莉々華 中文剪輯】", "channelId": "UCNsRcZJCpwCRlDYzLwju0ZQ", "lang": "繁中精華"},
-    {"id": "cp_6", "name": "Hololive Vtuber 中譯與精華", "channelId": "UC2O_MEf6NEVX-0RZfVpji2g", "lang": "繁中精華"},
-    {"id": "cp_7", "name": "飛鼠工坊 Owlcean's Ratbirb【Hololive中文烤肉】", "channelId": "UCQQZwDRzuDZwe9q0Tldtx6Q", "lang": "繁中精華"},
-    {"id": "cp_8", "name": "Hololive箱推虎", "channelId": "UCFREDjq-CjYRqQPCl7qDDzQ", "lang": "繁中精華"},
-    {"id": "cp_9", "name": "Hololive台灣應援烤肉屋", "channelId": "UCl1dhq2E5h2yLVRz73z540g", "lang": "繁中精華"},
-    {"id": "cp_10", "name": "屍體在翻譯 Hololive Vtuber", "channelId": "UC5EnPNvbYTKwJC2NxL4OwRg", "lang": "繁中精華"},
-    {"id": "cp_11", "name": "花心大叔的Holo廚房", "channelId": "UCB9PcTmdiuiZn6rPPhPKsFw", "lang": "繁中精華"},
-    {"id": "cp_12", "name": "hololive小酒館", "channelId": "UCvZ_d7PI8d6I_4z-Xlm5ZHQ", "lang": "繁中精華"},
-    {"id": "cp_13", "name": "杏物語【Hololive Monogatari】", "channelId": "UCRM8o1sIyqRh8qRP0Zrop7g", "lang": "繁中精華"},
-    {"id": "cp_14", "name": "小恐龍烤肉屋【Vtuber中文精華】", "channelId": "UC65yxNIJ9-1i_C45JAGrjsw", "lang": "繁中精華"},
-    {"id": "cp_15", "name": "YESYMD【Vtuber剪輯頻道與烤肉精華】", "channelId": "UCZpLJvOj9uIcJxDEv1iYkXA", "lang": "繁中精華"},
-    {"id": "cp_16", "name": "UF烤肉莊【ゆーエフ切り抜き莊】", "channelId": "UC43Si2gldb0ZUW5xcv4ao3w", "lang": "繁中精華"},
-    {"id": "cp_17", "name": "DD烤烤薑餅人【烤肉man】", "channelId": "UCDSQC_AwS35z81Qyh3qcOCw", "lang": "繁中精華"},
-    {"id": "cp_18", "name": "東巴小熊與阿熊雙人烤肉組", "channelId": "UCMkXH8WS0jBxZtaZaBtQgqw", "lang": "繁中精華"},
-    {"id": "cp_19", "name": "MakiQ【切り抜き屋】", "channelId": "UC6UWd4QedNXaDGi3Hk_OTsA", "lang": "日文精華"},
-    {"id": "cp_20", "name": "屋上の切り抜き屋", "channelId": "UCPfB7gx9yKfzfVirTX77LFA", "lang": "日文精華"}
-]
-
 PINNED_EVENTS = [
     {
         "id": "eg_4",
@@ -96,17 +74,42 @@ PINNED_EVENTS = [
     }
 ]
 
+def fetch_json(url, headers=None):
+    hdrs = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+    if headers:
+        hdrs.update(headers)
+    req = urllib.request.Request(url, headers=hdrs)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
 def fetch_xml(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 HoloPulseBot/4.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"})
     with urllib.request.urlopen(req, timeout=15) as resp:
         return ET.fromstring(resp.read())
 
 def strip_tags(text):
     return re.sub(r"<[^>]+>", "", text or "").replace("\n", " ").strip()
 
-def extract_yt_id(url):
-    m = re.search(r"(?:v=|/shorts/)([A-Za-z0-9_-]{11})", url or "")
-    return m.group(1) if m else url
+def fmt_tw_time(iso_str):
+    if not iso_str:
+        return ""
+    try:
+        dt = datetime.fromisoformat(iso_str.replace("Z", "+00:00"))
+        return dt.astimezone(TW_TZ).strftime("%Y-%m-%d %H:%M")
+    except Exception:
+        return iso_str[:16].replace("T", " ")
+
+def fmt_duration(sec, status):
+    if status == "live":
+        return "直播中"
+    if status == "upcoming":
+        return "已排定 (24H內)"
+    if not sec or sec <= 0:
+        return "存檔"
+    sec = int(sec)
+    h, rem = divmod(sec, 3600)
+    m, s = divmod(rem, 60)
+    return f"{h:02d}:{m:02d}:{s:02d}" if h > 0 else f"{m:02d}:{s:02d}"
 
 def main():
     streams = []
@@ -119,75 +122,91 @@ def main():
     ok_count = 0
     fail_count = 0
 
-    # 1. Fetch official YouTube channels
-    ns_atom = {"a": "http://www.w3.org/2005/Atom"}
+    if not HOLODEX_KEY:
+        print("[ERROR] HOLODEX_API_KEY is missing! Please set it in GitHub Secrets.")
+
+    holo_headers = {"X-APIKEY": HOLODEX_KEY} if HOLODEX_KEY else {}
+
+    # 1. Fetch Streams (live / upcoming / past) via Holodex API
     for t in TALENTS:
         try:
-            root = fetch_xml(f"https://www.youtube.com/feeds/videos.xml?channel_id={t['channelId']}")
+            url = f"https://holodex.net/api/v2/channels/{t['channelId']}/videos?status=live,upcoming,past&limit=10&include=clips"
+            data = fetch_json(url, holo_headers)
             ok_count += 1
-            for entry in root.findall("a:entry", ns_atom)[:8]:
-                title = entry.findtext("a:title", "", ns_atom)
-                link_el = entry.find("a:link", ns_atom)
-                url = link_el.attrib.get("href", "") if link_el is not None else ""
-                pub = (entry.findtext("a:published", "", ns_atom) or "")[:16].replace("T", " ")
-                vid = extract_yt_id(url)
-                if vid and vid not in seen_streams:
-                    seen_streams.add(vid)
-                    streams.append({
-                        "id": f"yt_{vid}",
+            for v in data:
+                vid = v.get("id")
+                if not vid or vid in seen_streams:
+                    continue
+                seen_streams.add(vid)
+                raw_status = v.get("status", "past")
+                status = "live" if raw_status == "live" else ("upcoming" if raw_status == "upcoming" else "archived")
+                time_str = fmt_tw_time(v.get("start_actual") or v.get("start_scheduled") or v.get("published_at") or v.get("available_at"))
+                streams.append({
+                    "id": f"yt_{vid}",
+                    "talentId": t["id"],
+                    "title": v.get("title", "未命名直播"),
+                    "status": status,
+                    "time": time_str,
+                    "duration": fmt_duration(v.get("duration"), status),
+                    "url": f"https://www.youtube.com/watch?v={vid}"
+                })
+
+                # Also collect clips directly linked to this stream (同元配信)
+                for cl in (v.get("clips") or []):
+                    cid = cl.get("id")
+                    if not cid or cid in seen_clips:
+                        continue
+                    cl_lang = cl.get("lang", "")
+                    if cl_lang not in ("zh", "ja", "zh-TW", "zh-HK", ""):
+                        continue
+                    seen_clips.add(cid)
+                    dur = cl.get("duration") or 0
+                    clips.append({
+                        "id": f"cl_{cid}",
                         "talentId": t["id"],
-                        "title": title,
-                        "status": "archived",
-                        "time": pub,
-                        "duration": "雲端自動同步",
-                        "url": url
+                        "sourceStreamId": f"yt_{vid}",
+                        "lang": "繁中精華" if cl_lang.startswith("zh") else "日文精華",
+                        "title": cl.get("title", ""),
+                        "clipper": (cl.get("channel") or {}).get("name", "精華頻道"),
+                        "duration": fmt_duration(dur, "archived"),
+                        "time": fmt_tw_time(cl.get("published_at") or cl.get("available_at")),
+                        "isShort": 0 < dur <= 61,
+                        "url": f"https://www.youtube.com/watch?v={cid}"
                     })
         except Exception as e:
             fail_count += 1
-            print(f"[WARN] Talent {t['id']} failed: {e}")
+            print(f"[WARN] Holodex videos failed for {t['id']}: {e}")
 
-    # 2. Fetch clipper channels
-    for cp in CLIPPERS:
+        # 2. Fetch latest Clips (zh & ja) via Holodex API
         try:
-            root = fetch_xml(f"https://www.youtube.com/feeds/videos.xml?channel_id={cp['channelId']}")
+            clip_url = f"https://holodex.net/api/v2/channels/{t['channelId']}/clips?lang=zh,ja&limit=15"
+            cdata = fetch_json(clip_url, holo_headers)
             ok_count += 1
-            for entry in root.findall("a:entry", ns_atom)[:10]:
-                title = entry.findtext("a:title", "", ns_atom)
-                link_el = entry.find("a:link", ns_atom)
-                url = link_el.attrib.get("href", "") if link_el is not None else ""
-                pub = (entry.findtext("a:published", "", ns_atom) or "")
-                vid = extract_yt_id(url)
-                if not vid or vid in seen_clips:
+            for cl in cdata:
+                cid = cl.get("id")
+                if not cid or cid in seen_clips:
                     continue
-
-                matched_talent = "all"
-                low_title = title.lower()
-                for t in TALENTS:
-                    if any(kw.lower() in low_title for kw in t["keywords"]):
-                        matched_talent = t["id"]
-                        break
-
-                if cp["id"] == "cp_holo_official" and matched_talent == "all":
-                    continue
-
-                seen_clips.add(vid)
+                seen_clips.add(cid)
+                cl_lang = cl.get("lang", "zh")
+                dur = cl.get("duration") or 0
                 clips.append({
-                    "id": f"cl_{vid}",
-                    "talentId": matched_talent,
+                    "id": f"cl_{cid}",
+                    "talentId": t["id"],
                     "sourceStreamId": "",
-                    "lang": cp["lang"],
-                    "title": title,
-                    "clipper": cp["name"],
-                    "duration": pub[5:10] + " 同步",
-                    "time": pub[:16].replace("T", " "),
-                    "isShort": "/shorts/" in url,
-                    "url": url
+                    "lang": "繁中精華" if cl_lang.startswith("zh") else "日文精華",
+                    "title": cl.get("title", ""),
+                    "clipper": (cl.get("channel") or {}).get("name", "精華頻道"),
+                    "duration": fmt_duration(dur, "archived"),
+                    "time": fmt_tw_time(cl.get("published_at") or cl.get("available_at")),
+                    "isShort": 0 < dur <= 61,
+                    "url": f"https://www.youtube.com/watch?v={cid}"
                 })
         except Exception as e:
             fail_count += 1
-            print(f"[WARN] Clipper {cp['name']} failed: {e}")
+            print(f"[WARN] Holodex clips failed for {t['id']}: {e}")
 
     # 3. Fetch Official Shop .atom & Google News RSS
+    ns_atom = {"a": "http://www.w3.org/2005/Atom"}
     for t in TALENTS:
         if t.get("shopSlug"):
             try:
@@ -240,15 +259,21 @@ def main():
                 fail_count += 1
                 print(f"[WARN] News {t['id']} failed: {e}")
 
-    # Sort streams and clips by time descending
-    streams.sort(key=lambda x: x.get("time", ""), reverse=True)
+    # Sort: live first, then upcoming, then archived by time descending
+    status_rank = {"live": 0, "upcoming": 1, "archived": 2}
+    streams.sort(key=lambda x: (status_rank.get(x.get("status"), 2), x.get("time", "")), reverse=False)
+    # Keep live & upcoming at top, sort archived newest first
+    live_up = [s for s in streams if s["status"] in ("live", "upcoming")]
+    archived = sorted([s for s in streams if s["status"] == "archived"], key=lambda x: x.get("time", ""), reverse=True)
+    streams = live_up + archived
+
     clips.sort(key=lambda x: x.get("time", ""), reverse=True)
 
     output = {
-        "lastUpdated": datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M:%S (雲端自動更新)"),
+        "lastUpdated": datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M:%S (Holodex 雲端自動更新)"),
         "syncStats": {"ok": ok_count, "fail": fail_count},
         "talents": TALENTS,
-        "clippers": CLIPPERS,
+        "clippers": [{"id": "holodex_auto", "name": "Holodex 全網繁中／日文精華自動彙整", "channelId": "UCJFZiqLMntJufDCHc6bQixg", "lang": "繁中精華"}],
         "streams": streams,
         "clips": clips,
         "eventsAndGoods": events_goods
