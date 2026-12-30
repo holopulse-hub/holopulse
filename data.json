@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30 12:04:30 (Holodex 雲端自動更新)",
+  "lastUpdated": "2026-12-30 12:49:43 (Holodex 雲端自動更新)",
   "syncStats": {
     "ok": 12,
     "fail": 0
@@ -344,6 +344,42 @@
   ],
   "clips": [
     {
+      "id": "cl_cVmpnkiI9ME",
+      "talentId": "subaru",
+      "sourceStreamId": "",
+      "lang": "日文精華",
+      "title": "「息子だけがバカを見た!」江原の自白を目撃したVTuber達の反応 #lostjudgment #ネタバレあり",
+      "clipper": "きりぬき研究所",
+      "duration": "01:13:17",
+      "time": "2026-12-30 12:18",
+      "isShort": false,
+      "url": "https://www.youtube.com/watch?v=cVmpnkiI9ME"
+    },
+    {
+      "id": "cl_w5_oT24Sglg",
+      "talentId": "subaru",
+      "sourceStreamId": "yt_h9MNORaXG4A",
+      "lang": "繁中精華",
+      "title": "大空昴一人模擬吹雪搖骰搗麻糬,演完直接喊停：這到底在幹嘛!",
+      "clipper": "大空昂精華室",
+      "duration": "00:27",
+      "time": "2026-12-30 12:15",
+      "isShort": true,
+      "url": "https://www.youtube.com/watch?v=w5_oT24Sglg"
+    },
+    {
+      "id": "cl_enHT_CMTuHM",
+      "talentId": "subaru",
+      "sourceStreamId": "yt_Cw94Sr0El3M",
+      "lang": "日文精華",
+      "title": "【大空警察2026】3年連続無罪だったことを喜び、来年に向けた意気込みを語るビブー【古石ビジュー/ホロライブ切り抜き/日本語翻訳】",
+      "clipper": "日々ホロライブ",
+      "duration": "03:46",
+      "time": "2026-12-30 12:06",
+      "isShort": false,
+      "url": "https://www.youtube.com/watch?v=enHT_CMTuHM"
+    },
+    {
       "id": "cl_op5lj9ne6W8",
       "talentId": "subaru",
       "sourceStreamId": "yt_Cw94Sr0El3M",
@@ -548,18 +584,6 @@
       "url": "https://www.youtube.com/watch?v=jHiXNqo_Dcg"
     },
     {
-      "id": "cl_8rPi99BSnss",
-      "talentId": "subaru",
-      "sourceStreamId": "",
-      "lang": "日文精華",
-      "title": "【白上フブキの第一印象!!】第一印象と今の印象が違いすぎるフブちゃんまとめ!!【#白上フブキ 】【#ホロライブ切り抜き 】",
-      "clipper": "ホロステップ",
-      "duration": "22:11",
-      "time": "2026-12-29 18:00",
-      "isShort": false,
-      "url": "https://www.youtube.com/watch?v=8rPi99BSnss"
-    },
-    {
       "id": "cl_XfwH8bKVYtw",
       "talentId": "raden",
       "sourceStreamId": "yt_7BnSaEafcDE",
@@ -573,7 +597,7 @@
     },
     {
       "id": "cl_BP45AU1gT4k",
-      "talentId": "subaru",
+      "talentId": "raden",
       "sourceStreamId": "",
       "lang": "日文精華",
       "title": "【手描き】兎田ぺこらの面白名場面集2026【かたくりこ/ホロライブ切り抜き/切り抜き漫画】",
@@ -2106,7 +2130,7 @@
       "url": "https://hololivesuperexpo.hololivepro.com/2027/"
     },
     {
-      "id": "shop_83544759",
+      "id": "shop_46444341",
       "talentId": "subaru",
       "category": "🛍️ 官方商店新品",
       "date": "2026-12-24 上架／更新",
@@ -2116,7 +2140,7 @@
       "url": "https://shop.hololivepro.com/products/talentlogo_acryliccharm"
     },
     {
-      "id": "shop_56815118",
+      "id": "shop_56957871",
       "talentId": "subaru",
       "category": "🛍️ 官方商店新品",
       "date": "2026-12-18 上架／更新",
@@ -2126,7 +2150,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_randomfoilstampedbuttonbadge_newyearoutfitver"
     },
     {
-      "id": "shop_22840640",
+      "id": "shop_91264882",
       "talentId": "subaru",
       "category": "🛍️ 官方商店新品",
       "date": "2026-10-23 上架／更新",
@@ -2136,7 +2160,7 @@
       "url": "https://shop.hololivepro.com/products/hololiveseasonaldays_autumnstreet"
     },
     {
-      "id": "shop_22549573",
+      "id": "shop_65334510",
       "talentId": "subaru",
       "category": "🛍️ 官方商店新品",
       "date": "2026-09-17 上架／更新",
@@ -2146,7 +2170,7 @@
       "url": "https://shop.hololivepro.com/products/hololivegen2_anniversary_2026"
     },
     {
-      "id": "news_28916142",
+      "id": "news_15540816",
       "talentId": "subaru",
       "category": "📰 最新活動快訊",
       "date": "Wed, 16 Dec 2026",
@@ -2156,7 +2180,17 @@
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wOGk4WTNGbU0zM3ZHVnVKRmt3aFNHQ1pvbzh4aXo0Wm95MkNoa0o5QTJsSHJoMC13U0ZvcElwcG91X3JKLTlCM0tFZ0hRWXExZVFncVlaaTI?oc=5"
     },
     {
-      "id": "news_83169110",
+      "id": "news_71157658",
+      "talentId": "subaru",
+      "category": "📰 最新活動快訊",
+      "date": "Wed, 30 Dec 2026",
+      "title": "hololive 同人新作《Gigi Murin’s World of Whimsy》正式公開！在 Gigi 所創造的混亂世界中經營自己的聚落 - Paradaily",
+      "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
+      "goodsSummary": "",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5SLTVtUTR2WGVEZ0JnaXppMGVFZV9lZ0gtSXlNdFpTcmZrRzFlUzZ1a01QaUc4elBtcTNCS2ttdWFkNGVVTmFvSDg0MU1BbTE5dndxRHBsVEgwX3RSQjZyQmhJbzdvdTZJcC1NeDJ6SUxla0ZGdW5rMQ?oc=5"
+    },
+    {
+      "id": "news_66694721",
       "talentId": "subaru",
       "category": "📰 最新活動快訊",
       "date": "Tue, 19 May 2026",
@@ -2166,17 +2200,7 @@
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPZ1duaU0wRENmaW5wM3FGWkk2anhyYlNZek9LYXpNelBuUUlWT1FqVFRSbEtjMVgwLU0zQ2ZzNC1FaFYxVkU0NVFiaVc1V1lZSk05azRzNkhmVWEyN0kwVDRxM0hhWm5PMmNuMjdsTllNREZIeEhDcGpFZjZRZjlieEpuMDNIVVhYM1ZZcFI1YWJ4bzJjcURlMTJNM3IzSi1qRFhDS0xURQ?oc=5"
     },
     {
-      "id": "news_33073565",
-      "talentId": "subaru",
-      "category": "📰 最新活動快訊",
-      "date": "Wed, 23 Dec 2026",
-      "title": "《hololive Dreams》冬日活動12/16開跑！大空昴等4人新服裝登場，4首原創單曲接力追加！ - JUKSY 街星",
-      "desc": "透過 Google News 雲端自動彙整之最新聯名、展覽或媒體報導。",
-      "goodsSummary": "",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9YdUJaN0s4TlZ3RnhOWjNoUWJNSjl2WjRQWjFtbldtQ1hqX3VlZG5hZXljUWJhOFNQeEpqSVZXc0FCcXN6dkNxMHNFYl8?oc=5"
-    },
-    {
-      "id": "shop_73906368",
+      "id": "shop_8007950",
       "talentId": "raden",
       "category": "🛍️ 官方商店新品",
       "date": "2026-12-18 上架／更新",
@@ -2186,7 +2210,7 @@
       "url": "https://shop.hololivepro.com/products/reglossflowglow_randomfoilstampedbuttonbadge_newyearoutfit"
     },
     {
-      "id": "shop_77099233",
+      "id": "shop_19790685",
       "talentId": "raden",
       "category": "🛍️ 官方商店新品",
       "date": "2026-12-18 上架／更新",
@@ -2196,7 +2220,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_manzaivoicecollection_2026"
     },
     {
-      "id": "shop_59274447",
+      "id": "shop_15093174",
       "talentId": "raden",
       "category": "🛍️ 官方商店新品",
       "date": "2026-12-14 上架／更新",
@@ -2206,7 +2230,7 @@
       "url": "https://shop.hololivepro.com/products/situationhololive_yourbirthday"
     },
     {
-      "id": "news_76477571",
+      "id": "news_55631555",
       "talentId": "raden",
       "category": "📰 最新活動快訊",
       "date": "Tue, 29 Dec 2026",
@@ -2216,7 +2240,7 @@
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVjVGVG1EVVRERkNzYkdteGl0SEJFWkZSY0htSUh0U2NFVzJRQkF5dDhGQk95UzNHV181aGQ2dVp1eGxVRzlwenV4bjNoY0VHRGpKT0tkTWZxUTZvR3NWLWxQYlNqNVRhUkJmOVJpOWhDaXRKZDEyZmFwODFZV1RlZUtTV0RxSWVCYno1eW9tbV9wa1ROdm9jOEp4WmNlOWVHdzgyRXdrOG5hYlFtZzNF?oc=5"
     },
     {
-      "id": "news_61199469",
+      "id": "news_43525651",
       "talentId": "raden",
       "category": "📰 最新活動快訊",
       "date": "Thu, 05 Nov 2026",
@@ -2226,7 +2250,7 @@
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE50UVl3YTY0REd3LTUtaVM2NkI1Q05ZSEhHRFd1OUNkVzRZUnpYTTVEOEszU1RkNG43M3BSYXFIb3RUeWpnajVIVGhWTVY3R1JNLWF6M0wwY0o?oc=5"
     },
     {
-      "id": "news_16312517",
+      "id": "news_19709126",
       "talentId": "raden",
       "category": "📰 最新活動快訊",
       "date": "Fri, 06 Nov 2026",
@@ -2236,7 +2260,7 @@
       "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5kUVFuN1VNSWkxZWlMNTItUEpMSHp2Q0xxWUZxRldwZGw1ZGtRZi1SRHJHZUFON3VZUXEySXRNempMLUVFUk10Wl9IQ0I?oc=5"
     },
     {
-      "id": "shop_17041423",
+      "id": "shop_84747454",
       "talentId": "sopia",
       "category": "🛍️ 官方商店新品",
       "date": "2026-12-26 上架／更新",
@@ -2246,7 +2270,7 @@
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_gurugroove_03"
     },
     {
-      "id": "shop_69668462",
+      "id": "shop_64826854",
       "talentId": "sopia",
       "category": "🛍️ 官方商店新品",
       "date": "2026-12-03 上架／更新",
@@ -2256,7 +2280,7 @@
       "url": "https://shop.hololivepro.com/products/hololive_christmasaudiostory_2026"
     },
     {
-      "id": "shop_86688691",
+      "id": "shop_68999472",
       "talentId": "sopia",
       "category": "🛍️ 官方商店新品",
       "date": "2026-11-27 上架／更新",
@@ -2266,7 +2290,7 @@
       "url": "https://shop.hololivepro.com/products/asobimawari-tai_gurugroove_02"
     },
     {
-      "id": "news_95593525",
+      "id": "news_37982696",
       "talentId": "sopia",
       "category": "📰 最新活動快訊",
       "date": "Fri, 30 Oct 2026",
@@ -2276,7 +2300,7 @@
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jSGpQLVhEcXFiOEFFWWo1bDFWWWZ1ZDVLSTBRVzRBNmdvUndhZm9mVHRjdG5vYkpZaERxZ3MzWUVTMXpmbGN0ZXlhUDFBaVpCdWFqQjc2VFVVUdIBX0FVX3lxTFBnWmpRbnYtR0V5bW05NjFjTnlkbVM3aXZUNExKOFJ6bVJ6Q3RKUHMzWGFudzQ0VDVFdWtSamdRdDBSc3FIRlFva1d3M3E4bXM4QS1OQjJWbm95X19RTlVR?oc=5"
     },
     {
-      "id": "news_12211543",
+      "id": "news_18927511",
       "talentId": "sopia",
       "category": "📰 最新活動快訊",
       "date": "Thu, 05 Nov 2026",
@@ -2286,7 +2310,7 @@
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMkQ5U1B4emJ0VFBfTjhISngxWnJBdVFQSlRicXlrUFM1OURvYjdMY3ktMS1ncDM3MllZZWtnMHFjTzg5eDIxYzVNVEJhRXBiczJzRlhueHlOM2RyVEhSLWp1N1dnd0otR3Nfa2lWdHFwT1J2QncwbW10S0xRdk9nQWFoX1c4UFJXUFJudUtsQ01reThVOUxmYjNjdG1qTThOZjJtVkloalpoU2lfWUdBdGNR?oc=5"
     },
     {
-      "id": "news_66166565",
+      "id": "news_63605955",
       "talentId": "sopia",
       "category": "📰 最新活動快訊",
       "date": "Thu, 24 Sep 2026",
