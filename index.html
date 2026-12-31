@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HoloPulse 推活整合觀測站 v7.7 — 專業物理引擎版</title>
+<title>HoloPulse 推活整合觀測站 v7.8 — 物理防自轉修復版</title>
 <style>
   :root {
     --bg: #0f1117;
@@ -150,7 +150,7 @@
 <body>
 
 <header>
-  <div class="brand">✦ <span>HoloPulse</span> 推活觀測站 <span class="badge" style="color:var(--accent)">v7.7 專業物理引擎版</span></div>
+  <div class="brand">✦ <span>HoloPulse</span> 推活觀測站 <span class="badge" style="color:var(--accent)">v7.8 物理防自轉修復版</span></div>
   <div class="controls">
     <button class="primary" onclick="loadCloudData(true)">☁️ 重新載入雲端資料</button>
     <button onclick="exportJSON()">💾 匯出備份</button>
@@ -192,7 +192,7 @@
   <div id="tabContent"></div>
 
   <footer>
-    <div>HoloPulse v7.7 · 香港時間 (HKT / UTC+8) · XSS 防護與智能同步監控 · Data powered by <a class="link-btn" href="https://holodex.net/" target="_blank" rel="noopener noreferrer">Holodex</a></div>
+    <div>HoloPulse v7.8 · 香港時間 (HKT / UTC+8) · XSS 防護與智能同步監控 · Data powered by <a class="link-btn" href="https://holodex.net/" target="_blank" rel="noopener noreferrer">Holodex</a></div>
     <div style="margin-top:6px; font-size:0.74rem; color:var(--muted); opacity:0.85;">
       本站為非官方個人非營利推活觀測工具，與 COVER Corporation 及 hololive production 無關；相關影片、商品與商標權皆歸原權利人所有。
     </div>
@@ -526,7 +526,7 @@ function formatPomo(sec) {
   return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
 }
 
-// --- 推活版「合成大西瓜」專業 2D 剛體物理引擎 (v7.7) ---
+// --- 推活版「合成大西瓜」專業 2D 剛體物理引擎 (v7.8) ---
 const SUIKA_TIERS = [
   { emoji: "🥚", r: 16, color: "#fef3c7", score: 2 },
   { emoji: "🐥", r: 22, color: "#fde68a", score: 4 },
@@ -628,7 +628,9 @@ function initSuikaGame() {
         b.vy += GRAVITY * dt;
         b.vx *= 0.9992;
         b.vy *= 0.9992;
-        b.angVel *= 0.996;
+        b.angVel *= 0.97;
+        if (Math.abs(b.angVel) < 0.08) b.angVel = 0;
+        b.angVel = Math.max(-5, Math.min(5, b.angVel));
         b.x += b.vx * dt;
         b.y += b.vy * dt;
         b.angle += b.angVel * dt;
@@ -637,12 +639,12 @@ function initSuikaGame() {
         if (b.x - b.r < 0) {
           b.x = b.r;
           if (b.vx < 0) b.vx = -b.vx * RESTITUTION;
-          b.angVel = -b.vy / b.r * 0.3;
+          b.angVel *= 0.85;
         }
         if (b.x + b.r > W) {
           b.x = W - b.r;
           if (b.vx > 0) b.vx = -b.vx * RESTITUTION;
-          b.angVel = b.vy / b.r * 0.3;
+          b.angVel *= 0.85;
         }
         if (b.y + b.r > H) {
           b.y = H - b.r;
@@ -651,7 +653,7 @@ function initSuikaGame() {
           b.vx *= 0.985;
           b.angVel = b.vx / b.r;
           if (Math.abs(b.vy) < 12) b.vy = 0;
-          if (Math.abs(b.vx) < 4) { b.vx = 0; b.angVel *= 0.85; }
+          if (Math.abs(b.vx) < 5) { b.vx = 0; b.angVel = 0; }
         }
       }
 
@@ -721,8 +723,8 @@ function initSuikaGame() {
               a.vy -= jt * ty * invMa;
               b.vx += jt * tx * invMb;
               b.vy += jt * ty * invMb;
-              a.angVel -= (jt / a.mass) * 1.6;
-              b.angVel += (jt / b.mass) * 1.6;
+              a.angVel -= (jt / (a.mass * a.r)) * 0.5;
+              b.angVel += (jt / (b.mass * b.r)) * 0.5;
             }
           }
         }
