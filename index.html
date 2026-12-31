@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HoloPulse 推活整合觀測站 v7.6 — 待機遊樂場與倒數牌</title>
+<title>HoloPulse 推活整合觀測站 v7.7 — 專業物理引擎版</title>
 <style>
   :root {
     --bg: #0f1117;
@@ -150,7 +150,7 @@
 <body>
 
 <header>
-  <div class="brand">✦ <span>HoloPulse</span> 推活觀測站 <span class="badge" style="color:var(--accent)">v7.6 待機遊樂場版</span></div>
+  <div class="brand">✦ <span>HoloPulse</span> 推活觀測站 <span class="badge" style="color:var(--accent)">v7.7 專業物理引擎版</span></div>
   <div class="controls">
     <button class="primary" onclick="loadCloudData(true)">☁️ 重新載入雲端資料</button>
     <button onclick="exportJSON()">💾 匯出備份</button>
@@ -192,7 +192,7 @@
   <div id="tabContent"></div>
 
   <footer>
-    <div>HoloPulse v7.6 · 香港時間 (HKT / UTC+8) · XSS 防護與智能同步監控 · Data powered by <a class="link-btn" href="https://holodex.net/" target="_blank" rel="noopener noreferrer">Holodex</a></div>
+    <div>HoloPulse v7.7 · 香港時間 (HKT / UTC+8) · XSS 防護與智能同步監控 · Data powered by <a class="link-btn" href="https://holodex.net/" target="_blank" rel="noopener noreferrer">Holodex</a></div>
     <div style="margin-top:6px; font-size:0.74rem; color:var(--muted); opacity:0.85;">
       本站為非官方個人非營利推活觀測工具，與 COVER Corporation 及 hololive production 無關；相關影片、商品與商標權皆歸原權利人所有。
     </div>
@@ -526,16 +526,16 @@ function formatPomo(sec) {
   return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
 }
 
-// --- 推活版「合成大西瓜」物理引擎 ---
+// --- 推活版「合成大西瓜」專業 2D 剛體物理引擎 (v7.7) ---
 const SUIKA_TIERS = [
   { emoji: "🥚", r: 16, color: "#fef3c7", score: 2 },
   { emoji: "🐥", r: 22, color: "#fde68a", score: 4 },
   { emoji: "🦆", r: 28, color: "#facc15", score: 8 },
-  { emoji: "🪭", r: 34, color: "#34d399", score: 16 },
-  { emoji: "🍶", r: 41, color: "#6ee7b7", score: 32 },
-  { emoji: "🚀", r: 49, color: "#a78bfa", score: 64 },
-  { emoji: "⭐", r: 58, color: "#38bdf8", score: 128 },
-  { emoji: "🚔", r: 68, color: "#fb7185", score: 256 },
+  { emoji: "🪭", r: 35, color: "#34d399", score: 16 },
+  { emoji: "🍶", r: 42, color: "#6ee7b7", score: 32 },
+  { emoji: "🚀", r: 50, color: "#a78bfa", score: 64 },
+  { emoji: "⭐", r: 59, color: "#38bdf8", score: 128 },
+  { emoji: "🚔", r: 69, color: "#fb7185", score: 256 },
   { emoji: "👑", r: 80, color: "#f59e0b", score: 512 }
 ];
 
@@ -549,28 +549,47 @@ function initSuikaGame() {
   const W = canvas.width, H = canvas.height;
   suikaState = {
     balls: [],
+    particles: [],
     score: 0,
+    curTier: Math.floor(Math.random() * 3),
     nextTier: Math.floor(Math.random() * 3),
     aimX: W / 2,
     canDrop: true,
-    gameOver: false
+    gameOver: false,
+    dangerTimer: 0,
+    lastTime: performance.now()
   };
+
+  function updateHud() {
+    const scEl = document.getElementById("suikaScore");
+    if (scEl) scEl.textContent = `分數：${suikaState.score} ｜ 最高：${suikaBest} ｜ 下一顆：${SUIKA_TIERS[suikaState.nextTier].emoji}`;
+  }
+  updateHud();
 
   function getX(e) {
     const rect = canvas.getBoundingClientRect();
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
     const x = ((clientX - rect.left) / rect.width) * W;
-    const r = SUIKA_TIERS[suikaState.nextTier].r;
-    return Math.max(r + 4, Math.min(W - r - 4, x));
+    const r = SUIKA_TIERS[suikaState.curTier].r;
+    return Math.max(r + 6, Math.min(W - r - 6, x));
   }
 
   function dropBall() {
     if (!suikaState.canDrop || suikaState.gameOver) return;
-    const tier = suikaState.nextTier;
-    suikaState.balls.push({ x: suikaState.aimX, y: 46, vx: 0, vy: 0, tier, r: SUIKA_TIERS[tier].r, born: Date.now() });
+    const tier = suikaState.curTier;
+    const r = SUIKA_TIERS[tier].r;
+    suikaState.balls.push({
+      x: suikaState.aimX, y: 48,
+      vx: (Math.random() - 0.5) * 0.2, vy: 0.5,
+      angle: 0, angVel: 0,
+      tier, r, mass: r * r,
+      born: performance.now()
+    });
     suikaState.canDrop = false;
+    suikaState.curTier = suikaState.nextTier;
     suikaState.nextTier = Math.floor(Math.random() * 4);
-    setTimeout(() => { if (suikaState) suikaState.canDrop = true; }, 420);
+    updateHud();
+    setTimeout(() => { if (suikaState) suikaState.canDrop = true; }, 450);
   }
 
   canvas.onmousemove = e => { suikaState.aimX = getX(e); };
@@ -579,104 +598,199 @@ function initSuikaGame() {
   canvas.ontouchend = e => { e.preventDefault(); dropBall(); };
 
   const ctx = canvas.getContext("2d");
-  const DANGER_Y = 82;
+  const DANGER_Y = 86;
+  const GRAVITY = 1050; // px/s^2
+  const SUBSTEPS = 8;
+  const RESTITUTION = 0.22;
+  const FRICTION = 0.35;
 
-  function step() {
+  function spawnParticles(x, y, color) {
+    for (let k = 0; k < 10; k++) {
+      const ang = (Math.PI * 2 * k) / 10 + Math.random() * 0.4;
+      const spd = 60 + Math.random() * 110;
+      suikaState.particles.push({
+        x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+        life: 0.45, maxLife: 0.45, color, r: 3 + Math.random() * 3
+      });
+    }
+  }
+
+  function step(now) {
     if (!document.getElementById("suikaCanvas")) return;
+    const rawDt = Math.min((now - suikaState.lastTime) / 1000, 0.033);
+    suikaState.lastTime = now;
+    const dt = rawDt / SUBSTEPS;
     const balls = suikaState.balls;
-    // Physics substeps
-    for (let s = 0; s < 3; s++) {
+
+    for (let s = 0; s < SUBSTEPS; s++) {
+      // 1. Integrate forces & velocity
       for (const b of balls) {
-        b.vy += 0.22;
-        b.x += b.vx;
-        b.y += b.vy;
-        if (b.x - b.r < 0) { b.x = b.r; b.vx *= -0.35; }
-        if (b.x + b.r > W) { b.x = W - b.r; b.vx *= -0.35; }
-        if (b.y + b.r > H) { b.y = H - b.r; b.vy *= -0.25; b.vx *= 0.92; }
+        b.vy += GRAVITY * dt;
+        b.vx *= 0.9992;
+        b.vy *= 0.9992;
+        b.angVel *= 0.996;
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.angle += b.angVel * dt;
+
+        // Wall & floor collisions with rolling friction
+        if (b.x - b.r < 0) {
+          b.x = b.r;
+          if (b.vx < 0) b.vx = -b.vx * RESTITUTION;
+          b.angVel = -b.vy / b.r * 0.3;
+        }
+        if (b.x + b.r > W) {
+          b.x = W - b.r;
+          if (b.vx > 0) b.vx = -b.vx * RESTITUTION;
+          b.angVel = b.vy / b.r * 0.3;
+        }
+        if (b.y + b.r > H) {
+          b.y = H - b.r;
+          if (b.vy > 0) b.vy = -b.vy * RESTITUTION;
+          // Floor rolling friction
+          b.vx *= 0.985;
+          b.angVel = b.vx / b.r;
+          if (Math.abs(b.vy) < 12) b.vy = 0;
+          if (Math.abs(b.vx) < 4) { b.vx = 0; b.angVel *= 0.85; }
+        }
       }
-      // Collisions & merges
+
+      // 2. Pairwise circle collisions & merges (mass-weighted)
+      let mergedThisStep = false;
       for (let i = 0; i < balls.length; i++) {
         for (let j = i + 1; j < balls.length; j++) {
           const a = balls[i], b = balls[j];
           const dx = b.x - a.x, dy = b.y - a.y;
-          const dist = Math.hypot(dx, dy) || 0.01;
+          const distSq = dx * dx + dy * dy;
           const minD = a.r + b.r;
-          if (dist < minD) {
-            if (a.tier === b.tier && a.tier < SUIKA_TIERS.length - 1) {
+          if (distSq < minD * minD) {
+            const dist = Math.sqrt(distSq) || 0.001;
+            // Same tier -> merge!
+            if (a.tier === b.tier && a.tier < SUIKA_TIERS.length - 1 && !mergedThisStep) {
               const nt = a.tier + 1;
-              a.x = (a.x + b.x) / 2;
-              a.y = (a.y + b.y) / 2;
-              a.vx = (a.vx + b.vx) * 0.3;
-              a.vy = -1.5;
+              const nr = SUIKA_TIERS[nt].r;
+              const mx = (a.x + b.x) / 2;
+              const my = Math.min(H - nr, (a.y + b.y) / 2);
+              a.x = Math.max(nr, Math.min(W - nr, mx));
+              a.y = my;
+              a.vx = (a.vx + b.vx) * 0.25;
+              a.vy = Math.min(-60, (a.vy + b.vy) * 0.25 - 40);
               a.tier = nt;
-              a.r = SUIKA_TIERS[nt].r;
-              a.born = Date.now();
+              a.r = nr;
+              a.mass = nr * nr;
+              a.born = now;
               balls.splice(j, 1);
+              mergedThisStep = true;
+              spawnParticles(a.x, a.y, SUIKA_TIERS[nt].color);
               suikaState.score += SUIKA_TIERS[nt].score;
               if (suikaState.score > suikaBest) {
                 suikaBest = suikaState.score;
                 localStorage.setItem(SUIKA_BEST_KEY, String(suikaBest));
               }
-              const scEl = document.getElementById("suikaScore");
-              if (scEl) scEl.textContent = `分數：${suikaState.score} ｜ 最高：${suikaBest}`;
+              updateHud();
               break;
-            } else {
-              const overlap = (minD - dist) * 0.5;
-              const nx = dx / dist, ny = dy / dist;
-              a.x -= nx * overlap; a.y -= ny * overlap;
-              b.x += nx * overlap; b.y += ny * overlap;
-              const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
-              const vn = rvx * nx + rvy * ny;
-              if (vn < 0) {
-                const imp = -vn * 0.45;
-                a.vx -= imp * nx; a.vy -= imp * ny;
-                b.vx += imp * nx; b.vy += imp * ny;
-              }
+            }
+
+            // Positional correction weighted by inverse mass
+            const nx = dx / dist, ny = dy / dist;
+            const overlap = minD - dist;
+            const invMa = 1 / a.mass, invMb = 1 / b.mass;
+            const invSum = invMa + invMb;
+            const corr = (overlap * 0.82) / invSum;
+            a.x -= nx * corr * invMa;
+            a.y -= ny * corr * invMa;
+            b.x += nx * corr * invMb;
+            b.y += ny * corr * invMb;
+
+            // Relative velocity along normal
+            const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+            const vn = rvx * nx + rvy * ny;
+            if (vn < 0) {
+              const e = Math.abs(vn) < 35 ? 0 : RESTITUTION;
+              const jImp = -(1 + e) * vn / invSum;
+              a.vx -= jImp * nx * invMa;
+              a.vy -= jImp * ny * invMa;
+              b.vx += jImp * nx * invMb;
+              b.vy += jImp * ny * invMb;
+
+              // Tangential friction -> realistic rolling off slopes
+              const tx = -ny, ty = nx;
+              const vt = rvx * tx + rvy * ty;
+              const jt = Math.max(-jImp * FRICTION, Math.min(jImp * FRICTION, -vt / invSum * 0.5));
+              a.vx -= jt * tx * invMa;
+              a.vy -= jt * ty * invMa;
+              b.vx += jt * tx * invMb;
+              b.vy += jt * ty * invMb;
+              a.angVel -= (jt / a.mass) * 1.6;
+              b.angVel += (jt / b.mass) * 1.6;
             }
           }
         }
       }
     }
 
-    // Check game over (ball resting above danger line > 1.5s after drop)
-    const now = Date.now();
-    for (const b of balls) {
-      if (now - b.born > 1600 && b.y - b.r < DANGER_Y) {
-        suikaState.gameOver = true;
-      }
+    // Update particles
+    for (let k = suikaState.particles.length - 1; k >= 0; k--) {
+      const p = suikaState.particles[k];
+      p.x += p.vx * rawDt; p.y += p.vy * rawDt;
+      p.life -= rawDt;
+      if (p.life <= 0) suikaState.particles.splice(k, 1);
     }
+
+    // Check game over (ball resting above danger line continuously for 1.2s)
+    let anyDanger = false;
+    for (const b of balls) {
+      if (now - b.born > 1500 && b.y - b.r < DANGER_Y) { anyDanger = true; break; }
+    }
+    suikaState.dangerTimer = anyDanger ? suikaState.dangerTimer + rawDt : 0;
+    if (suikaState.dangerTimer > 1.2) suikaState.gameOver = true;
 
     // Draw
     ctx.clearRect(0, 0, W, H);
-    ctx.strokeStyle = "rgba(244, 63, 94, 0.45)";
+    ctx.strokeStyle = anyDanger ? "rgba(244, 63, 94, 0.9)" : "rgba(244, 63, 94, 0.35)";
+    ctx.lineWidth = anyDanger ? 2.5 : 1.5;
     ctx.setLineDash([6, 6]);
     ctx.beginPath(); ctx.moveTo(0, DANGER_Y); ctx.lineTo(W, DANGER_Y); ctx.stroke();
     ctx.setLineDash([]);
 
     // Aim preview
     if (suikaState.canDrop && !suikaState.gameOver) {
-      const nt = SUIKA_TIERS[suikaState.nextTier];
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
-      ctx.beginPath(); ctx.moveTo(suikaState.aimX, 46); ctx.lineTo(suikaState.aimX, H); ctx.stroke();
-      ctx.fillStyle = nt.color;
-      ctx.beginPath(); ctx.arc(suikaState.aimX, 46, nt.r, 0, Math.PI * 2); ctx.fill();
-      ctx.font = `${Math.round(nt.r * 1.15)}px sans-serif`;
+      const ct = SUIKA_TIERS[suikaState.curTier];
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(suikaState.aimX, 48); ctx.lineTo(suikaState.aimX, H); ctx.stroke();
+      ctx.fillStyle = ct.color;
+      ctx.beginPath(); ctx.arc(suikaState.aimX, 48, ct.r, 0, Math.PI * 2); ctx.fill();
+      ctx.font = `${Math.round(ct.r * 1.15)}px sans-serif`;
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(nt.emoji, suikaState.aimX, 48);
+      ctx.fillText(ct.emoji, suikaState.aimX, 50);
     }
 
+    // Draw balls with real rotation
     for (const b of balls) {
       const info = SUIKA_TIERS[b.tier];
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.angle);
       ctx.fillStyle = info.color;
-      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "rgba(15,17,23,0.4)"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, b.r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(15,17,23,0.45)"; ctx.lineWidth = 2; ctx.stroke();
       ctx.font = `${Math.round(b.r * 1.15)}px sans-serif`;
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(info.emoji, b.x, b.y + 2);
+      ctx.fillText(info.emoji, 0, 2);
+      ctx.restore();
     }
 
+    // Draw merge particles
+    for (const p of suikaState.particles) {
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
     if (suikaState.gameOver) {
-      ctx.fillStyle = "rgba(15, 17, 23, 0.78)";
+      ctx.fillStyle = "rgba(15, 17, 23, 0.8)";
       ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = "#fff";
       ctx.font = "bold 24px sans-serif";
@@ -684,7 +798,7 @@ function initSuikaGame() {
       ctx.fillText("遊戲結束！", W / 2, H / 2 - 14);
       ctx.font = "16px sans-serif";
       ctx.fillStyle = "#38bdf8";
-      ctx.fillText(`本次得分：${suikaState.score}（點下方重玩）`, W / 2, H / 2 + 18);
+      ctx.fillText(`本次得分：${suikaState.score}（點上方重新開始）`, W / 2, H / 2 + 18);
       return;
     }
     suikaRaf = requestAnimationFrame(step);
