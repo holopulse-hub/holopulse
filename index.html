@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HoloPulse 推活整合觀測站 v7.0 — 全功能完全體</title>
+<title>HoloPulse 推活整合觀測站 v7.5 — 待機遊樂場與倒數牌</title>
 <style>
   :root {
     --bg: #0f1117;
@@ -135,12 +135,22 @@
   @media (max-width: 820px) { .player-frames.dual { grid-template-columns: 1fr; } }
   .yt-frame-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
   .yt-frame-wrap iframe { width: 100%; height: 100%; border: 0; }
+
+  .arcade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+  @media (max-width: 900px) { .arcade-grid { grid-template-columns: 1fr; } }
+  .arcade-panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .countdown-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .cd-card { background: #111520; border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .cd-days { font-size: 1.5rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .pomo-clock { font-size: 2.2rem; font-weight: 800; letter-spacing: 2px; color: #34d399; font-variant-numeric: tabular-nums; margin: 8px 0; }
+  .suika-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  #suikaCanvas { background: #0b0e14; border: 2px solid var(--border); border-radius: 12px; touch-action: none; cursor: crosshair; max-width: 100%; }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">✦ <span>HoloPulse</span> 推活觀測站 <span class="badge" style="color:var(--accent)">v7.0 全功能完全體</span></div>
+  <div class="brand">✦ <span>HoloPulse</span> 推活觀測站 <span class="badge" style="color:var(--accent)">v7.5 待機遊樂場版</span></div>
   <div class="controls">
     <button class="primary" onclick="loadCloudData(true)">☁️ 重新載入雲端資料</button>
     <button onclick="exportJSON()">💾 匯出備份</button>
@@ -175,13 +185,17 @@
     <button class="tab" data-tab="music" onclick="switchTab('music')">🎵 音樂與歌回</button>
     <button class="tab" data-tab="events_goods" onclick="switchTab('events_goods')">🎪 活動情報與周邊</button>
     <button class="tab" data-tab="watchlater" onclick="switchTab('watchlater')">⭐ 補檔清單</button>
+    <button class="tab" data-tab="arcade" onclick="switchTab('arcade')">🎮 待機遊樂場</button>
   </div>
 
   <!-- 動態內容區 -->
   <div id="tabContent"></div>
 
   <footer>
-    HoloPulse v7.0 · 香港時間 (HKT / UTC+8) · XSS 防護與智能同步監控 · Data powered by <a class="link-btn" href="https://holodex.net/" target="_blank" rel="noopener noreferrer">Holodex</a>
+    <div>HoloPulse v7.5 · 香港時間 (HKT / UTC+8) · XSS 防護與智能同步監控 · Data powered by <a class="link-btn" href="https://holodex.net/" target="_blank" rel="noopener noreferrer">Holodex</a></div>
+    <div style="margin-top:6px; font-size:0.74rem; color:var(--muted); opacity:0.85;">
+      本站為非官方個人非營利推活觀測工具，與 COVER Corporation 及 hololive production 無關；相關影片、商品與商標權皆歸原權利人所有。
+    </div>
   </footer>
 </div>
 
@@ -226,6 +240,8 @@ const REMINDER_CFG_KEY = "holopulse_reminder_cfg_v6";
 const SNAPSHOT_KEY = "holopulse_pre_restore_snapshot_v6";
 const WATCHLATER_KEY = "holopulse_watchlater_v7";
 const RATE_KEY = "holopulse_jpy_hkd_rate_v7";
+const CUSTOM_CD_KEY = "holopulse_custom_countdowns_v75";
+const SUIKA_BEST_KEY = "holopulse_suika_best_v75";
 
 // --- 4. 安全防護：XSS 轉義與外部網址協議驗證 ---
 function escapeHtml(str) {
@@ -339,6 +355,12 @@ let musicCatFilter = "all";
 let watchLaterList = JSON.parse(localStorage.getItem(WATCHLATER_KEY)) || [];
 let jpyToHkdRate = parseFloat(localStorage.getItem(RATE_KEY)) || 0.05;
 let dualQueue = []; // [{vid, title}]
+let customCountdowns = JSON.parse(localStorage.getItem(CUSTOM_CD_KEY)) || [];
+let suikaBest = parseInt(localStorage.getItem(SUIKA_BEST_KEY) || "0", 10);
+let pomoSeconds = 25 * 60;
+let pomoRunning = false;
+let pomoTimerId = null;
+let currentRadioTrack = null;
 
 
 // --- v7.0 站內播放器與撞台雙窗 ---
@@ -418,6 +440,257 @@ function setJpyRate(val) {
   }
 }
 
+
+// --- v7.5 待機遊樂場：生日週年倒數、背景電台番茄鐘、合成大西瓜 ---
+const MILESTONES = [
+  { id: "ms_subaru_bday", talentId: "subaru", icon: "🎂", label: "大空昴 生日", mmdd: "07-02", startYear: null },
+  { id: "ms_subaru_anniv", talentId: "subaru", icon: "🎉", label: "大空昴 出道週年", mmdd: "09-16", startYear: 2018 },
+  { id: "ms_raden_bday", talentId: "raden", icon: "🎂", label: "儒烏風亭螺鈿 生日", mmdd: "02-04", startYear: null },
+  { id: "ms_raden_anniv", talentId: "raden", icon: "🎉", label: "儒烏風亭螺鈿 出道週年", mmdd: "09-10", startYear: 2023 },
+  { id: "ms_sopia_bday", talentId: "sopia", icon: "🎂", label: "宙科そぴあ 生日", mmdd: "03-29", startYear: null }
+];
+
+function daysUntilNextMMDD(mmdd) {
+  const todayStr = getHKTodayStr(0);
+  const [ty, tm, td] = todayStr.split("-").map(Number);
+  const [m, d] = mmdd.split("-").map(Number);
+  const todayUtc = Date.UTC(ty, tm - 1, td);
+  let targetYear = ty;
+  let targetUtc = Date.UTC(targetYear, m - 1, d);
+  if (targetUtc < todayUtc) {
+    targetYear += 1;
+    targetUtc = Date.UTC(targetYear, m - 1, d);
+  }
+  return { days: Math.round((targetUtc - todayUtc) / 86400000), targetYear };
+}
+
+function daysUntilDateStr(dateStr) {
+  const todayStr = getHKTodayStr(0);
+  const [ty, tm, td] = todayStr.split("-").map(Number);
+  const [y, m, d] = dateStr.split("-").map(Number);
+  return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(ty, tm - 1, td)) / 86400000);
+}
+
+function addCustomCountdown() {
+  const title = (document.getElementById("cd_title")?.value || "").trim();
+  const date = document.getElementById("cd_date")?.value || "";
+  if (!title || !date) { alert("請輸入活動名稱與日期！"); return; }
+  customCountdowns.push({ id: "ccd_" + Date.now(), title, date });
+  localStorage.setItem(CUSTOM_CD_KEY, JSON.stringify(customCountdowns));
+  renderTabContent();
+}
+
+function deleteCustomCountdown(id) {
+  customCountdowns = customCountdowns.filter(x => x.id !== id);
+  localStorage.setItem(CUSTOM_CD_KEY, JSON.stringify(customCountdowns));
+  renderTabContent();
+}
+
+function playRandomRadio() {
+  const pool = filterByTalent(appData.music || []);
+  if (!pool.length) { alert("目前尚無音樂資料，請先確認雲端已同步音樂專區。"); return; }
+  currentRadioTrack = pool[Math.floor(Math.random() * pool.length)];
+  renderTabContent();
+}
+
+function togglePomo() {
+  if (pomoRunning) {
+    clearInterval(pomoTimerId);
+    pomoRunning = false;
+  } else {
+    pomoRunning = true;
+    pomoTimerId = setInterval(() => {
+      if (pomoSeconds > 0) {
+        pomoSeconds -= 1;
+        const el = document.getElementById("pomoClock");
+        if (el) el.textContent = formatPomo(pomoSeconds);
+      } else {
+        clearInterval(pomoTimerId);
+        pomoRunning = false;
+        alert("🍅 番茄鐘計時結束！休息一下再繼續吧！");
+      }
+    }, 1000);
+  }
+  renderTabContent();
+}
+
+function resetPomo(mins) {
+  clearInterval(pomoTimerId);
+  pomoRunning = false;
+  pomoSeconds = mins * 60;
+  renderTabContent();
+}
+
+function formatPomo(sec) {
+  return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+}
+
+// --- 推活版「合成大西瓜」物理引擎 ---
+const SUIKA_TIERS = [
+  { emoji: "🥚", r: 16, color: "#fef3c7", score: 2 },
+  { emoji: "🐥", r: 22, color: "#fde68a", score: 4 },
+  { emoji: "🦆", r: 28, color: "#facc15", score: 8 },
+  { emoji: "🪭", r: 34, color: "#34d399", score: 16 },
+  { emoji: "🍶", r: 41, color: "#6ee7b7", score: 32 },
+  { emoji: "🚀", r: 49, color: "#a78bfa", score: 64 },
+  { emoji: "⭐", r: 58, color: "#38bdf8", score: 128 },
+  { emoji: "🚔", r: 68, color: "#fb7185", score: 256 },
+  { emoji: "👑", r: 80, color: "#f59e0b", score: 512 }
+];
+
+let suikaState = null;
+let suikaRaf = null;
+
+function initSuikaGame() {
+  const canvas = document.getElementById("suikaCanvas");
+  if (!canvas) return;
+  if (suikaRaf) cancelAnimationFrame(suikaRaf);
+  const W = canvas.width, H = canvas.height;
+  suikaState = {
+    balls: [],
+    score: 0,
+    nextTier: Math.floor(Math.random() * 3),
+    aimX: W / 2,
+    canDrop: true,
+    gameOver: false
+  };
+
+  function getX(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const x = ((clientX - rect.left) / rect.width) * W;
+    const r = SUIKA_TIERS[suikaState.nextTier].r;
+    return Math.max(r + 4, Math.min(W - r - 4, x));
+  }
+
+  function dropBall() {
+    if (!suikaState.canDrop || suikaState.gameOver) return;
+    const tier = suikaState.nextTier;
+    suikaState.balls.push({ x: suikaState.aimX, y: 46, vx: 0, vy: 0, tier, r: SUIKA_TIERS[tier].r, born: Date.now() });
+    suikaState.canDrop = false;
+    suikaState.nextTier = Math.floor(Math.random() * 4);
+    setTimeout(() => { if (suikaState) suikaState.canDrop = true; }, 420);
+  }
+
+  canvas.onmousemove = e => { suikaState.aimX = getX(e); };
+  canvas.onclick = e => { suikaState.aimX = getX(e); dropBall(); };
+  canvas.ontouchmove = e => { e.preventDefault(); suikaState.aimX = getX(e); };
+  canvas.ontouchend = e => { e.preventDefault(); dropBall(); };
+
+  const ctx = canvas.getContext("2d");
+  const DANGER_Y = 82;
+
+  function step() {
+    if (!document.getElementById("suikaCanvas")) return;
+    const balls = suikaState.balls;
+    // Physics substeps
+    for (let s = 0; s < 3; s++) {
+      for (const b of balls) {
+        b.vy += 0.22;
+        b.x += b.vx;
+        b.y += b.vy;
+        if (b.x - b.r < 0) { b.x = b.r; b.vx *= -0.35; }
+        if (b.x + b.r > W) { b.x = W - b.r; b.vx *= -0.35; }
+        if (b.y + b.r > H) { b.y = H - b.r; b.vy *= -0.25; b.vx *= 0.92; }
+      }
+      // Collisions & merges
+      for (let i = 0; i < balls.length; i++) {
+        for (let j = i + 1; j < balls.length; j++) {
+          const a = balls[i], b = balls[j];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy) || 0.01;
+          const minD = a.r + b.r;
+          if (dist < minD) {
+            if (a.tier === b.tier && a.tier < SUIKA_TIERS.length - 1) {
+              const nt = a.tier + 1;
+              a.x = (a.x + b.x) / 2;
+              a.y = (a.y + b.y) / 2;
+              a.vx = (a.vx + b.vx) * 0.3;
+              a.vy = -1.5;
+              a.tier = nt;
+              a.r = SUIKA_TIERS[nt].r;
+              a.born = Date.now();
+              balls.splice(j, 1);
+              suikaState.score += SUIKA_TIERS[nt].score;
+              if (suikaState.score > suikaBest) {
+                suikaBest = suikaState.score;
+                localStorage.setItem(SUIKA_BEST_KEY, String(suikaBest));
+              }
+              const scEl = document.getElementById("suikaScore");
+              if (scEl) scEl.textContent = `分數：${suikaState.score} ｜ 最高：${suikaBest}`;
+              break;
+            } else {
+              const overlap = (minD - dist) * 0.5;
+              const nx = dx / dist, ny = dy / dist;
+              a.x -= nx * overlap; a.y -= ny * overlap;
+              b.x += nx * overlap; b.y += ny * overlap;
+              const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+              const vn = rvx * nx + rvy * ny;
+              if (vn < 0) {
+                const imp = -vn * 0.45;
+                a.vx -= imp * nx; a.vy -= imp * ny;
+                b.vx += imp * nx; b.vy += imp * ny;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // Check game over (ball resting above danger line > 1.5s after drop)
+    const now = Date.now();
+    for (const b of balls) {
+      if (now - b.born > 1600 && b.y - b.r < DANGER_Y) {
+        suikaState.gameOver = true;
+      }
+    }
+
+    // Draw
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(244, 63, 94, 0.45)";
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath(); ctx.moveTo(0, DANGER_Y); ctx.lineTo(W, DANGER_Y); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Aim preview
+    if (suikaState.canDrop && !suikaState.gameOver) {
+      const nt = SUIKA_TIERS[suikaState.nextTier];
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+      ctx.beginPath(); ctx.moveTo(suikaState.aimX, 46); ctx.lineTo(suikaState.aimX, H); ctx.stroke();
+      ctx.fillStyle = nt.color;
+      ctx.beginPath(); ctx.arc(suikaState.aimX, 46, nt.r, 0, Math.PI * 2); ctx.fill();
+      ctx.font = `${Math.round(nt.r * 1.15)}px sans-serif`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(nt.emoji, suikaState.aimX, 48);
+    }
+
+    for (const b of balls) {
+      const info = SUIKA_TIERS[b.tier];
+      ctx.fillStyle = info.color;
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(15,17,23,0.4)"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.font = `${Math.round(b.r * 1.15)}px sans-serif`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(info.emoji, b.x, b.y + 2);
+    }
+
+    if (suikaState.gameOver) {
+      ctx.fillStyle = "rgba(15, 17, 23, 0.78)";
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 24px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("遊戲結束！", W / 2, H / 2 - 14);
+      ctx.font = "16px sans-serif";
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillText(`本次得分：${suikaState.score}（點下方重玩）`, W / 2, H / 2 + 18);
+      return;
+    }
+    suikaRaf = requestAnimationFrame(step);
+  }
+  suikaRaf = requestAnimationFrame(step);
+}
+
 function getTalent(id) {
   if (id === "all") return { name: "hololive 全體", color: "#38bdf8", group: "hololive", subs: "-", bio: "" };
   if (id === "other") return { name: "其他／自訂", color: "#94a3b8", group: "自訂", subs: "-", bio: "" };
@@ -488,7 +761,7 @@ function renderProfileBanner() {
         <h2>📡 hololive 跨成員整合觀測台 <span class="badge">大空昴 · 螺鈿 · 宙科そぴあ</span></h2>
         <p style="color:var(--muted); font-size:0.88rem; margin-top:4px;">香港時間 (HKT) 顯示｜背景每 10 分鐘同步，並即時監測資料新鮮度。</p>
       </div>
-      ${liveStreams.length ? `<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><span class="badge live-tag">● ${liveStreams.length} 場直播中</span>${staleWarn} ${liveUrl ? `<a class="link-btn" href="${liveUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(liveStreams[0].title.slice(0,26))}... ↗</a>` : ""}</div>` : `<span class="badge">目前無成員開播</span>`}
+      ${liveStreams.length ? `<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><span class="badge live-tag">● ${liveStreams.length} 場直播中</span>${staleWarn} ${liveUrl ? `<a class="link-btn" href="${liveUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(liveStreams[0].title.slice(0,26))}... ↗</a>` : ""}</div>` : `<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><span class="badge">目前無成員開播</span><button class="primary" style="padding:5px 10px; font-size:0.8rem;" onclick="switchTab('arcade')">🎮 沒台看？玩一局消磨時間</button></div>`}
     `;
   } else {
     const t = getTalent(selectedTalent);
@@ -837,6 +1110,95 @@ function renderTabContent() {
         }).join("") : `<p style="color:var(--muted);">尚無音樂資料（請先上傳 fetch_data_v7.0.py 並執行一次 Actions 同步）。</p>`}
       </div>
     `;
+  } else if (currentTab === "arcade") {
+    const msCards = MILESTONES
+      .filter(m => selectedTalent === "all" || m.talentId === selectedTalent)
+      .map(m => {
+        const res = daysUntilNextMMDD(m.mmdd);
+        const t = getTalent(m.talentId);
+        const annivTxt = m.startYear ? `（第 ${res.targetYear - m.startYear} 週年）` : "";
+        return {
+          days: res.days,
+          html: `
+            <div class="cd-card" style="border-left:4px solid ${escapeHtml(t.color)}">
+              <div style="font-size:0.82rem; color:var(--muted);">${m.icon} ${escapeHtml(m.label)}${annivTxt}</div>
+              <div class="cd-days">${res.days === 0 ? "🎉 就是今天！" : `還有 ${res.days} 天`}</div>
+              <div style="font-size:0.76rem; color:var(--muted);">下次日期：${res.targetYear}-${m.mmdd}</div>
+            </div>`
+        };
+      });
+    const customCards = customCountdowns.map(c => {
+      const d = daysUntilDateStr(c.date);
+      return {
+        days: d < 0 ? 9999 : d,
+        html: `
+          <div class="cd-card" style="border-left:4px solid var(--accent)">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.82rem; color:var(--muted);">📌 ${escapeHtml(c.title)}</span>
+              <span style="cursor:pointer; font-size:0.75rem; color:var(--muted);" onclick="deleteCustomCountdown('${escapeHtml(c.id)}')">✕</span>
+            </div>
+            <div class="cd-days">${d === 0 ? "🎉 就是今天！" : d > 0 ? `還有 ${d} 天` : `已過 ${Math.abs(d)} 天`}</div>
+            <div style="font-size:0.76rem; color:var(--muted);">目標日期：${escapeHtml(c.date)}</div>
+          </div>`
+      };
+    });
+    const allCdHtml = [...msCards, ...customCards].sort((a, b) => a.days - b.days).map(x => x.html).join("");
+    const radioVid = currentRadioTrack ? extractYTId(currentRadioTrack.url) : "";
+
+    container.innerHTML = `
+      <div class="arcade-panel" style="margin-bottom:18px;">
+        <div class="section-bar" style="margin-bottom:8px;">
+          <h3>🎂 推角生日、週年 ＆ 重要活動倒數牌</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="cd_title" placeholder="新增重要活動（例：大阪巡迴展）" style="width:200px;">
+            <input type="date" id="cd_date">
+            <button class="primary" onclick="addCustomCountdown()">➕ 加入倒數</button>
+          </div>
+        </div>
+        <div class="countdown-grid">${allCdHtml}</div>
+      </div>
+
+      <div class="arcade-grid">
+        <div class="arcade-panel">
+          <h3>🍉 推活版「合成大西瓜」</h3>
+          <p style="font-size:0.82rem; color:var(--muted); margin:6px 0 10px;">
+            移動滑鼠或手指瞄準，點擊掉落！相同圖示碰撞升級：🥚→🐥→🦆→🪭→🍶→🚀→⭐→🚔→👑
+          </p>
+          <div class="suika-wrap">
+            <div style="display:flex; justify-content:space-between; width:100%; max-width:340px; align-items:center;">
+              <b id="suikaScore" style="color:var(--accent);">分數：0 ｜ 最高：${suikaBest}</b>
+              <button onclick="initSuikaGame()">🔄 重新開始</button>
+            </div>
+            <canvas id="suikaCanvas" width="340" height="440"></canvas>
+          </div>
+        </div>
+
+        <div class="arcade-panel">
+          <h3>📻 推活背景電台 ＋ 🍅 番茄鐘</h3>
+          <p style="font-size:0.82rem; color:var(--muted); margin:6px 0 12px;">
+            沒台看時隨機播放推角的原創曲／翻唱／歌回，搭配番茄鐘專心工作或讀書。
+          </p>
+          <div style="background:#111520; border:1px solid var(--border); border-radius:10px; padding:14px; text-align:center; margin-bottom:14px;">
+            <div style="font-size:0.82rem; color:var(--muted);">🍅 專注計時器</div>
+            <div id="pomoClock" class="pomo-clock">${formatPomo(pomoSeconds)}</div>
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+              <button class="primary" onclick="togglePomo()">${pomoRunning ? "⏸️ 暫停" : "▶️ 開始計時"}</button>
+              <button onclick="resetPomo(25)">25 分工作</button>
+              <button onclick="resetPomo(5)">5 分休息</button>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <b style="font-size:0.9rem;">🎵 隨機背景電台</b>
+            <button class="primary" onclick="playRandomRadio()">🔀 隨機抽一首播放</button>
+          </div>
+          ${radioVid ? `
+            <div style="font-size:0.84rem; margin-bottom:8px; color:#e2e8f0;">正在播放：<b>${escapeHtml(currentRadioTrack.title)}</b></div>
+            <div class="yt-frame-wrap"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(radioVid)}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+          ` : `<p style="font-size:0.84rem; color:var(--muted); padding:24px 0; text-align:center;">點擊上方「🔀 隨機抽一首播放」立即開啟推角音樂電台！</p>`}
+        </div>
+      </div>
+    `;
+    setTimeout(initSuikaGame, 50);
   } else if (currentTab === "watchlater") {
     const list = filterByTalent(watchLaterList);
     container.innerHTML = `
